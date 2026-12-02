@@ -8,70 +8,129 @@
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
 <style>
+/* Cinzel (SIL Open Font License), self-hosted */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/cinzel-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/cinzel-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Colour 60/30/10: 60 = --bg (page), 30 = --surface/--raised/--line/--ink (panels, text), 10 = --accent, on primary buttons ONLY.
+   Tree colours on stars, chips and dots are data (which tree a talent belongs to), not UI accent. */
 :root{
-  --bg:#0b0d12; --panel:#141821; --panel2:#10131a; --line:#2a2f3a; --ink:#ece4d4; --muted:#9e958a;
-  --gold:#ffd166; --ok:#8fd07a; --bad:#e0796a; --r:14px;
+  --bg:#0b0d12; --surface:#131720; --raised:#1a1f2a; --line:#272d39; --line2:#3a4150;
+  --ink:#ece4d4; --ink2:#cfc7b8; --muted:#9d978d;
+  --accent:#ffd166; --on-accent:#1b1407;
+  --ok:#8fd07a; --bad:#e8836f; --r:14px;
   --display:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,Georgia,serif;
   --text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --side:320px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line2) var(--bg);caret-color:var(--ink)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--text)}
-a{color:var(--gold)}
+::selection{background:#3b4352;color:#fff}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}
+a:hover{text-decoration-color:var(--ink)}
 button{font:inherit;color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
-header.top{padding:18px 0 6px}
-h1{font-family:var(--display);font-weight:700;letter-spacing:.04em;font-size:28px;margin:0}
-.lede{color:var(--muted);margin:4px 0 0;max-width:70ch}
-nav.races{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin}
-nav.races button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;
-  padding:4px 6px;cursor:pointer;color:var(--muted);min-width:72px;border-radius:10px}
-nav.races img{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#000;transition:border-color .15s,transform .15s}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+
+/* header: title + race picker */
+header.top{padding:20px 0 4px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.get .lbl{color:var(--muted);font-size:13px;margin-right:2px}
+a.btn{text-decoration:none}
+/* someone opened a shared build: tell them where the mod is */
+.shared{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);
+  padding:14px 16px;margin:4px 0 14px}
+.shared[hidden]{display:none}
+.shared p{margin:0;flex:1 1 320px;color:var(--ink2)}
+.shared p b{color:var(--ink)}
+.shared .get .btn{padding:9px 15px}
+.shared .x{background:none;border:0;color:var(--muted);cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:9px}
+.shared .x:hover{color:var(--ink);background:var(--raised)}
+h1{font-family:var(--display);font-weight:700;letter-spacing:.03em;font-size:28px;line-height:1.15;margin:0}
+.lede{color:var(--muted);margin:4px 0 0;max-width:68ch}
+nav.races{display:flex;gap:4px;overflow-x:auto;padding:14px 2px 12px;scrollbar-width:thin}
+nav.races button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;
+  padding:6px 8px;cursor:pointer;color:var(--muted);min-width:78px;border-radius:12px}
+nav.races img{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#000;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
 nav.races span{font-size:12.5px;white-space:nowrap}
-nav.races button:hover img{transform:translateY(-2px)}
-nav.races button[aria-current="true"]{color:var(--ink)}
-nav.races button[aria-current="true"] img{border-color:var(--accent,var(--gold));box-shadow:0 0 0 3px #0b0d12,0 0 14px -2px var(--accent,var(--gold))}
-nav.races button:focus-visible{outline:2px solid var(--gold)}
+nav.races button:hover{color:var(--ink2)}
+nav.races button:hover img{transform:translateY(-2px);border-color:var(--line2)}
+nav.races button[aria-current="true"]{color:var(--ink);background:var(--surface)}
+nav.races button[aria-current="true"] img{border-color:var(--ink)}
 
-.summary{display:grid;grid-template-columns:112px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);
-  border-radius:var(--r);padding:18px;margin-top:4px}
-.summary .pic{width:112px;height:112px;border-radius:50%;border:2px solid var(--accent,var(--gold));background:#000}
-.summary h2{font-family:var(--display);font-size:26px;margin:0;line-height:1.15}
-.summary .tag{color:var(--muted);margin:2px 0 10px;font-style:italic}
-.summary .role{margin:0 0 12px}
-.summary .role b{color:var(--accent,var(--gold))}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:0 0 12px}
-.facts div{border-left:2px solid var(--line);padding-left:10px}
+/* two columns: the race beside the sky */
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:24px;align-items:start}
+aside.race{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+.race .head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.race .pic{width:168px;height:168px;border-radius:50%;border:2px solid var(--line2);background:#000;margin-bottom:14px}
+.race h2{font-family:var(--display);font-size:27px;font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
+.race .tag{color:var(--muted);margin:4px 0 0;font-style:italic}
+.race .role{margin:16px 0 0;color:var(--ink2)}
+.race .role b{color:var(--ink)}
+details.more{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 0;color:var(--ink2);font-size:14px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary .ic{transition:transform .2s}
+details.more[open] summary .ic{transform:rotate(90deg)}
+.side-open details.more summary{display:none}
+.facts{display:grid;gap:12px;margin:8px 0 0}
 .facts dt{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:0}
-.pros{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:0 0 12px}
+.facts dd{margin:2px 0 0}
+.pros{display:grid;gap:12px;margin:18px 0 0}
+.pros h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 4px}
 .pros ul{margin:0;padding:0;list-style:none}
-.pros li{padding-left:20px;position:relative;margin-bottom:3px}
-.pros li::before{position:absolute;left:0;top:0}
-.pros li.up::before{content:"+";color:var(--ok);font-weight:700}
-.pros li.down::before{content:"\2212";color:var(--bad);font-weight:700}
-.play{margin:0;color:#d8cfbf;border-left:3px solid var(--accent,var(--gold));padding:2px 0 2px 12px}
+.pros li{padding-left:16px;position:relative;margin-bottom:3px}
+.pros li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%}
+.pros li.up::before{background:var(--ok)} .pros li.down::before{background:var(--bad)}
+.play{margin:18px 0 0;color:var(--ink2);font-style:italic}
+.note{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+.note b{color:var(--ink2)}
 
-.planbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 8px}
+/* plan bar */
+.planbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px}
-.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.chip b{font-weight:600}
-.total{font-size:13.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;color:var(--ink2)}
+.chip i,.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.chip b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.total{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .total b{color:var(--ink)}
 .total .warn{color:var(--bad)}
-.btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:13.5px}
-.btn:hover{border-color:#4a5262}
-.btn.primary{background:var(--gold);border-color:var(--gold);color:#1b1407;font-weight:600}
-.btn.primary:hover{filter:brightness(1.07)}
-label.toggle{font-size:13.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--raised);border:1px solid var(--line);border-radius:10px;
+  padding:7px 13px;cursor:pointer;font-size:13.5px;color:var(--ink);transition:border-color .15s,background-color .15s}
+.btn:hover{border-color:var(--line2);background:#20262f}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.primary:hover{background:#ffdb85;border-color:#ffdb85}
+.btn.primary:focus-visible{outline-color:var(--accent)}
+label.toggle{font-size:13.5px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 
-.skybox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#05060a}
-.sky{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.sky svg{display:block;width:100%;height:auto;min-width:880px;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y pinch-zoom}
-.hint{color:var(--muted);font-size:13px;margin:8px 2px 0}
-.swipe{display:none}
-@media (max-width:900px){.swipe{display:inline}}
+/* the sky, zoomable */
+.skybox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#05060a;
+  aspect-ratio:var(--ar,16/9);max-height:calc(100vh - 150px);min-height:280px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.skybox.zoomed{touch-action:none}
+.skybox.pannable{cursor:grab}
+.skybox.dragging{cursor:grabbing}
+.skybox > #svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zoombar{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:3px;
+  background:rgba(19,23,32,.92);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.zoombar button{width:36px;height:36px;display:grid;place-items:center;background:none;border:0;border-radius:9px;cursor:pointer;color:var(--ink)}
+.zoombar button:hover:not(:disabled){background:var(--raised)}
+.zoombar button:disabled{opacity:.35;cursor:default}
+.zoombar output{min-width:46px;text-align:center;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.zoombar .sep{width:1px;height:20px;background:var(--line);margin:0 3px}
+.zhint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(19,23,32,.94);border:1px solid var(--line);
+  border-radius:10px;padding:7px 12px;font-size:13px;color:var(--ink);pointer-events:none;transition:opacity .25s}
+.zhint[hidden]{display:block;opacity:0}
+.hint{color:var(--muted);font-size:13px;margin:10px 2px 0}
+.hint .touch{display:none}
+@media (pointer:coarse){.hint .mouse{display:none}.hint .touch{display:inline}}
 
 .star{cursor:pointer;outline:none}
 .star .face{opacity:0;transition:opacity .15s}
@@ -84,82 +143,184 @@ label.toggle{font-size:13.5px;color:var(--muted);display:inline-flex;gap:6px;ali
 @keyframes pulse{50%{opacity:.25}}
 .ln{transition:opacity .15s}
 .ln.hot{stroke-width:var(--hw)!important;opacity:1!important}
-@media (prefers-reduced-motion:reduce){.star.can .halo{animation:none}}
+@media (prefers-reduced-motion:reduce){.star.can .halo{animation:none}*{transition:none!important}}
 
-#tip{position:fixed;z-index:20;max-width:380px;background:rgba(14,13,16,.96);border:1px solid #3a3440;border-radius:12px;
+/* tooltip and phone sheet */
+#tip{position:fixed;z-index:20;max-width:380px;background:rgba(19,23,32,.97);border:1px solid var(--line2);border-radius:12px;
   padding:12px 14px;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.55);font-size:14px}
 .t-name{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.2}
-.t-kind{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.t-kind{color:var(--muted);font-size:12.5px;margin:3px 0 8px;display:flex;align-items:center;gap:7px}
 .t-text{margin:0 0 8px}
 .t-ranks{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
-.t-ranks span{background:#1d1b22;border:1px solid #302b36;border-radius:6px;padding:1px 7px;font-size:12.5px;font-variant-numeric:tabular-nums}
-.t-ranks span.on{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,#1d1b22)}
-.t-req{color:#c8bfb0;font-size:13px;margin:0 0 4px}
+.t-ranks span{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.t-ranks span.on{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,var(--raised))}
+.t-req{color:var(--ink2);font-size:13px;margin:0 0 4px}
 .t-req b{color:var(--ink);font-weight:600}
-.t-gate{color:#d9b871;font-size:13px;margin:0 0 4px}
+.t-gate{color:var(--ink2);font-size:13px;margin:0 0 4px}
 .t-status{margin-top:8px;font-size:13.5px}
 .t-status.ok{color:var(--ok)} .t-status.bad{color:var(--bad)} .t-status.done{color:var(--ok)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line2);border-radius:16px 16px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto;box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+#sheet .row{display:flex;gap:10px;margin-top:14px}
+#sheet .row .btn{flex:1;padding:12px;font-size:15px}
+#sheet .x{position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--muted);cursor:pointer;border-radius:10px}
 
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#121016;border-top:1px solid #3a3440;border-radius:16px 16px 0 0;
-  padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto;box-shadow:0 -14px 40px rgba(0,0,0,.6)}
-#sheet .row{display:flex;gap:10px;margin-top:12px}
-#sheet .row .btn{flex:1;padding:11px;font-size:15px}
-#sheet .x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:26px;line-height:1;color:var(--muted);padding:6px 10px;cursor:pointer}
-
-.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin:22px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.card h3{margin:0;padding:12px 14px;font-family:var(--display);font-size:18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+/* talent lists */
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:28px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card h3{margin:0;padding:12px 14px;font-family:var(--display);font-size:18px;font-weight:700;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
 .card h3 small{font-family:var(--text);font-size:12.5px;color:var(--muted);font-weight:400}
-.card h3 .pts{margin-left:auto;font-family:var(--text);font-size:13px;color:var(--muted);font-weight:400}
-.tal{display:grid;grid-template-columns:40px 1fr auto;gap:2px 10px;padding:10px 14px;border-bottom:1px solid #1d212b}
+.card h3 .pts{margin-left:auto;font-family:var(--text);font-size:13px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.tal{display:grid;grid-template-columns:40px 1fr auto;gap:2px 10px;padding:10px 14px;border-bottom:1px solid #1b2029}
 .tal:last-child{border-bottom:0}
 .tal img{width:40px;height:40px;border-radius:50%;background:#0a0a0d;border:1.5px solid var(--c);grid-row:span 2}
 .tal .nm{font-weight:600;line-height:1.3}
-.tal .nm em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-left:6px;font-weight:600}
-.tal .nm em.st{color:var(--muted)}
-.tal .tx{grid-column:2/4;color:#cfc6b6;font-size:13.5px}
+.tal .nm em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-left:6px;font-weight:600;
+  border:1px solid var(--line2);border-radius:5px;padding:0 5px;white-space:nowrap}
+.tal .nm em.st{color:var(--muted);border-color:var(--line)}
+.tal .tx{grid-column:2/4;color:var(--ink2);font-size:13.5px}
 .tal .rq{grid-column:2/4;color:var(--muted);font-size:12.5px}
 .tal.learned{background:color-mix(in srgb,var(--c) 7%,transparent)}
 .stp{display:flex;align-items:center;gap:6px}
-.stp button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:17px;line-height:1}
+.stp button{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--raised);cursor:pointer;color:var(--ink)}
+.stp button:hover:not(:disabled){border-color:var(--line2)}
 .stp button:disabled{opacity:.35;cursor:default}
 .stp output{min-width:34px;text-align:center;font-variant-numeric:tabular-nums;font-size:13.5px}
-footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px solid var(--line);margin-top:10px}
 
+/* your build: the bonuses of every learned talent */
+.build{margin:20px 0 0}
+.build .body{padding:14px}
+.build .empty{color:var(--muted);margin:0}
+.bgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px}
+.bgroups h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;display:flex;align-items:center;gap:7px}
+.bgroups ul{margin:0;padding:0;list-style:none}
+.bgroups li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:5px 0;border-bottom:1px solid #1b2029}
+.bgroups li:last-child{border-bottom:0}
+.bgroups .bn{color:var(--ink);font-weight:600;font-size:14px}
+.bgroups .bv{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px;text-align:right;white-space:nowrap}
+.bgroups .bv.muted{color:var(--muted);font-size:12.5px}
+.bgroups .bd{grid-column:1/3;color:var(--ink2);font-size:13px}
+.build .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.build .acts span{color:var(--muted);font-size:13px}
+
+/* build card preview */
+dialog#cardDlg{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:18px;width:min(760px,calc(100vw - 24px));
+  max-height:calc(100vh - 24px);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+dialog#cardDlg::backdrop{background:rgba(5,6,10,.72)}
+#cardDlg h3{margin:0 40px 12px 0;font-family:var(--display);font-size:20px}
+#cardDlg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+#cardDlg .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#cardDlg .row .btn{padding:10px 16px}
+#cardDlg .x{position:absolute;right:10px;top:10px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--muted);cursor:pointer;border-radius:10px}
+#cardDlg .x:hover{color:var(--ink);background:var(--raised)}
+#cardDlg .msg{color:var(--muted);font-size:13px;margin:10px 0 0;min-height:1.2em}
+
+/* footer: support + where the data comes from */
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:28px}
+.support{display:grid;grid-template-columns:auto 1fr;gap:20px 24px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.support img{width:132px;height:132px;border-radius:10px;background:#fff;padding:6px;display:block}
+.support h2{font-family:var(--display);font-size:21px;margin:0;color:var(--ink)}
+.support p{margin:6px 0 0;color:var(--ink2);font-size:14px;max-width:62ch}
+.support .addr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.support code{font:13.5px/1.3 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);
+  border-radius:8px;padding:7px 10px;overflow-wrap:anywhere}
+.support .small{font-size:12.5px;color:var(--muted)}
+
+/* narrower: race above the sky, details folded */
+@media (max-width:1099px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px}
+  aside.race{position:static;max-height:none;padding:16px}
+  .race .head{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;text-align:left}
+  .race .pic{width:88px;height:88px;margin:0;grid-row:span 3}
+  .race .role{grid-column:2;margin-top:8px}
+  .facts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px}
+  .pros{grid-template-columns:1fr 1fr;gap:12px 24px}
+}
 @media (max-width:640px){
-  h1{font-size:22px}
-  .summary{display:block;padding:14px}
-  .summary .pic{width:72px;height:72px;float:left;margin:0 12px 6px 0}
-  .summary .facts,.summary .pros{clear:both}
-  .summary h2{font-size:21px}
+  .wrap{padding:0 14px}
+  h1{font-size:23px}
+  .race .pic{width:64px;height:64px}
+  .race h2{font-size:22px}
+  .race .role{grid-column:1/3;margin-top:12px}
   .pros{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr 1fr}
+  .skybox{aspect-ratio:4/5;max-height:72vh}
+  .planbar .total{flex-basis:100%;order:-1}
   .lists{grid-template-columns:1fr}
+  .support{grid-template-columns:1fr;justify-items:start}
+  dialog#cardDlg{padding:14px}
+  #cardDlg .row .btn{flex:1 1 auto}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Emberskald Talents</h1>
-    <p class="lede">Every race's talent constellation for Valheim, read straight from the mod. Pick a race, hover or tap a star, and plan a build.</p>
+    <div class="titlerow">
+      <div>
+        <h1>Emberskald Talents</h1>
+        <p class="lede">Every race's talent constellation for Valheim, read straight from the mod. Pick a race, hover or tap a star, and plan a build.</p>
+      </div>
+      <div class="get" aria-label="Download the mod">
+        <span class="lbl">Free mod:</span>
+        <a class="btn" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus Mods</a>
+        <a class="btn" href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Thunderstore</a>
+      </div>
+    </div>
+    <section class="shared" id="shared" hidden aria-label="Get the mod"></section>
     <nav class="races" id="races" aria-label="Choose a race"></nav>
   </header>
-  <main>
-    <section class="summary" id="summary"></section>
-    <div class="planbar">
-      <div class="chips" id="chips"></div>
-      <span class="total" id="total"></span>
-      <label class="toggle"><input type="checkbox" id="names"> Names</label>
-      <button class="btn" id="reset" type="button">Reset</button>
-      <button class="btn primary" id="share" type="button">Copy build link</button>
-    </div>
-    <div class="skybox"><div class="sky" id="sky"><svg id="svg" role="img" aria-label="Talent constellation"></svg></div></div>
-    <p class="hint" id="hint">Hover a star to read it. Click to add a rank, right-click to take one back. <span class="swipe">Swipe sideways to see the whole sky. </span>Tap a star on a phone.</p>
-    <div class="lists" id="lists"></div>
-  </main>
-  <footer id="foot"></footer>
+  <div class="layout">
+    <aside class="race" id="race" aria-label="About this race"></aside>
+    <main>
+      <div class="planbar">
+        <div class="chips" id="chips"></div>
+        <span class="total" id="total"></span>
+        <label class="toggle"><input type="checkbox" id="names"> Names</label>
+        <button class="btn" id="reset" type="button">Reset</button>
+        <button class="btn primary" id="share" type="button"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4l2.8-2.8M7.2 4.6l1.1-1.1a2.6 2.6 0 013.7 3.7l-1.1 1.1M8.8 11.4l-1.1 1.1a2.6 2.6 0 01-3.7-3.7l1.1-1.1"/></svg><span>Copy build link</span></button>
+      </div>
+      <div class="skybox" id="skybox">
+        <svg id="svg" role="img" aria-label="Talent constellation"></svg>
+        <div class="zoombar" role="toolbar" aria-label="Zoom">
+          <button type="button" id="zout" aria-label="Zoom out"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+          <output id="zlevel" aria-live="polite">100%</output>
+          <button type="button" id="zin" aria-label="Zoom in"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" id="zfit" aria-label="Fit the whole tree"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+        </div>
+        <div class="zhint" id="zhint" hidden>Hold Ctrl and scroll to zoom</div>
+      </div>
+      <p class="hint" id="hint"><span class="mouse">Hover a star to read it. Click to add a rank, right-click to take one back. Zoom with the buttons, Ctrl + scroll or a trackpad pinch; drag to move.</span><span class="touch">Tap a star to read and learn it. Pinch to zoom, drag to move.</span></p>
+      <section class="card build" id="build" aria-labelledby="build-h"></section>
+      <div class="lists" id="lists"></div>
+    </main>
+  </div>
+  <footer>
+    <section class="support" aria-labelledby="support-h">
+      <img src="assets/support-qr.png" alt="QR code of the USDT (TRC20) donation address" width="132" height="132" loading="lazy">
+      <div>
+        <h2 id="support-h">Support Emberskald</h2>
+        <p>Emberskald Talents and Races are free and made in spare time. If you enjoy them, a small donation keeps new talents coming.
+          Donations are welcome in <b>USDT</b> on the <b>TRC20 (Tron)</b> network: scan the code with your phone or copy the address.</p>
+        <div class="addr"><code id="addr">TGt3FQmv8AFPqbj6PnQGUAmemV9gDNm4bt</code><button class="btn" type="button" id="copyAddr">Copy address</button></div>
+        <p class="small">Send only USDT on TRC20; other coins or networks cannot be recovered. Binance users: Binance Pay to Binance ID 364154350.</p>
+      </div>
+    </section>
+    <p id="foot"></p>
+  </footer>
 </div>
+<dialog id="cardDlg" aria-labelledby="cardDlg-h">
+  <button class="x" type="button" id="cardClose" aria-label="Close"></button>
+  <h3 id="cardDlg-h">Your build card</h3>
+  <img id="cardImg" alt="Build card: the constellation with your learned talents and their bonuses">
+  <div class="row">
+    <button class="btn primary" type="button" id="cardSave">Download image</button>
+    <button class="btn" type="button" id="cardShare" hidden>Share</button>
+    <button class="btn" type="button" id="cardLink">Copy build link</button>
+  </div>
+  <p class="msg" id="cardMsg" aria-live="polite"></p>
+</dialog>
 <div id="tip" hidden></div>
 <div id="sheet" hidden role="dialog" aria-modal="false" aria-label="Talent details"></div>
 <script>
@@ -167,6 +328,18 @@ const D = {"talentsVersion":"1.2.44","racesVersion":"1.4.32","budget":100,"bosse
 const NS = "http://www.w3.org/2000/svg";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const ICON = {
+  plus: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>',
+  minus: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>',
+  close: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+  chev: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>',
+  image: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM2.5 10.5l3-3 3 3 2-2 3 3"/><circle cx="10.5" cy="6.2" r="1"/></svg>',
+};
+const SITE = "https://magiccauldron.github.io/emberskald-talents/";
+const GET = {
+  talents: { nexus: "https://www.nexusmods.com/valheim/mods/5016", ts: "https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" },
+  races: { nexus: "https://www.nexusmods.com/valheim/mods/5002", ts: "https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Races/" },
+};
 const node = {}, treeOf = {};
 for (const t of Object.values(D.trees)) for (const n of t.nodes) { node[n.id] = n; treeOf[n.id] = t; }
 const views = [...D.views.filter(v => v.id !== "none"), ...D.views.filter(v => v.id === "none")];
@@ -204,8 +377,6 @@ const total = () => viewTrees().reduce((s, t) => s + pointsIn(t), 0);
 const needPts = n => n.tier === "Basic" ? 0 : n.tier === "Keystone" ? 5 : 10;
 function gateBoss(n) {
   if (n.tier === "Basic") return "";
-  const t = treeOf[n.id];
-  if (t.race) return n.tier === "Keystone" ? view.gates.key : view.gates.cap;
   return n.tier === "Keystone" ? view.gates.key : view.gates.cap;
 }
 function whyNot(n) {
@@ -258,48 +429,49 @@ function readHash() {
   return i < 0 ? { race: h || null, b: null } : { race: h.slice(0, i), b: h.slice(i + 1) };
 }
 
-// ---------------------------------------------------------------- race picker and summary
+// ---------------------------------------------------------------- race picker and the race column
 function buildNav() {
   const nav = $("#races");
   for (const v of views) {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.id = v.id;
-    const r = D.races[v.id];
-    b.style.setProperty("--accent", r ? r.accent : "#ffd166");
     b.innerHTML = `<img src="assets/portraits/${v.id}.webp" alt="" loading="lazy"><span>${esc(v.name)}</span>`;
     b.addEventListener("click", () => show(v.id));
     nav.appendChild(b);
   }
 }
+const wide = matchMedia("(min-width:1100px)");
 function gateText(k) { return k ? "after " + boss(k) : "right away"; }
-function summary() {
+function raceColumn() {
   const r = D.races[view.id];
-  const el = $("#summary");
-  document.documentElement.style.setProperty("--accent", r ? r.accent : "#ffd166");
-  const gates = `<div><dt>Keystones / capstones</dt><dd>Keystones open ${gateText(view.gates.key)} (5 points in the tree), capstones ${gateText(view.gates.cap)} (10 points)</dd></div>`;
+  const gates = `<div><dt>Keystones and capstones</dt><dd>Keystones open ${gateText(view.gates.key)} (5 points in the tree), capstones ${gateText(view.gates.cap)} (10 points)</dd></div>`;
+  let head, more;
   if (!r) {
-    el.innerHTML = `<img class="pic" src="assets/portraits/none.webp" alt="">
-      <div><h2>No race</h2><p class="tag">Emberskald Talents on its own</p>
-      <p class="role">Without Emberskald Races (or before you pick a race) you get two general trees: <b>Offensive</b> and <b>Defensive</b>. With Emberskald Races installed, every race gets its own three trees instead, shaped like its weapon.</p>
-      <dl class="facts">${gates}<div><dt>Points</dt><dd>${D.pointsPerLevel} point per level, ${(D.maxLevel - 1) * D.pointsPerLevel} at level ${D.maxLevel} (default)</dd></div></dl></div>`;
-    return;
+    head = `<img class="pic" src="assets/portraits/none.webp" alt=""><h2>No race</h2><p class="tag">Emberskald Talents on its own</p>
+      <p class="role">Without Emberskald Races (or before you pick a race) you get two general trees: <b>Offensive</b> and <b>Defensive</b>. With Emberskald Races installed, every race gets its own three trees instead, shaped like its weapon.</p>`;
+    more = `<dl class="facts">${gates}<div><dt>Points</dt><dd>${D.pointsPerLevel} point per level, ${(D.maxLevel - 1) * D.pointsPerLevel} at level ${D.maxLevel} (default)</dd></div></dl>`;
+  } else {
+    const extra = (view.extra || []).map(id => D.trees[id].name);
+    head = `<img class="pic" src="assets/portraits/${view.id}.webp" alt="${esc(r.name)} portrait"><h2>${esc(r.name)}</h2><p class="tag">${esc(r.tagline)}</p>
+      <p class="role"><b>${esc(r.role)}.</b> ${esc(r.roleText)}</p>`;
+    more = `<dl class="facts">
+        <div><dt>Race power</dt><dd>${esc(r.power)} (${cooldown(r.cooldown)})</dd></div>
+        <div><dt>Strongest</dt><dd>${esc(r.shines)}</dd></div>
+        <div><dt>Race skills</dt><dd>${esc(r.skills.join(", "))}${r.resist ? " · resists " + esc(r.resist.toLowerCase()) : ""}</dd></div>
+        ${gates}
+      </dl>
+      <div class="pros"><div><h3>Strengths</h3><ul>${r.strengths.map(s => `<li class="up">${esc(s)}</li>`).join("")}</ul></div>
+        <div><h3>Weaknesses</h3><ul>${r.weak.map(s => `<li class="down">${esc(s)}</li>`).join("")}</ul></div></div>
+      <p class="play">${esc(r.playstyle)}</p>
+      ${view.lodge ? `<p class="note">Wildwood kin also get the <b>Hunting Lodge</b>: trophy masteries paid with trophies. It fills from the creatures in your game, so it is not shown here.</p>` : ""}
+      ${extra.length ? `<p class="note">Also: <b>${esc(extra.join(", "))}</b>, upgrades for the race power (in the lists below the tree).</p>` : ""}`;
   }
-  const extra = (view.extra || []).map(id => D.trees[id].name);
-  el.innerHTML = `<img class="pic" src="assets/portraits/${view.id}.webp" alt="${esc(r.name)} portrait">
-    <div><h2>${esc(r.name)}</h2><p class="tag">${esc(r.tagline)}</p>
-    <p class="role"><b>${esc(r.role)}.</b> ${esc(r.roleText)}</p>
-    <dl class="facts">
-      <div><dt>Race power</dt><dd>${esc(r.power)} (${cooldown(r.cooldown)})</dd></div>
-      <div><dt>Strongest</dt><dd>${esc(r.shines)}</dd></div>
-      <div><dt>Race skills</dt><dd>${esc(r.skills.join(", "))}${r.resist ? " · resists " + esc(r.resist.toLowerCase()) : ""}</dd></div>
-      ${gates}
-    </dl>
-    <div class="pros"><ul>${r.strengths.map(s => `<li class="up">${esc(s)}</li>`).join("")}</ul><ul>${r.weak.map(s => `<li class="down">${esc(s)}</li>`).join("")}</ul></div>
-    <p class="play">${esc(r.playstyle)}</p>
-    ${view.lodge ? `<p class="hint">Wildwood kin also get the <b>Hunting Lodge</b>: trophy masteries paid with trophies. It fills from the creatures in your game, so it is not shown here.</p>` : ""}
-    ${extra.length ? `<p class="hint">Also: <b>${esc(extra.join(", "))}</b>, upgrades for the race power (in the list below).</p>` : ""}
-    </div>`;
+  const name = r ? "the " + r.name : "playing without a race";
+  $("#race").innerHTML = `<div class="head">${head}</div>
+    <details class="more"${wide.matches ? " open" : ""}><summary>${ICON.chev}<span>More about ${esc(name)}: power, strengths, playstyle</span></summary>${more}</details>`;
 }
+wide.addEventListener("change", () => { const d = $("#race details"); if (d) d.open = wide.matches; document.body.classList.toggle("side-open", wide.matches); });
+document.body.classList.toggle("side-open", wide.matches);
 
 // ---------------------------------------------------------------- the sky
 function el(tag, attrs, parent) {
@@ -317,7 +489,6 @@ function lineLit(rule) {
 function drawSky() {
   const svg = $("#svg"), [W, H] = view.box, sc = view.scale;
   svg.innerHTML = "";
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const defs = el("defs", {}, svg);
   for (const t of viewTrees()) {
     for (const [id, w] of [["g", 0], ["w", 0.6]]) {
@@ -340,7 +511,7 @@ function drawSky() {
   const clip = el("clipPath", { id: "pclip" }, defs); el("circle", { cx, cy, r: R }, clip);
   el("circle", { cx, cy, r: R * 1.35, fill: "url(#g-" + (view.trees[2] || view.trees[0]).replace(/\W/g, "_") + ")", opacity: .35 }, svg);
   el("image", { href: `assets/portraits/${view.id}.webp`, x: cx - R, y: cy - R, width: 2 * R, height: 2 * R, "clip-path": "url(#pclip)" }, svg);
-  el("circle", { cx, cy, r: R, fill: "none", stroke: (D.races[view.id] || {}).accent || "#ffd166", "stroke-width": 3 * sc, opacity: .9 }, svg);
+  el("circle", { cx, cy, r: R, fill: "none", stroke: "#ece4d4", "stroke-width": 2.5 * sc, opacity: .75 }, svg);
 
   for (const d of view.deco) { const a = P(d), b = P(d.slice(2)); el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: D.trees[d[4]].color, "stroke-opacity": .16, "stroke-width": 1.5 * sc }, svg); }
   const lines = el("g", {}, svg), stars = el("g", { id: "stars" }, svg);
@@ -418,11 +589,116 @@ function paint() {
 }
 function hot(id) { for (const o of lineEls) o.core.classList.toggle("hot", !!id && o.touch.includes(id)); }
 
+// ---------------------------------------------------------------- zoom and pan: the svg viewBox follows Z
+// Z.s = screen pixels per sky unit; fit = the sky fills the box (on a phone: full height, centred on the portrait)
+const box = $("#skybox"), svgEl = $("#svg");
+const Z = { s: 1, cx: 0, cy: 0, min: 1, fit: 1, max: 4 };
+const boxSize = () => [box.clientWidth || 1, box.clientHeight || 1];
+function zoomLimits() {
+  const [W, H] = view.box, [w, h] = boxSize();
+  Z.min = Math.min(w / W, h / H);
+  Z.fit = Math.max(w / W, h / H);
+  Z.max = Z.fit * 4;
+}
+function applyZoom() {
+  const [W, H] = view.box, [w, h] = boxSize();
+  Z.s = Math.min(Z.max, Math.max(Z.min, Z.s));
+  const vw = w / Z.s, vh = h / Z.s;
+  Z.cx = vw >= W ? W / 2 : Math.min(W - vw / 2, Math.max(vw / 2, Z.cx));
+  Z.cy = vh >= H ? H / 2 : Math.min(H - vh / 2, Math.max(vh / 2, Z.cy));
+  svgEl.setAttribute("viewBox", `${(Z.cx - vw / 2).toFixed(2)} ${(Z.cy - vh / 2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+  box.classList.toggle("zoomed", Z.s > Z.fit * 1.01);
+  box.classList.toggle("pannable", vw < W - 1 || vh < H - 1);
+  $("#zin").disabled = Z.s >= Z.max * .999;
+  $("#zout").disabled = Z.s <= Z.min * 1.001;
+  $("#zlevel").textContent = Math.round(Z.s / Z.fit * 100) + "%";
+}
+function zoomFit() { zoomLimits(); Z.s = Z.fit; Z.cx = view.center[0]; Z.cy = view.box[1] / 2; applyZoom(); }
+function zoomAt(s, px, py) {            // keep the sky point under (px, py) where it is
+  const [w, h] = boxSize();
+  const X = Z.cx + (px - w / 2) / Z.s, Y = Z.cy + (py - h / 2) / Z.s;
+  Z.s = Math.min(Z.max, Math.max(Z.min, s));
+  Z.cx = X - (px - w / 2) / Z.s; Z.cy = Y - (py - h / 2) / Z.s;
+  applyZoom();
+}
+function zoomBy(f) { const [w, h] = boxSize(); zoomAt(Z.s * f, w / 2, h / 2); }
+$("#zin").addEventListener("click", () => zoomBy(1.4));
+$("#zout").addEventListener("click", () => zoomBy(1 / 1.4));
+$("#zfit").addEventListener("click", zoomFit);
+new ResizeObserver(() => { if (!view) return; const k = Z.s / Z.fit; zoomLimits(); Z.s = k * Z.fit; applyZoom(); }).observe(box);
+
+let hintTimer = 0;
+box.addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey)) {               // plain scrolling keeps scrolling the page
+    const h = $("#zhint"); h.hidden = false; clearTimeout(hintTimer); hintTimer = setTimeout(() => h.hidden = true, 1300);
+    return;
+  }
+  e.preventDefault();
+  const r = box.getBoundingClientRect(), d = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  zoomAt(Z.s * Math.exp(-d * 0.0025), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+box.addEventListener("dblclick", e => {
+  if (e.target.closest(".star, .zoombar")) return;
+  const r = box.getBoundingClientRect();
+  zoomAt(Z.s * 1.6, e.clientX - r.left, e.clientY - r.top);
+});
+// drag to pan, two fingers to pinch; a drag never counts as a click on a star
+const pts = new Map();
+let drag = null, pinch = null, moved = false, eatClick = false, tapStar = null;
+function startDrag(x, y) { drag = { x, y, cx: Z.cx, cy: Z.cy }; }
+const starAt = e => e.target.closest && e.target.closest(".star");
+box.addEventListener("pointerdown", e => {
+  lastPointer = e.pointerType || "mouse";
+  eatClick = false;
+  tapStar = e.pointerType === "touch" && e.isPrimary ? starAt(e) : null;
+  if (e.target.closest(".zoombar") || (e.pointerType === "mouse" && e.button !== 0)) return;
+  if (e.isPrimary) { pts.clear(); pinch = null; }      // a new first finger: forget pointers whose "up" never arrived
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 1) { moved = false; startDrag(e.clientX, e.clientY); }
+  else if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: Z.s }; drag = null; moved = true; hideTip();
+  }
+});
+box.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && pts.size >= 2) {
+    const [a, b] = [...pts.values()], r = box.getBoundingClientRect();
+    zoomAt(pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+    return;
+  }
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!moved) {
+    if (Math.hypot(dx, dy) < 6 || !box.classList.contains("pannable")) return;
+    moved = true; hideTip(); box.classList.add("dragging");
+    try { box.setPointerCapture(e.pointerId); } catch {}
+  }
+  Z.cx = drag.cx - dx / Z.s; Z.cy = drag.cy - dy / Z.s; applyZoom();
+});
+function endPointer(e) {
+  // a finger that went down and up on the same star without moving is a tap: open it here, not on "click",
+  // because phones drop the click after some gestures
+  if (e.type === "pointerup" && e.pointerType === "touch" && !moved && pts.size <= 1) {
+    const g = document.elementFromPoint(e.clientX, e.clientY)?.closest(".star");
+    if (g && g === tapStar) openSheet(g._n);
+    else if (!g && !e.target.closest(".zoombar") && !sheet.hidden) closeSheet();
+  }
+  if (!pts.delete(e.pointerId)) return;
+  if (pts.size < 2) pinch = null;
+  if (pts.size === 1) { const [p] = pts.values(); startDrag(p[0], p[1]); }      // pinch ended, keep panning with one finger
+  if (!pts.size) { if (moved) eatClick = true; drag = null; box.classList.remove("dragging"); }
+}
+box.addEventListener("pointerup", endPointer);
+box.addEventListener("pointercancel", endPointer);
+box.addEventListener("click", e => { if (eatClick) { e.stopPropagation(); e.preventDefault(); eatClick = false; } }, true);
+
 // ---------------------------------------------------------------- tooltip text (as TalentMenu.NodeTip)
 function tipHTML(n) {
   const t = treeOf[n.id], r = rank(n);
   const kind = n.tier === "Basic" ? `Rank ${r}/${n.max} · 1 point per rank` : `${n.tier} · costs ${n.cost} points`;
-  let h = `<div class="t-name" style="color:${t.color}">${esc(n.name)}</div><div class="t-kind">${esc(t.name)} · ${kind}</div><p class="t-text">${esc(n.text)}</p>`;
+  let h = `<div class="t-name">${esc(n.name)}</div><div class="t-kind"><i class="dot" style="background:${t.color}"></i>${esc(t.name)} · ${kind}</div><p class="t-text">${esc(n.text)}</p>`;
   if (n.fmt !== "Flag" && n.keys.length && n.max > 1)
     h += `<div class="t-ranks" style="--c:${t.color}">` + Array.from({ length: n.max }, (_, i) =>
       `<span class="${i + 1 === r ? "on" : ""}">Rank ${i + 1}: ${fmtValue(n.fmt, valueAt(n, i + 1))}</span>`).join("") + `</div>`;
@@ -439,7 +715,7 @@ function tipHTML(n) {
   const why = whyNot(n);
   h += why === "Maxed" ? `<div class="t-status done">Learned (max rank)</div>`
     : why ? `<div class="t-status bad">${esc(why)}</div>`
-    : `<div class="t-status ok">${lastPointer === "touch" ? "Tap + to learn" : "Click to learn"} (${n.cost} point${n.cost === 1 ? "" : "s"})</div>`;
+    : `<div class="t-status ok">${lastPointer === "touch" ? "Tap Learn to add a rank" : "Click to learn"} (${n.cost} point${n.cost === 1 ? "" : "s"})</div>`;
   return h;
 }
 const tip = $("#tip");
@@ -456,9 +732,9 @@ const sheet = $("#sheet");
 function openSheet(n) {
   sel = n.id; hideTip();
   const why = whyNotRemove(n);
-  sheet.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>${tipHTML(n)}
-    <div class="row"><button class="btn" type="button" data-a="-" ${rank(n) && !why ? "" : "disabled"}>− Take back</button>
-    <button class="btn primary" type="button" data-a="+" ${whyNot(n) ? "disabled" : ""}>+ Learn</button></div>`;
+  sheet.innerHTML = `<button class="x" type="button" aria-label="Close">${ICON.close}</button>${tipHTML(n)}
+    <div class="row"><button class="btn" type="button" data-a="-" ${rank(n) && !why ? "" : "disabled"}>${ICON.minus}Take back</button>
+    <button class="btn primary" type="button" data-a="+" ${whyNot(n) ? "disabled" : ""}>${ICON.plus}Learn</button></div>`;
   sheet.hidden = false;
   sheet.querySelector(".x").onclick = closeSheet;
   sheet.querySelector('[data-a="+"]').onclick = () => { learn(n); openSheet(n); };
@@ -468,18 +744,17 @@ function openSheet(n) {
 function closeSheet() { sheet.hidden = true; sel = null; paint(); hot(null); }
 
 function wireSky() {
-  const svg = $("#svg");
+  const svg = svgEl;
   const starOf = e => e.target.closest && e.target.closest(".star");
-  svg.addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; });
   svg.addEventListener("pointerover", e => {
-    const g = starOf(e); if (!g || lastPointer === "touch" && e.pointerType === "touch") return;
+    const g = starOf(e); if (!g || box.classList.contains("dragging") || e.pointerType === "touch") return;
     hot(g._n.id); showTip(g._n, e.clientX, e.clientY);
   });
-  svg.addEventListener("pointermove", e => { const g = starOf(e); if (g && e.pointerType !== "touch" && !tip.hidden) showTip(g._n, e.clientX, e.clientY); });
+  svg.addEventListener("pointermove", e => { const g = starOf(e); if (g && e.pointerType !== "touch" && !tip.hidden && !box.classList.contains("dragging")) showTip(g._n, e.clientX, e.clientY); });
   svg.addEventListener("pointerout", e => { const g = starOf(e); if (g && !g.contains(e.relatedTarget)) { hideTip(); if (sheet.hidden) hot(null); } });
   svg.addEventListener("click", e => {
+    if (lastPointer === "touch") return;             // touch taps are handled on pointerup (see endPointer)
     const g = starOf(e); if (!g) { if (!sheet.hidden) closeSheet(); return; }
-    if (lastPointer === "touch") { openSheet(g._n); return; }
     learn(g._n); showTip(g._n, e.clientX, e.clientY);
   });
   svg.addEventListener("contextmenu", e => {
@@ -518,7 +793,7 @@ function bar() {
 function lists() {
   const box = $("#lists");
   box.innerHTML = viewTrees().map(t => `<section class="card" style="--c:${t.color}">
-    <h3><span style="color:${t.color}">${esc(t.name)}</span><small>${esc(t.slot === 2 ? "Race" : t.slot === 3 ? "Power upgrades" : t.sub)}</small><span class="pts">${pointsIn(t)} pts</span></h3>
+    <h3><i class="dot" style="background:${t.color}"></i><span>${esc(t.name)}</span><small>${esc(t.slot === 2 ? "Race" : t.slot === 3 ? "Power upgrades" : t.sub)}</small><span class="pts">${pointsIn(t)} pts</span></h3>
     ${t.nodes.map(n => {
       const r = rank(n), canAdd = !whyNot(n), canSub = r > 0 && !whyNotRemove(n);
       const tag = n.tier !== "Basic" ? `<em>${n.tier} · ${n.cost} pts</em>` : n.starter ? `<em class="st">Start</em>` : "";
@@ -529,9 +804,9 @@ function lists() {
       return `<div class="tal${r ? " learned" : ""}" data-id="${n.id}">
         <img src="assets/icons/${n.icon}.webp" alt="" loading="lazy">
         <div class="nm">${esc(n.name)}${tag}</div>
-        <div class="stp"><button type="button" data-a="-" aria-label="Take back a rank of ${esc(n.name)}" ${canSub ? "" : "disabled"}>−</button>
+        <div class="stp"><button type="button" data-a="-" aria-label="Take back a rank of ${esc(n.name)}" ${canSub ? "" : "disabled"}>${ICON.minus}</button>
           <output>${r}/${n.max}</output>
-          <button type="button" data-a="+" aria-label="Learn ${esc(n.name)}" ${canAdd ? "" : "disabled"} title="${esc(whyNot(n) || "Learn")}">+</button></div>
+          <button type="button" data-a="+" aria-label="Learn ${esc(n.name)}" ${canAdd ? "" : "disabled"} title="${esc(whyNot(n) || "Learn")}">${ICON.plus}</button></div>
         <div class="tx">${esc(n.text)}</div>${req ? `<div class="rq">${esc(req)}</div>` : ""}</div>`;
     }).join("")}</section>`).join("");
 }
@@ -541,40 +816,235 @@ $("#lists").addEventListener("click", e => {
   b.dataset.a === "+" ? learn(n) : unlearn(n);
 });
 
-function changed() { ranksBy[view.id] = ranks; paint(); bar(); lists(); writeHash(); }
+// ---------------------------------------------------------------- your build: the bonus of every learned talent
+function bonusOf(n) {
+  const r = rank(n);
+  if (n.fmt === "Flag" || !n.keys.length) return { v: n.tier !== "Basic" ? n.tier : "", d: n.text, quiet: true };
+  if (n.keys.length > 1) return { v: n.max > 1 ? "rank " + r + "/" + n.max : "", d: n.text, quiet: true };
+  return { v: fmtValue(n.fmt, valueAt(n, r)), d: "" };
+}
+const learnedGroups = () => viewTrees()
+  .map(t => ({ t, items: t.nodes.filter(n => rank(n) > 0).map(n => ({ n, ...bonusOf(n) })) }))
+  .filter(g => g.items.length);
+function buildMeta() { const n = total(); return { n, lvl: Math.ceil(n / D.pointsPerLevel) + 1, boss: bossesNeeded() }; }
+const buildURL = () => SITE + "#" + hashNow();
+function buildPanel() {
+  const groups = learnedGroups(), m = buildMeta();
+  const body = groups.length ? `<div class="bgroups">${groups.map(g => `<div>
+      <h4><i class="dot" style="background:${g.t.color}"></i>${esc(g.t.name)} · ${pointsIn(g.t)} pts</h4>
+      <ul>${g.items.map(i => `<li><span class="bn">${esc(i.n.name)}</span><span class="bv${i.quiet ? " muted" : ""}">${esc(i.v)}</span>${i.d ? `<span class="bd">${esc(i.d)}</span>` : ""}</li>`).join("")}</ul>
+    </div>`).join("")}</div>`
+    : `<p class="empty">Learn talents in the sky above or in the lists below, and your bonuses add up here.</p>`;
+  $("#build").innerHTML = `<h3 id="build-h"><span>Your build</span><span class="pts">${m.n} pts${m.n ? " · level " + m.lvl : ""}</span></h3>
+    <div class="body">${body}</div>
+    <div class="acts"><button class="btn" type="button" id="cardBtn" ${groups.length ? "" : "disabled"}>${ICON.image}<span>Make a build card</span></button>
+      <span>A picture of your constellation and bonuses, to share on Discord or anywhere.</span></div>`;
+  $("#cardBtn").onclick = openCard;
+}
+
+// ---------------------------------------------------------------- the build card: a PNG drawn on a canvas
+const imgs = {};
+const loadImg = src => imgs[src] ||= new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+function fitText(x, s, w) {
+  if (x.measureText(s).width <= w) return s;
+  while (s.length > 1 && x.measureText(s + "…").width > w) s = s.slice(0, -1);
+  return s.trimEnd() + "…";
+}
+async function renderCard() {
+  try { await Promise.all([document.fonts.load('700 40px "Cinzel"'), document.fonts.load('700 15px "Cinzel"')]); } catch {}
+  const [W, H] = view.box, CW = 1200, k = CW / W, SH = Math.round(H * k), BAND = 410, PAD = 44, sc = view.scale;
+  const c = document.createElement("canvas"); c.width = CW; c.height = SH + BAND;
+  const x = c.getContext("2d"), m = buildMeta(), groups = learnedGroups();
+  const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', SERIF = '"Cinzel",Georgia,serif';
+  const Pk = p => { const q = P(p); return [q[0] * k, q[1] * k]; };
+  const seg = (a, b) => { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); };
+  const disc = (cx, cy, r) => { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); };
+  x.fillStyle = "#0b0d12"; x.fillRect(0, 0, c.width, c.height);
+
+  // the sky
+  const art = view.art && await loadImg(view.art);
+  if (art) x.drawImage(art, 0, 0, CW, SH);
+  else {
+    const g = x.createRadialGradient(CW / 2, SH * .52, 0, CW / 2, SH * .52, CW * .7);
+    g.addColorStop(0, "#1b2233"); g.addColorStop(1, "#05060a"); x.fillStyle = g; x.fillRect(0, 0, CW, SH);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    x.fillStyle = "#fff";
+    for (let i = 0; i < 260; i++) { const a = rnd() * CW, b = rnd() * SH, r = (rnd() * 1.6 + .3) * k; x.globalAlpha = rnd() * .6 + .1; disc(a, b, r); x.fill(); }
+    x.globalAlpha = 1;
+  }
+  x.lineCap = "round";
+  for (const d of view.deco) { x.strokeStyle = rgba(D.trees[d[4]].color, .16); x.lineWidth = 1.5 * sc * k; seg(Pk(d), Pk(d.slice(2))); }
+  for (const L of view.lines) {
+    const a = Pk(L), b = Pk(L.slice(2)), col = D.trees[L[4]].color;
+    if (lineLit(L[5])) {
+      x.strokeStyle = rgba(col, .3); x.lineWidth = 7 * sc * k; seg(a, b);
+      x.strokeStyle = mix(col, .5, .95); x.lineWidth = 2.2 * sc * k; seg(a, b);
+    } else { x.strokeStyle = rgba(col, .45); x.lineWidth = 1.6 * sc * k; seg(a, b); }
+  }
+  // portrait in the middle
+  const [pcx, pcy] = [view.center[0] * k, view.center[1] * k], R = view.r0 * sc * k;
+  const por = await loadImg(`assets/portraits/${view.id}.webp`);
+  const glowCol = D.trees[view.trees[2] || view.trees[0]].color;
+  let g = x.createRadialGradient(pcx, pcy, 0, pcx, pcy, R * 1.35);
+  g.addColorStop(0, rgba(glowCol, .35)); g.addColorStop(1, rgba(glowCol, 0)); x.fillStyle = g; disc(pcx, pcy, R * 1.35); x.fill();
+  if (por) { x.save(); disc(pcx, pcy, R); x.clip(); x.drawImage(por, pcx - R, pcy - R, 2 * R, 2 * R); x.restore(); }
+  x.strokeStyle = "rgba(236,228,212,.75)"; x.lineWidth = 2.5 * sc * k; disc(pcx, pcy, R); x.stroke();
+  // stars: learned ones lit with their icon, the rest as faint points
+  for (const t of viewTrees()) for (const n of t.nodes) {
+    const p = view.pos[n.id]; if (!p) continue;
+    const [sx, sy] = Pk(p), S = p[2] * sc * k, r = rank(n), goal = n.tier !== "Basic", halo = S * (n.tier === "Capstone" ? 1.5 : goal ? 1.25 : 1);
+    g = x.createRadialGradient(sx, sy, 0, sx, sy, halo);
+    g.addColorStop(0, rgba(t.color, r ? .55 : .3)); g.addColorStop(1, rgba(t.color, 0));
+    x.fillStyle = g; disc(sx, sy, r ? halo : halo * .6); x.fill();
+    if (!r) { x.fillStyle = rgba(t.color, n.planned ? .35 : .8); disc(sx, sy, S * (goal ? .1 : .075) + .8); x.fill(); continue; }
+    x.fillStyle = "rgba(8,7,9,.88)"; disc(sx, sy, S / 2); x.fill();
+    x.strokeStyle = t.color; x.lineWidth = S * .07; disc(sx, sy, S / 2 - S * .04); x.stroke();
+    const ic = await loadImg(`assets/icons/${n.icon}.webp`);
+    if (ic) x.drawImage(ic, sx - S * .32, sy - S * .32, S * .64, S * .64);
+  }
+
+  // the band: who, how many points, and the bonuses
+  const y0 = SH;
+  x.fillStyle = "#131720"; x.fillRect(0, y0, CW, BAND);
+  x.fillStyle = "#272d39"; x.fillRect(0, y0, CW, 1);
+  const race = D.races[view.id], name = race ? race.name : "No race";
+  const pr = 46, px = PAD + pr, py = y0 + PAD + pr;
+  if (por) { x.save(); disc(px, py, pr); x.clip(); x.drawImage(por, px - pr, py - pr, 2 * pr, 2 * pr); x.restore(); }
+  x.strokeStyle = "#3a4150"; x.lineWidth = 2; disc(px, py, pr); x.stroke();
+  x.textBaseline = "alphabetic"; x.textAlign = "left";
+  x.fillStyle = "#ece4d4"; x.font = `700 34px ${SERIF}`; x.fillText(fitText(x, name, 250), px + pr + 18, py - 4);
+  x.fillStyle = "#9d978d"; x.font = `15px ${SANS}`; x.fillText(race ? "Emberskald build" : "Emberskald Talents build", px + pr + 18, py + 22);
+  let ly = y0 + PAD + 2 * pr + 40;
+  x.fillStyle = "#ece4d4"; x.font = `600 20px ${SANS}`;
+  x.fillText(`${m.n} point${m.n === 1 ? "" : "s"} · level ${m.lvl}`, PAD, ly);
+  if (m.boss) { ly += 26; x.fillStyle = "#cfc7b8"; x.font = `16px ${SANS}`; x.fillText(fitText(x, "Needs " + m.boss + " defeated", 340), PAD, ly); }
+  ly += 18;
+  x.font = `15px ${SANS}`;
+  for (const t of viewTrees()) {
+    ly += 26; x.fillStyle = t.color; disc(PAD + 5, ly - 5, 5); x.fill();
+    x.fillStyle = "#cfc7b8"; x.fillText(fitText(x, t.name, 260), PAD + 18, ly);
+    x.fillStyle = "#ece4d4"; x.textAlign = "right"; x.fillText(pointsIn(t) + " pts", PAD + 340, ly); x.textAlign = "left";
+  }
+  // bonuses in up to two columns
+  const BX = 440, COLW = (CW - PAD - BX - 32) / 2, ROW = 29, top = y0 + PAD + 14;
+  x.fillStyle = "#9d978d"; x.font = `600 12px ${SANS}`; x.fillText("BONUSES", BX, top - 2);
+  const rows = Math.floor((BAND - PAD - 70 - 24) / ROW), items = groups.flatMap(gr => gr.items.map(i => ({ ...i, c: gr.t.color })));
+  const room = rows * 2, shown = items.length > room ? items.slice(0, room - 1) : items;
+  shown.forEach((i, j) => {
+    const col = Math.floor(j / rows), cx = BX + col * (COLW + 32), cy = top + 30 + (j % rows) * ROW;
+    x.fillStyle = "#1b2029"; x.fillRect(cx, cy + 10, COLW, 1);
+    x.fillStyle = i.c; disc(cx + 4, cy - 5, 4); x.fill();
+    x.font = `${i.quiet ? "13px" : "600 16px"} ${SANS}`; x.fillStyle = i.quiet ? "#9d978d" : "#ece4d4";
+    const vw = i.v ? x.measureText(i.v).width : 0;
+    x.textAlign = "right"; if (i.v) x.fillText(i.v, cx + COLW, cy); x.textAlign = "left";
+    x.font = `600 16px ${SANS}`; x.fillStyle = "#ece4d4"; x.fillText(fitText(x, i.n.name, COLW - 16 - vw - 14), cx + 16, cy);
+  });
+  if (shown.length < items.length) {
+    const j = shown.length, cx = BX + Math.floor(j / rows) * (COLW + 32), cy = top + 30 + (j % rows) * ROW;
+    x.fillStyle = "#9d978d"; x.font = `15px ${SANS}`; x.fillText(`+ ${items.length - shown.length} more in the build link`, cx + 16, cy);
+  }
+  // footer
+  const fy = y0 + BAND - 24;
+  x.fillStyle = "#272d39"; x.fillRect(PAD, fy - 26, CW - 2 * PAD, 1);
+  x.font = `14px ${SANS}`; x.fillStyle = "#9d978d";
+  x.fillText(`Emberskald Talents ${D.talentsVersion} · free Valheim mod on Nexus Mods and Thunderstore`, PAD, fy);
+  x.textAlign = "right"; x.fillStyle = "#cfc7b8"; x.fillText("Plan yours: magiccauldron.github.io/emberskald-talents", CW - PAD, fy); x.textAlign = "left";
+  return c;
+}
+
+// someone opened a shared build link: show them where to download the mod
+let sharedVisit = false;
+const ext = 'target="_blank" rel="noopener"';
+function sharedBanner() {
+  const s = $("#shared");
+  if (!sharedVisit) { s.hidden = true; return; }
+  const race = D.races[view.id];
+  s.innerHTML = `<p><b>Someone shared this build with you.</b> It is made with Emberskald Talents, a free Valheim mod${race
+      ? `; the ${esc(race.name)} trees also need the free <a href="${GET.races.nexus}" ${ext}>Emberskald Races</a> (<a href="${GET.races.ts}" ${ext}>Thunderstore</a>)` : ""}. Download it and play this build yourself:</p>
+    <div class="get"><a class="btn primary" href="${GET.talents.nexus}" ${ext}>Nexus Mods</a><a class="btn primary" href="${GET.talents.ts}" ${ext}>Thunderstore</a></div>
+    <button class="x" type="button" aria-label="Hide this message">${ICON.close}</button>`;
+  s.hidden = false;
+  s.querySelector(".x").onclick = () => { sharedVisit = false; s.hidden = true; };
+}
+
+const dlg = $("#cardDlg");
+let cardBlob = null, cardURL = "";
+const cardName = () => `emberskald-${view.id}-build.png`;
+const cardMsg = t => $("#cardMsg").textContent = t;
+async function openCard() {
+  cardMsg("Drawing your card…"); $("#cardImg").removeAttribute("src");
+  if (!dlg.open) dlg.showModal();
+  const c = await renderCard();
+  cardBlob = await new Promise(r => c.toBlob(r, "image/png"));
+  if (cardURL) URL.revokeObjectURL(cardURL);
+  cardURL = URL.createObjectURL(cardBlob);
+  $("#cardImg").src = cardURL; cardMsg("");
+  const file = new File([cardBlob], cardName(), { type: "image/png" });
+  $("#cardShare").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
+}
+$("#cardClose").innerHTML = ICON.close;
+$("#cardClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => {                 // a click on the dark backdrop closes it
+  const r = dlg.getBoundingClientRect();
+  if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+});
+$("#cardSave").addEventListener("click", () => {
+  if (!cardURL) return;
+  const a = document.createElement("a"); a.href = cardURL; a.download = cardName(); document.body.appendChild(a); a.click(); a.remove();
+  cardMsg("Saved as " + cardName() + ". Post it with your build link so others can open it.");
+});
+$("#cardShare").addEventListener("click", async () => {
+  try { await navigator.share({ files: [new File([cardBlob], cardName(), { type: "image/png" })], title: "My Emberskald build",
+    text: `My Emberskald build: ${buildURL()}\nGet the mod: ${GET.talents.nexus} or ${GET.talents.ts}` }); }
+  catch (e) { if (e.name !== "AbortError") cardMsg("Sharing did not work here. Download the image instead."); }
+});
+$("#cardLink").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(buildURL()); cardMsg("Build link copied."); }
+  catch { cardMsg("Your build link: " + buildURL()); }
+});
+$("#copyAddr").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText($("#addr").textContent); b.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren($("#addr")); b.textContent = "Press Ctrl+C"; }
+  setTimeout(() => b.textContent = "Copy address", 2200);
+});
+
+function changed() { ranksBy[view.id] = ranks; paint(); bar(); lists(); buildPanel(); writeHash(); }
 
 function show(id, code) {
   view = views.find(v => v.id === id) || views[0];
   ranks = code !== undefined ? decode(code) : (ranksBy[view.id] || {});
   ranksBy[view.id] = ranks; sel = null; hideTip(); sheet.hidden = true;
   for (const b of document.querySelectorAll("#races button")) b.setAttribute("aria-current", b.dataset.id === view.id);
-  summary(); drawSky(); bar(); lists(); writeHash();
-  const sky = $("#sky");
-  requestAnimationFrame(() => { sky.scrollLeft = sky.scrollWidth * view.center[0] / view.box[0] - sky.clientWidth / 2; });
+  box.style.setProperty("--ar", view.box[0] + "/" + view.box[1]);
+  raceColumn(); drawSky(); bar(); lists(); buildPanel(); sharedBanner(); writeHash();
+  zoomFit();
 }
 
-$("#names").addEventListener("change", e => $("#svg").classList.toggle("names", e.target.checked));
+$("#names").addEventListener("change", e => svgEl.classList.toggle("names", e.target.checked));
 $("#reset").addEventListener("click", () => { ranks = {}; changed(); });
 $("#share").addEventListener("click", async e => {
   writeHash();
-  const btn = e.currentTarget, framed = window.top !== window.self;
+  const btn = e.currentTarget, label = btn.querySelector("span"), framed = window.top !== window.self;
   if (framed) {               // inside claude.ai the page's own address is not the link people open
     $("#hint").textContent = "Your build is saved in the page address. Copy it from the address bar, or with Share and Copy link.";
-    btn.textContent = "Build saved in the link";
+    label.textContent = "Build saved in the link";
   } else {
-    try { await navigator.clipboard.writeText(location.href); btn.textContent = "Link copied"; }
+    try { await navigator.clipboard.writeText(location.href); label.textContent = "Link copied"; }
     catch { $("#hint").textContent = "Copy this link: " + location.href; }
   }
-  setTimeout(() => btn.textContent = "Copy build link", 2200);
+  setTimeout(() => label.textContent = "Copy build link", 2200);
 });
 addEventListener("hashchange", () => { if (location.hash.slice(1) === hashNow()) return; const h = readHash(); if (h.race && views.some(v => v.id === h.race)) show(h.race, h.b || ""); });
 addEventListener("keydown", e => { if (e.key === "Escape") { hideTip(); if (!sheet.hidden) closeSheet(); } });
 
 $("#foot").innerHTML = `Data read from Emberskald Talents ${esc(D.talentsVersion)} and Emberskald Races ${esc(D.racesVersion)}.
   Boss and level requirements are shown but not enforced here. Points per level and other numbers can be changed by the server's config.
-  Made for Valheim by Emberskald.`;
+  Made for Valheim by Emberskald. Download: <a href="${GET.talents.nexus}" ${ext}>Nexus Mods</a> · <a href="${GET.talents.ts}" ${ext}>Thunderstore</a>.`;
 buildNav(); wireSky();
 const h0 = readHash();
+sharedVisit = !!h0.b;                    // the link carried a build: it was shared
 show(h0.race || views[0].id, h0.b !== null ? h0.b : undefined);
 </script>
 </body>
