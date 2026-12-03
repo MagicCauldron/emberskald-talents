@@ -212,6 +212,13 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .getmod .stores{display:grid;gap:10px}
 .getmod .stores .btn{padding:13px 18px;font-size:15.5px;width:100%}
 .getmod .stores small{color:var(--muted);font-size:12.5px;text-align:center}
+.more{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin:18px 0 0;padding:18px 22px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.more img{width:80px;height:80px;border-radius:12px;display:block}
+.more .kicker{margin:0;color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.more h2{font-family:var(--display);font-size:21px;margin:2px 0 0;line-height:1.2}
+.more p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:62ch}
+.more .stores{display:flex;gap:10px;flex-wrap:wrap}
 /* talent lists */
 .lists{margin-top:12px!important}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:28px 0}
@@ -328,6 +335,10 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px soli
   .find label{flex:1 1 100%}
   .getmod{grid-template-columns:1fr;padding:18px 16px}
   .getmod h2{font-size:22px}
+  .more{grid-template-columns:auto minmax(0,1fr);padding:16px}
+  .more img{width:64px;height:64px}
+  .more .stores{grid-column:1/-1}
+  .more .stores .btn{flex:1 1 auto}
   .support{grid-template-columns:1fr;justify-items:start}
   .saga .body{grid-template-columns:1fr;padding:14px}
   .cta{grid-template-columns:1fr;padding:16px}
@@ -337,6 +348,8 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px soli
   #cardDlg .row .btn{flex:1 1 auto}
 }
 </style>
+<!-- visit counter: GoatCounter (no cookies, no personal data). Code = the part before .goatcounter.com -->
+<script data-goatcounter="https://emberskald.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -411,6 +424,18 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px soli
       <a class="btn ts" href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Get it on Thunderstore</a>
       <a class="btn nexus" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Get it on Nexus Mods</a>
       <small>Thunderstore installs everything it needs in one click.</small>
+    </div>
+  </section>
+  <section class="more" aria-labelledby="more-h">
+    <img src="assets/music-plus.webp" alt="" width="80" height="80" loading="lazy">
+    <div>
+      <p class="kicker">You might also like, from the same author</p>
+      <h2 id="more-h">Valheim Music Plus</h2>
+      <p>An original soundtrack that follows you through every biome, your home base, sailing and boss fights, mixed in with Valheim's own music.</p>
+    </div>
+    <div class="stores">
+      <a class="btn ts" href="https://thunderstore.io/c/valheim/p/Emberskald/Valheim_Music_Plus/" target="_blank" rel="noopener">Get it on Thunderstore</a>
+      <a class="btn" href="https://www.youtube.com/@Blink_Ortodox" target="_blank" rel="noopener">Listen on YouTube</a>
     </div>
   </section>
   <footer>
@@ -1252,6 +1277,18 @@ function show(id, code) {
   box.style.setProperty("--ar", view.box[0] + "/" + view.box[1]);
   raceColumn(); drawSky(); bar(); lists(); buildPanel(); saga(); cta(); sharedBanner(); writeHash();
   zoomFit();
+  countEvent("race/" + view.id, "Race: " + view.name);
+}
+
+// GoatCounter events (page loads count by themselves): one per race looked at, one per build link copied.
+// Does nothing if the counter is blocked, and GoatCounter skips localhost, so local previews never count.
+const counted = new Set();
+function countEvent(path, title, every) {
+  if (!every && counted.has(path)) return;
+  const gc = window.goatcounter;
+  if (!gc || !gc.count) { if (!counted.size) addEventListener("load", () => setTimeout(() => countEvent(path, title, every), 500), { once: true }); return; }
+  counted.add(path);
+  try { gc.count({ path, title, event: true }); } catch {}
 }
 
 $("#names").addEventListener("change", e => svgEl.classList.toggle("names", e.target.checked));
@@ -1260,6 +1297,7 @@ $("#share").addEventListener("click", async e => {
   writeHash();
   const btn = e.currentTarget, label = btn.querySelector("span");
   // always the public link (through r/<race>.html, so Discord shows the race's picture), wherever the page runs
+  countEvent("share/" + view.id, "Build link copied: " + view.name, true);
   try { await navigator.clipboard.writeText(buildURL()); label.textContent = "Link copied"; }
   catch { $("#hint").textContent = "Copy this link: " + buildURL(); }
   setTimeout(() => label.textContent = "Copy build link", 2200);
