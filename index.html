@@ -44,6 +44,40 @@ button{font:inherit;color:inherit}
 .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:1360px;margin:0 auto;padding:0 20px}
 
+
+/* Race themes (Daniel 2026-12-03): the chosen race tints the whole page and fills the empty sky around the panels
+   with its weather: frost, embers, marsh mist, leaves, rune sparks, fireflies, forge sparks or the berserker's pulse.
+   --theme is the race's own colour from the mod (Accent); it animates because it is registered as a colour. */
+@property --theme{syntax:"<color>";inherits:true;initial-value:#ffd166}
+:root{--theme:#ffd166;--accent:var(--theme);transition:--theme .9s cubic-bezier(.2,.8,.2,1)}
+html{background:var(--bg)}
+body{background:transparent}
+.atmos{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(110% 60% at 50% -12%,color-mix(in oklab,var(--theme) 24%,transparent),transparent 62%),
+  radial-gradient(70% 45% at 8% 105%,color-mix(in oklab,var(--theme) 9%,transparent),transparent 70%),
+  radial-gradient(70% 45% at 92% 105%,color-mix(in oklab,var(--theme) 9%,transparent),transparent 70%),var(--bg)}
+.atmos::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .9s}
+html[data-race="frostborn"] .atmos::after{opacity:1;background:radial-gradient(130% 120% at 50% 50%,transparent 62%,rgba(190,225,255,.10) 88%,rgba(220,240,255,.18))}
+html[data-race="berserkir"] .atmos::after{opacity:1;background:radial-gradient(120% 110% at 50% 50%,transparent 55%,rgba(200,30,20,.20));animation:rage 1.9s ease-in-out infinite}
+html[data-race="ashkin"] .atmos::after{opacity:1;background:linear-gradient(to top,rgba(255,110,40,.10),transparent 35%)}
+html[data-race="mirewalkers"] .atmos::after{opacity:1;background:linear-gradient(to top,rgba(110,150,110,.12),transparent 45%)}
+@keyframes rage{0%,100%{opacity:.55}12%{opacity:1}24%{opacity:.7}36%{opacity:.95}}
+#fx{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+html[data-race]{--surface:color-mix(in oklab,var(--theme) 7%,#12161e);--raised:color-mix(in oklab,var(--theme) 9%,#191e28);
+  --line:color-mix(in oklab,var(--theme) 16%,#272d39);--line2:color-mix(in oklab,var(--theme) 26%,#3a4150);--glass:color-mix(in oklab,var(--surface) 84%,transparent)}
+html[data-race] :is(.how li,aside.race,.chip,.card){background:var(--glass,var(--surface))}
+html[data-race] h1{color:color-mix(in oklab,var(--theme) 22%,var(--ink))}
+html[data-race] .how b::before{border-color:color-mix(in oklab,var(--theme) 50%,var(--line2));color:color-mix(in oklab,var(--theme) 55%,var(--ink))}
+::selection{background:color-mix(in oklab,var(--theme) 38%,#1a1f2a)}
+html{scrollbar-color:color-mix(in oklab,var(--theme) 35%,var(--line2)) var(--bg)}
+html[data-race] .btn.primary:hover{background:color-mix(in oklab,var(--accent) 78%,#fff);border-color:color-mix(in oklab,var(--accent) 78%,#fff)}
+html[data-race] aside.race{border-color:color-mix(in oklab,var(--theme) 28%,var(--line));
+  box-shadow:0 18px 50px -24px color-mix(in oklab,var(--theme) 45%,transparent)}
+html[data-race] .race .pic{border-color:var(--theme);box-shadow:0 0 0 5px color-mix(in oklab,var(--theme) 16%,transparent),0 14px 40px -8px color-mix(in oklab,var(--theme) 55%,transparent)}
+html[data-race] .race h2{color:color-mix(in oklab,var(--theme) 30%,var(--ink))}
+html[data-race] .skybox{border-color:color-mix(in oklab,var(--theme) 30%,var(--line));box-shadow:0 24px 70px -30px color-mix(in oklab,var(--theme) 50%,transparent)}
+@media (prefers-reduced-motion:reduce){html[data-race="berserkir"] .atmos::after{animation:none}}
+
 /* header: title + race picker */
 header.top{padding:20px 0 4px}
 .titlerow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
@@ -68,8 +102,13 @@ nav.races img{width:52px;height:52px;border-radius:50%;border:2px solid var(--li
 nav.races span{font-size:12.5px;white-space:nowrap}
 nav.races button:hover{color:var(--ink2)}
 nav.races button:hover img{transform:translateY(-2px);border-color:var(--line2)}
-nav.races button[aria-current="true"]{color:var(--ink);background:var(--surface)}
-nav.races button[aria-current="true"] img{border-color:var(--ink)}
+nav.races button{--c:var(--line2);transition:background-color .3s,color .2s}
+nav.races button:hover img{border-color:var(--c)}
+nav.races button[aria-current="true"]{color:var(--ink);background:color-mix(in oklab,var(--c) 15%,var(--surface));
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c) 40%,transparent)}
+nav.races button[aria-current="true"] img{border-color:var(--c);transform:translateY(-2px) scale(1.06);
+  box-shadow:0 0 0 3px color-mix(in oklab,var(--c) 28%,transparent),0 8px 22px -4px color-mix(in oklab,var(--c) 70%,transparent)}
+nav.races button[aria-current="true"] span{color:color-mix(in oklab,var(--c) 45%,var(--ink));font-weight:600}
 
 /* two columns: the race beside the sky */
 .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:24px;align-items:start}
@@ -372,6 +411,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px soli
 <script data-goatcounter="https://emberskald.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<div class="atmos" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
     <div class="titlerow">
@@ -642,11 +682,105 @@ function readHash() {
 }
 
 // ---------------------------------------------------------------- race picker and the race column
+function raceColour(id) { return (D.races[id] && D.races[id].accent) || "#ffd166"; }
+
+// ---------------------------------------------------------------- race weather (behind the panels)
+// One canvas, a few dozen soft particles per race; sprites are pre-drawn, the pixel ratio is capped and the count
+// follows the window size, so phones stay light. Reduced motion: one still frame, nothing moves.
+const fx = (() => {
+  const cv = $("#fx"), cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  let W = 0, H = 0, dpr = 1, parts = [], kind = null, next = null, fade = 1, last = 0, raf = 0;
+  const sprites = new Map();
+  function glow(col, r) {                       // a soft round light, drawn once per colour
+    const key = col + r; if (sprites.has(key)) return sprites.get(key);
+    const c = document.createElement("canvas"); c.width = c.height = r * 2; const g = c.getContext("2d");
+    const gr = g.createRadialGradient(r, r, 0, r, r, r);
+    gr.addColorStop(0, col); gr.addColorStop(.25, col + "cc"); gr.addColorStop(1, col + "00");
+    g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); sprites.set(key, c); return c;
+  }
+  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+  // each race: how many, and how one particle is born (fresh = anywhere on screen, else at its entry edge)
+  const KINDS = {
+    frostborn: { n: 130, born: f => ({ x: R(0, W), y: f ? R(0, H) : -10, s: R(.8, 3.2), vy: R(.3, .9), vx: R(-.15, .15), ph: R(0, 6), a: R(.35, .9), c: pick(["#ffffff", "#d8efff", "#9ed1ff"]), t: "flake" }) },
+    ashkin:    { n: 95, born: f => ({ x: R(0, W), y: f ? R(0, H) : H + 10, s: R(1, 2.6), vy: -R(.4, 1.3), vx: R(-.2, .2), ph: R(0, 6), a: R(.5, 1), c: pick(["#ffb347", "#ff8c40", "#ff6a2a", "#ffd27a"]), t: "ember" }) },
+    berserkir: { n: 85, born: f => ({ x: R(0, W), y: f ? R(0, H) : H + 10, s: R(1, 2.4), vy: -R(.6, 1.8), vx: R(-.3, .3), ph: R(0, 6), a: R(.45, .95), c: pick(["#e64c40", "#ff6b5e", "#b3261e", "#ff9a6b"]), t: "ember" }) },
+    mirewalkers: { n: 18, born: f => ({ x: f ? R(-200, W) : (Math.random() < .5 ? -260 : W + 260), y: R(H * .35, H * 1.05), s: R(160, 320), vy: 0, vx: R(.08, .22) * (Math.random() < .5 ? -1 : 1), ph: R(0, 6), a: R(.07, .14), c: pick(["#8ccc73", "#9fb59a", "#6f8f6a"]), t: "mist" }),
+                   extra: { n: 10, born: f => ({ x: R(0, W), y: R(H * .4, H), s: R(1.5, 3), vy: -R(.05, .2), vx: R(-.2, .2), ph: R(0, 6), a: R(.4, .8), c: "#c8f59a", t: "wisp" }) } },
+    wildwood:  { n: 34, born: f => ({ x: R(0, W), y: f ? R(0, H) : -20, s: R(7, 14), vy: R(.35, .85), vx: R(-.3, .5), ph: R(0, 6), rot: R(0, 6.3), vr: R(-.02, .02), a: R(.55, .9), c: pick(["#73bf59", "#5a9e45", "#a3c26b", "#c9a04a", "#b5652e"]), t: "leaf" }) },
+    runeblood: { n: 75, born: f => ({ x: R(0, W), y: f ? R(0, H) : H + 10, s: R(1, 2.6), vy: -R(.15, .5), vx: 0, ph: R(0, 6), a: R(.45, .95), c: pick(["#bf99ff", "#9d7bff", "#e1d0ff"]), t: "rune" }) },
+    hearthfolk: { n: 50, born: f => ({ x: R(0, W), y: R(H * .2, H), s: R(1.4, 2.8), vy: R(-.2, .2), vx: R(-.2, .2), ph: R(0, 6), a: R(.5, 1), c: pick(["#ffd166", "#ffe29a", "#ffb84d"]), t: "fly" }) },
+    dwegir:    { n: 44, born: f => ({ x: R(W * .05, W * .95), y: f ? R(H * .3, H) : H + 5, s: R(1, 2), vy: -R(2.2, 5), vx: R(-1.4, 1.4), ph: R(0, 6), a: R(.6, 1), c: pick(["#ffcf73", "#ffa640", "#fff0c2"]), t: "spark", life: R(90, 200) }),
+                 extra: { n: 24, born: f => ({ x: R(0, W), y: f ? R(0, H) : H + 5, s: R(.8, 1.8), vy: -R(.1, .35), vx: R(-.15, .15), ph: R(0, 6), a: R(.2, .45), c: "#d9ad73", t: "dust" }) } },
+    none:      { n: 70, born: f => ({ x: R(0, W), y: R(0, H), s: R(.5, 1.6), vy: 0, vx: 0, ph: R(0, 6), a: R(.25, .7), c: pick(["#ffffff", "#ffe8c2", "#cfe0ff"]), t: "star" }) },
+  };
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr | 0; cv.height = H * dpr | 0; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn(id) {
+    const k = KINDS[id] || KINDS.none, scale = Math.max(.4, Math.min(1, W * H / (1440 * 900)));
+    parts = [];
+    for (const set of [k, k.extra].filter(Boolean))
+      for (let i = 0; i < Math.round(set.n * scale); i++) { const p = set.born(true); p.set = set; parts.push(p); }
+    kind = id;
+  }
+  function draw(p, t) {
+    const tw = .65 + .35 * Math.sin(t * .003 + p.ph);
+    cx.globalAlpha = p.a * fade * (p.t === "star" || p.t === "fly" || p.t === "rune" ? tw : 1);
+    if (p.t === "leaf") {
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.scale(1, .6 + .4 * Math.abs(Math.sin(t * .0015 + p.ph)));
+      cx.fillStyle = p.c; cx.beginPath(); cx.moveTo(-p.s, 0); cx.quadraticCurveTo(0, -p.s * .7, p.s, 0); cx.quadraticCurveTo(0, p.s * .7, -p.s, 0); cx.fill();
+      cx.strokeStyle = "rgba(0,0,0,.25)"; cx.lineWidth = .7; cx.beginPath(); cx.moveTo(-p.s, 0); cx.lineTo(p.s, 0); cx.stroke(); cx.restore();
+    } else if (p.t === "spark") {
+      cx.strokeStyle = p.c; cx.lineWidth = p.s; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * 3, p.y - p.vy * 3); cx.stroke();
+      const g = glow(p.c, 8); cx.drawImage(g, p.x - 4, p.y - 4, 8, 8);
+    } else if (p.t === "mist") {
+      const g = glow(p.c, 64); cx.drawImage(g, p.x - p.s, p.y - p.s * .55, p.s * 2, p.s * 1.1);
+    } else {
+      const r = p.t === "flake" || p.t === "star" || p.t === "dust" ? p.s * 1.6 : p.s * 3.2, g = glow(p.c, 16);
+      cx.drawImage(g, p.x - r, p.y - r, r * 2, r * 2);
+    }
+  }
+  function step(p, dt, t) {
+    const sw = Math.sin(t * .0012 + p.ph);
+    if (p.t === "fly") { p.vx += R(-.03, .03); p.vy += R(-.03, .03); p.vx *= .98; p.vy *= .98; }
+    if (p.t === "spark") { p.vy += .06 * dt; p.vx *= .995; if ((p.life -= dt) < 0) p.a *= .9; }
+    if (p.t === "leaf") p.rot += p.vr * dt;
+    p.x += (p.vx + (p.t === "flake" || p.t === "leaf" ? sw * .35 : p.t === "ember" || p.t === "rune" ? sw * .25 : 0)) * dt;
+    p.y += p.vy * dt;
+    const gone = p.t === "mist" ? (p.vx > 0 ? p.x - p.s > W : p.x + p.s < 0)
+      : p.y < -30 || p.y > H + 30 || p.x < -40 || p.x > W + 40 || p.a < .02;
+    if (gone) { const n = p.set.born(false); n.set = p.set; Object.assign(p, n); }
+  }
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min(3, last ? (t - last) / 16.7 : 1); last = t;
+    if (next) { fade = Math.max(0, fade - .05 * dt); if (fade === 0) { spawn(next); next = null; } }
+    else if (fade < 1) fade = Math.min(1, fade + .03 * dt);
+    cx.clearRect(0, 0, W, H);
+    for (const p of parts) { step(p, dt, t); draw(p, t); }
+    cx.globalAlpha = 1;
+    if (!still.matches) raf = requestAnimationFrame(frame);
+  }
+  function stillFrame() { cx.clearRect(0, 0, W, H); fade = 1; for (const p of parts) draw(p, 0); cx.globalAlpha = 1; }
+  addEventListener("resize", () => { size(); if (kind) spawn(kind); if (still.matches) stillFrame(); });
+  still.addEventListener?.("change", () => { if (still.matches) stillFrame(); else if (!raf) raf = requestAnimationFrame(frame); });
+  size();
+  return {
+    set(id) {
+      if (id === kind && !next) return;
+      if (!kind || still.matches) { spawn(id); fade = 1; if (still.matches) stillFrame(); else if (!raf) raf = requestAnimationFrame(frame); return; }
+      next = id; if (!raf) raf = requestAnimationFrame(frame);
+    }
+  };
+})();
+
 function buildNav() {
   const nav = $("#races");
   for (const v of views) {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.id = v.id;
+    b.style.setProperty("--c", raceColour(v.id));
     b.innerHTML = `<img src="assets/portraits/${v.id}.webp" alt="" loading="lazy"><span>${esc(v.name)}</span>`;
     b.addEventListener("click", () => show(v.id));
     nav.appendChild(b);
@@ -1329,6 +1463,9 @@ function show(id, code) {
   ranks = code !== undefined ? decode(code) : (ranksBy[view.id] || {});
   ranksBy[view.id] = ranks; sel = null; hideTip(); sheet.hidden = true;
   for (const b of document.querySelectorAll("#races button")) b.setAttribute("aria-current", b.dataset.id === view.id);
+  document.documentElement.dataset.race = view.id;                       // page theme: colour + weather
+  document.documentElement.style.setProperty("--theme", raceColour(view.id));
+  fx.set(view.id);
   const nav = $("#races"), on = nav.querySelector('[aria-current="true"]');
   if (on && nav.scrollWidth > nav.clientWidth) {
     const nr = nav.getBoundingClientRect(), br = on.getBoundingClientRect();
