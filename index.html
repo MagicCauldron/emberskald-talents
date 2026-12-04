@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xj5knsqyym9s/g92Mekw98hshPwRVMKz+Z1uih8kpnE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FAGVlFpZenaA9VkG2eXk2iklEshot6LZTIWYxKplND0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Talents · talent trees for every race</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -191,6 +191,19 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .star:hover .label,.star.sel .label{opacity:1}
 .star.can .halo{animation:pulse 1.6s ease-in-out infinite}
 .star.planned{opacity:.55}
+/* search: matching stars stay bright, the rest fade */
+.searching .star{opacity:.22;transition:opacity .15s}
+.searching .star.found{opacity:1}
+.searching .star.found .face,.searching .star.found .label{opacity:1}
+/* points that stay on screen once the planner bar scrolls away, and short messages */
+.pill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 14px;
+  background:rgba(19,23,32,.96);border:1px solid var(--line2);border-radius:999px;font-size:13.5px;color:var(--muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pill[hidden],.toast[hidden]{display:none}
+.pill b{color:var(--ink)}
+.pill .btn{padding:5px 12px;border-radius:999px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;max-width:calc(100vw - 32px);padding:10px 16px;
+  background:rgba(19,23,32,.97);border:1px solid var(--line2);border-radius:12px;color:var(--ink);font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 @keyframes pulse{50%{opacity:.25}}
 .ln{transition:opacity .15s}
 .ln.hot{stroke-width:var(--hw)!important;opacity:1!important}
@@ -303,8 +316,17 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .bgroups .bv{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px;text-align:right;white-space:nowrap}
 .bgroups .bv.muted{color:var(--muted);font-size:12.5px}
 .bgroups .bd{grid-column:1/3;color:var(--ink2);font-size:13px}
-.build .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
-.build .acts span{color:var(--muted);font-size:13px}
+.build .acts{display:flex;flex-direction:column;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.build .arow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.build .note{color:var(--muted);font-size:13px}
+.build .alab{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-width:118px}
+.build .exb{flex-direction:column;align-items:flex-start;gap:1px;padding:7px 13px;text-align:left}
+.build .btn small{color:var(--muted);font-size:11px;font-weight:400}
+.build .exb.on,.build .saved.on>.btn{border-color:var(--line2);background:#20262f}
+.build .saved{display:inline-flex}
+.build .saved>.btn:first-child{border-radius:10px 0 0 10px;gap:8px}
+.build .saved>.del{border-radius:0 10px 10px 0;border-left:0;padding:0 9px;color:var(--muted)}
+.build .saved>.del:hover{color:var(--ink)}
 
 /* the race saga: story, role in the team, journey */
 .saga{margin:20px 0 0}
@@ -495,12 +517,86 @@ details.alltal[open]>summary .ic{transform:rotate(90deg)}
   dialog#cardDlg{padding:14px}
   #cardDlg .row .btn{flex:1 1 auto}
 }
+
+/* FLOW LOOK (Daniel 2026-12-04, from his Wispr Flow screenshots; the same rules as rotatortool.com):
+   - one page title per screen, the biggest text: 28 px (24 on phones). Part titles 17, text 14.5, small 13,
+     labels 11 px grey small capitals. Nothing else is bigger than the page title.
+   - one card shape: 16 px corners, one 1 px line, no brighter edges; 24 px between parts.
+   - cards side by side get their titles ABOVE them (same start height); a lone card keeps its title inside.
+   - lists are rows in one box with hairlines; the two pages are text tabs with a line under the open one.
+   - the accent colour stays on primary buttons only (60/30/10). */
+body{font-size:14.5px}
+h1{font-size:28px}
+.find h2,.getmod h2,.cta h2,.more h2,.support h2,.card h3,#cardDlg h3{font-size:17px;line-height:1.3}
+.race h2{font-size:22px}
+.rp-hero h2{font-size:24px}
+.rp-hero .pic{width:96px;height:96px}
+.pw-head strong{font-size:17px}
+.home-name{font-family:var(--text);font-weight:600;font-size:14.5px}
+.how b{font-family:var(--text);font-weight:600;font-size:14.5px}
+.how span{color:var(--muted);font-size:13px}
+.facts dt,.rp h4,.saga h4,.bgroups h4,.lodge .biome h4,.cmp th,.more .kicker{font-size:11px}
+.card h3 small,.trig,.ticks small,.getmod .stores small,.bgroups .bv.muted{font-size:13px}
+.lede,.note,.hint,.tal .tx,.cr .tx,.bgroups .bd,.getmod li,.more p,.support p,.cta p{font-size:14px}
+/* one card shape */
+.card,.getmod,.cta,.more,.support,.rp-next,.how li,.shared,aside.race,.skybox,.rp-hero,details.alltal>summary{border-radius:16px}
+.getmod,.cta,.rp-next,.shared,#cardDlg{border-color:var(--line)}
+.card h3{border-bottom:0;padding:18px 20px 6px}
+.rp .card .bd,.build .body{padding:12px 20px 20px}
+.build .acts{padding:14px 20px}
+.saga .body{padding:12px 20px 20px}
+.cmp th:first-child,.cmp td:first-child{padding-left:20px}
+/* 24 px between parts */
+.how{margin:24px 0;gap:16px}
+.build,.saga,.cta,.getmod,.more{margin-top:24px}
+.find{margin-top:32px}
+.rp,.rp-grid,.lists{gap:24px}
+.layout{gap:24px}
+/* side by side: titles above the boxes */
+.rp-grid .card,.lists .card{background:none!important;border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column}
+.rp-grid .card h3,.lists .card h3{padding:0 2px 10px}
+.rp-grid .card .bd,.lists .card .rows{flex:1;background:var(--glass,var(--surface));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rp-grid .card .bd{padding:18px 20px}
+/* the two pages: text tabs, a line under the open one */
+.pages{display:flex;gap:28px;padding:0;margin:0 0 22px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.pages a{position:relative;padding:10px 0 12px;border-radius:0;font-family:var(--text);font-weight:600;font-size:14.5px;letter-spacing:0;
+  color:var(--muted);background:none!important;box-shadow:none!important}
+.pages a:hover{color:var(--ink2)}
+.pages a[aria-current="page"]{color:var(--ink)}
+.pages a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+@media (max-width:640px){
+  h1{font-size:24px}
+  .race h2{font-size:20px}
+  .rp-hero h2{font-size:22px}
+  .rp-hero .pic{width:64px;height:64px}
+  .pages{gap:24px;margin-bottom:16px}
+  .pages a{flex:0 0 auto;padding:10px 0 12px}
+  .how{margin:20px 0}
+  .card h3{padding:16px 16px 4px}
+  .rp .card .bd,.build .body,.saga .body{padding:10px 16px 16px}
+  .rp-grid .card .bd{padding:16px}
+  .build .acts{padding:14px 16px}
+  .build .alab{flex:1 0 100%}
+  .build .exb{flex:1 1 0;min-width:0}
+  .build .exb,.build .saved>.btn:first-child{overflow-wrap:anywhere}
+}
+aside.buildcol{display:none}
+/* wide screens (Daniel 2026-12-04): race card left, the sky gets the middle, "Your build" on the right and stays in view */
+@media (min-width:1800px){
+  .wrap{max-width:2200px;padding:0 32px}
+  .layout.for-talents{grid-template-columns:var(--side) minmax(0,1fr) 400px}
+  aside.buildcol{display:block;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
+  aside.buildcol .build{margin-top:0}
+  aside.buildcol .bgroups{grid-template-columns:minmax(0,1fr)}
+  aside.buildcol .alab{flex:1 0 100%}
+  aside.buildcol .exb{flex:1 1 0;min-width:0}
+}
 </style>
 <!-- visit counter: GoatCounter (no cookies, no personal data). Code = the part before .goatcounter.com -->
 <script data-goatcounter="https://emberskald.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
 <body>
-<div class="atmos" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
+<div class="atmos" aria-hidden="true"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div><canvas id="fx" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
     <nav class="pages" aria-label="Pages">
@@ -550,9 +646,11 @@ details.alltal[open]>summary .ic{transform:rotate(90deg)}
         <div class="chips" id="chips"></div>
         <span class="total" id="total"></span>
         <label class="toggle"><input type="checkbox" id="names"> Names</label>
+        <button class="btn" id="undo" type="button" disabled title="Undo the last change (Ctrl+Z)">Undo</button>
         <button class="btn" id="reset" type="button">Reset</button>
         <button class="btn primary" id="share" type="button"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4l2.8-2.8M7.2 4.6l1.1-1.1a2.6 2.6 0 013.7 3.7l-1.1 1.1M8.8 11.4l-1.1 1.1a2.6 2.6 0 01-3.7-3.7l1.1-1.1"/></svg><span>Copy build link</span></button>
       </div>
+      <div class="pill" id="pill" hidden><span id="pillTotal"></span><button class="btn" id="pillUndo" type="button" disabled>Undo</button></div>
       <div class="skybox" id="skybox">
         <svg id="svg" role="img" aria-label="Talent constellation"></svg>
         <p class="skystart" id="skystart" aria-hidden="true"><span class="mouse">Start with a pulsing star: click to learn it, right-click to take it back.</span><span class="touch">Start with a pulsing star: tap it to read and learn it.</span></p>
@@ -573,12 +671,13 @@ details.alltal[open]>summary .ic{transform:rotate(90deg)}
           <input type="search" id="q" placeholder="Search: stamina, bow, Rage..." aria-label="Search this race's talents" autocomplete="off"></label>
         <output id="qn" aria-live="polite"></output>
       </div>
-      <details class="alltal" id="alltal"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg><span>Show every talent as a list</span></summary>
+      <details class="alltal" id="alltal" open><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg><span id="alltal-l">Hide the list</span></summary>
         <div class="lists" id="lists" aria-labelledby="all-h"></div>
       </details>
       <section class="card lodge" id="lodge" hidden aria-labelledby="lodge-h"></section>
       <section class="cta" id="cta" aria-labelledby="cta-h"></section>
     </main>
+    <aside class="buildcol" id="buildcol" aria-label="Your build"></aside>
   </div>
   <section class="getmod" id="getmod" aria-labelledby="getmod-h">
     <div class="for-races">
@@ -723,44 +822,141 @@ function whyNotRemove(n) {
 function learn(n) { if (whyNot(n)) return false; ranks[n.id] = rank(n) + 1; changed(); return true; }
 function unlearn(n) { if (whyNotRemove(n)) return false; ranks[n.id] = rank(n) - 1; if (!ranks[n.id]) delete ranks[n.id]; changed(); return true; }
 
-// ---------------------------------------------------------------- example builds: one way to play each race, about 30 points
-// [tree, talent, ranks] in learning order; tree is the part after the race id ("off", "def", "race", "support")
+// ---------------------------------------------------------------- example builds: three per race (about 15, 30 and 49 points)
+// [tree, talent, ranks] in learning order; tree is the part after the race id ("off", "def", "race", "support").
+// Loaded through the same rules as a click, so a talent the rules refuse is skipped (and logged), never forced.
+const STAGES = [["early", "Early game"], ["mid", "Mid game"], ["late", "Late game"]];
 const EXAMPLES = {
-  none: ["Wanderer", "Hits hard up close and stays standing: a plain start for any weapon",
-    [["off","Melee damage",5],["off","Ranged damage",2],["off","Melee attack speed",3],["def","Vitality",5],["def","Recovery",3],
-     ["def","Second breath",3],["def","Toughness",3],["def","Shield wall",2],["off","Spell damage",1],["off","Stamina efficiency",3]]],
-  frostborn: ["Night hunter", "Bow damage that grows after dark, with a heavy arrow to finish",
-    [["off","Bow Damage",5],["off","Night Damage",3],["off","Mountain Predator",3],["off","Critical Night",2],["off","Heavy Arrow",1],
-     ["def","Draw Speed",3],["def","Steady Aim",4],["def","Stamina Regen",3],["race","Cooldown Reduction",3],["race","Frost Aura",1]]],
-  ashkin: ["Forgefire bruiser", "Clubs that set the crowd alight, and a hide that shrugs off the heat",
-    [["off","Club Damage",5],["off","Spreading Flames",1],["race","Fire Damage",4],["race","Clubs Scaling",3],["race","Radius",2],
-     ["race","Cooldown",2],["def","Fire Resistance",5],["def","Ashlands Endurance",3],["def","Heavy Armor Stamina",3]]],
-  mirewalkers: ["Bog assassin", "Strike from the mist: sneak attacks that end fights before they start",
-    [["off","Sneak Attack",4],["off","Shadow Step",3],["off","Ambush",3],["off","Knife Damage",3],["off","Crypt Reaper",1],
-     ["race","Stealth Strength",3],["race","Duration",2],["def","Quiet Feet",3],["def","Poison Resistance",2],["def","Light Armor Speed",2]]],
-  wildwood: ["Beastmaster", "Call the forest to fight for you: tougher, mending animals that stay longer",
-    [["race","Duration",3],["race","Strength",3],["race","Pack Bond",2],["race","Wild Kinship",2],["race","Radius",2],
-     ["race","Cooldown",1],["race","Taste for Blood",1],["race","Wild Mending",3],["race","Wild Vigor",2],["race","Loyal Pack",1],
-     ["off","Spear Damage",4],["def","Health Regen",3]]],
-  runeblood: ["Mist mage", "Elemental spells that crit and echo, fed by a deep well of eitr",
-    [["off","Elemental Magic",5],["off","Spell Crit",3],["off","Eitr Cost",3],["off","Rune Echo",1],["off","Elemental Follow-through",1],
-     ["off","Runic Overload",1],["def","Max Eitr",3],["def","Eitr Regen",4],["race","Mist Walk",2],["race","Radius",2],["race","Cooldown",2]]],
-  hearthfolk: ["Shield of the hearth", "A sword-and-board guard who eats well and keeps friends alive",
-    [["race","Base Defense",3],["race","Sword Training",2],["race","Three Square Meals",1],["race","Shield Training",3],
-     ["race","Steady Guard",2],["race","Timed Parry",1],["race","Shield Wall",1],["def","Food Duration",3],["def","Cooking Combat",3],
-     ["def","Beehive Mastery",1],["def","Mead Potency",2],["def","Mead Mastery",1],["support","Radius",2]]],
-  dwegir: ["Deep miner", "A pickaxe that breaks armor and stone alike, and shoulders for the haul",
-    [["off","Pickaxe Damage",5],["off","Mining Yield",3],["off","Pick Swing",2],["off","Armor Breaker",2],["off","Earthshaker",1],
-     ["off","Deep Delve Duration",3],["off","Deep Delve Pickaxe Damage",2],["off","Stamina Efficiency",1],["off","Stone Shoulders",1],["def","Crafted Power",3],["def","Base Health",3]]],
-  berserkir: ["Blood frenzy", "Dual axes that speed up with every hit, and a Rage that refuses to die",
-    [["off","Dual Axe Mastery",4],["off","Frenzy Threshold",2],["off","Frenzy Stacks",3],["off","Frenzy Speed",2],
-     ["race","Rage Duration",2],["race","Rage Speed",3],["race","Rage Damage",3],["race","Undying Rage",1],
-     ["def","Adrenaline Gain Dealt",5],["def","Adrenaline Gain Taken",2]]],
+  none: {
+    early: ["Fresh wanderer", "Hit harder and take more hits: the first points for any weapon",
+      [["off","Melee damage",5],["def","Vitality",5],["def","Recovery",3],["off","Ranged damage",2]]],
+    mid: ["Wanderer", "Hits hard up close and stays standing: a plain start for any weapon",
+      [["off","Melee damage",5],["off","Ranged damage",2],["off","Melee attack speed",3],["def","Vitality",5],
+       ["def","Recovery",3],["def","Second breath",3],["def","Toughness",3],["def","Shield wall",2],["off","Spell damage",1],
+       ["off","Stamina efficiency",3]]],
+    late: ["Executioner", "Every weapon at full strength, a finishing blow, and a guard that holds at the end",
+      [["off","Melee damage",5],["off","Ranged damage",5],["off","Melee attack speed",3],["off","Draw and reload speed",2],
+       ["off","Backstab",3],["off","Momentum",1],["off","Executioner",1],["def","Vitality",5],["def","Recovery",4],
+       ["def","Second breath",3],["def","Toughness",5],["def","Block power",3],["def","Fleet",1],["def","Bulwark",1]]],
+  },
+  frostborn: {
+    early: ["Young hunter", "A stronger bow and a steadier aim before the first night hunts",
+      [["off","Bow Damage",5],["def","Draw Speed",3],["def","Steady Aim",4],["race","Cooldown Reduction",3]]],
+    mid: ["Night hunter", "Bow damage that grows after dark, with a heavy arrow to finish",
+      [["off","Bow Damage",5],["off","Night Damage",3],["off","Mountain Predator",3],["off","Critical Night",2],
+       ["off","Heavy Arrow",1],["def","Draw Speed",3],["def","Steady Aim",4],["def","Stamina Regen",3],
+       ["race","Cooldown Reduction",3],["race","Frost Aura",1]]],
+    late: ["Eternal hunt", "Both night arrows and the capstone, a fast bowstring, and Glacier Skin for when they close in",
+      [["off","Bow Damage",5],["off","Night Damage",3],["off","Mountain Predator",3],["off","Critical Night",2],
+       ["off","Heavy Arrow",1],["off","Starlit Arrow",1],["off","Eternal Hunt",1],["def","Draw Speed",3],
+       ["def","Steady Aim",4],["def","Stamina Regen",3],["def","Sure Grip",1],["def","Quick Reload",3],
+       ["race","Cooldown Reduction",3],["race","Frost Aura",3],["race","Glacier Skin Armor",4],["race","Glacier Duration",2]]],
+  },
+  ashkin: {
+    early: ["Ember brawler", "Clubs and Cinder Burst from the start, and a hide that takes the heat",
+      [["off","Club Damage",5],["def","Fire Resistance",5],["race","Fire Damage",4],["race","Radius",1]]],
+    mid: ["Forgefire bruiser", "Clubs that set the crowd alight, and a hide that shrugs off the heat",
+      [["off","Club Damage",5],["off","Spreading Flames",1],["race","Fire Damage",4],["race","Clubs Scaling",3],
+       ["race","Radius",2],["race","Cooldown",2],["def","Fire Resistance",5],["def","Ember Mending",3],
+       ["def","Heavy Armor Stamina",3]]],
+    late: ["Forgefire wrath", "Burning club hits that spread, the Forgefire capstone, and a Cinder Burst on a short cooldown",
+      [["off","Club Damage",5],["off","Spreading Flames",1],["off","Pickaxe Damage",2],["off","Fire Infusion",4],
+       ["off","Blunt Mastery",3],["off","Forgefire Wrath",1],["def","Fire Resistance",5],["def","Ember Mending",3],
+       ["def","Heavy Armor Stamina",3],["def","Ashlands Endurance",2],["race","Fire Damage",4],["race","Clubs Scaling",3],
+       ["race","Cooldown",3],["race","Radius",3],["race","Burning Chance",2]]],
+  },
+  mirewalkers: {
+    early: ["Swamp stalker", "Sneak attacks and a longer Bogveil from the first swamp trips",
+      [["off","Sneak Attack",4],["off","Shadow Step",3],["off","Ambush",2],["race","Stealth Strength",3],
+       ["def","Quiet Feet",3]]],
+    mid: ["Bog assassin", "Strike from the mist: sneak attacks that end fights before they start",
+      [["off","Sneak Attack",4],["off","Shadow Step",3],["off","Ambush",3],["off","Knife Damage",3],["off","Crypt Reaper",1],
+       ["race","Stealth Strength",3],["race","Duration",2],["def","Quiet Feet",3],["def","Poison Resistance",2],
+       ["def","Light Armor Speed",2]]],
+    late: ["Living shadow", "Knife ambushes with Crypt Reaper, a long Bogveil, and the Living Shadow capstone",
+      [["off","Sneak Attack",4],["off","Shadow Step",3],["off","Ambush",3],["off","Knife Damage",5],["off","Shadow Feast",1],
+       ["off","Crypt Reaper",1],["race","Stealth Strength",4],["race","Duration",4],["race","Cooldown",3],
+       ["race","Quiet Grip",1],["def","Quiet Feet",3],["def","Poison Resistance",2],["def","Light Armor Speed",2],
+       ["def","Medium Armor Boost",3],["def","Sneak Effectiveness",3],["def","Living Shadow",1]]],
+  },
+  wildwood: {
+    early: ["First call", "A strong spear and beasts that come out stronger and stay longer",
+      [["off","Spear Damage",5],["race","Duration",4],["race","Strength",3],["def","Natural Armor",3]]],
+    mid: ["Beastmaster", "Call the forest to fight for you: tougher, mending animals that stay longer",
+      [["race","Duration",3],["race","Strength",3],["race","Pack Bond",2],["race","Taste for Blood",2],
+       ["race","Wild Vigor",2],["race","Wild Mending",3],["race","Loyal Pack",1],["race","Radius",2],["race","Cooldown",1],
+       ["off","Spear Damage",4],["off","Health Regen",3],["def","Natural Armor",2]]],
+    late: ["Lord of the pack", "A full pack of mending beasts with a capstone, backed by a strong spear and a shield",
+      [["race","Duration",4],["race","Strength",3],["race","Pack Bond",2],["race","Taste for Blood",3],
+       ["race","Wild Vigor",3],["race","Wild Mending",3],["race","Loyal Pack",1],["race","Radius",2],["race","Cooldown",1],
+       ["race","Pack Endurance",1],["off","Spear Damage",5],["off","Animal Slayer",3],["off","Throw Power",2],
+       ["off","Health Regen",3],["def","Natural Armor",3],["def","Blocking",3],["def","Spear Parry",2]]],
+  },
+  runeblood: {
+    early: ["Apprentice of the mist", "Stronger elemental spells and enough eitr to keep casting",
+      [["off","Elemental Magic",5],["off","Spell Crit",3],["def","Max Eitr",3],["def","Eitr Regen",4]]],
+    mid: ["Mist mage", "Elemental spells that crit and echo, fed by a deep well of eitr",
+      [["off","Elemental Magic",5],["off","Spell Crit",3],["off","Eitr Cost",3],["off","Rune Echo",1],
+       ["off","Elemental Follow-through",1],["off","Runic Overload",1],["def","Max Eitr",3],["def","Eitr Regen",4],
+       ["race","Mist Walk",2],["race","Radius",2],["race","Cooldown",2]]],
+    late: ["Arcane master", "Every spell talent up to Arcane Mastery, wards against magic, and a full Rune-sight",
+      [["off","Elemental Magic",5],["off","Spell Crit",3],["off","Eitr Cost",4],["off","Rune Echo",1],
+       ["off","Elemental Follow-through",1],["off","Runic Overload",1],["off","Arcane Mastery",1],["def","Max Eitr",3],
+       ["def","Eitr Regen",4],["def","Magic Resistance",3],["def","Mistlands Endurance",2],["race","Mist Walk",3],
+       ["race","Radius",4],["race","Cooldown",3],["race","True Sight",3],["race","Eitr Burst",3]]],
+  },
+  hearthfolk: {
+    early: ["Homestead guard", "Sword training, longer meals and a wider Hearthsong for the first camps",
+      [["race","Base Defense",3],["race","Sword Training",2],["race","Three Square Meals",1],["def","Food Duration",3],
+       ["def","Cooking Combat",3],["support","Radius",2],["off","Tool Stamina",1]]],
+    mid: ["Shield of the hearth", "A sword-and-board guard who eats well and keeps friends alive",
+      [["race","Base Defense",3],["race","Sword Training",2],["race","Three Square Meals",1],["race","Shield Training",3],
+       ["race","Steady Guard",2],["race","Timed Parry",1],["race","Shield Wall",1],["def","Food Duration",3],
+       ["def","Cooking Combat",3],["def","Beehive Mastery",1],["def","Mead Potency",2],["def","Mead Mastery",1],
+       ["support","Radius",2]]],
+    late: ["Provider's wrath", "A shield wall with the Provider's Wrath capstone, mead and meals at their best, and a full Hearthsong",
+      [["race","Base Defense",3],["race","Sword Training",2],["race","Three Square Meals",1],["race","Shield Training",3],
+       ["race","Steady Guard",2],["race","Timed Parry",2],["race","Shield Wall",1],["race","Trade Guard",1],
+       ["race","Provider's Wrath",1],["def","Food Duration",3],["def","Cooking Combat",3],["def","Beehive Mastery",2],
+       ["def","Mead Potency",3],["def","Mead Mastery",1],["support","Radius",2],["support","Cooldown",2],
+       ["support","Fireside Song",1],["off","Tool Stamina",3],["off","Animal Friend",3],["off","Pantry Reach",1],
+       ["off","Roomy Chests",1]]],
+  },
+  dwegir: {
+    early: ["Copper digger", "A pickaxe that bites deeper, more ore, and better gear from the forge",
+      [["off","Pickaxe Damage",5],["off","Mining Yield",3],["def","Crafted Power",3],["race","Weapon Upgrades",3],
+       ["race","Armor Upgrades",1]]],
+    mid: ["Deep miner", "A pickaxe that breaks armor and stone alike, and shoulders for the haul",
+      [["off","Pickaxe Damage",5],["off","Mining Yield",3],["off","Pick Swing",2],["off","Armor Breaker",2],
+       ["off","Earthshaker",1],["off","Deep Delve Duration",3],["off","Deep Delve Pickaxe Damage",2],
+       ["off","Stamina Efficiency",1],["off","Stone Shoulders",1],["def","Crafted Power",3],["def","Base Health",3]]],
+    late: ["Deep breaker", "Both pickaxe keystones and the Deep Breaker capstone, a tough smith, and well-upgraded gear",
+      [["off","Pickaxe Damage",5],["off","Pick Swing",3],["off","Armor Breaker",2],["off","Earthshaker",1],
+       ["off","Mining Yield",3],["off","Miner's Breath",1],["off","Masterwork Strike",1],["off","Deep Breaker",1],
+       ["def","Crafted Power",3],["def","Weapon Durability",3],["def","Base Health",4],["def","Carry Weight",3],
+       ["race","Weapon Upgrades",3],["race","Armor Upgrades",3],["race","Edge Smith",3],["race","Plate Smith",2],
+       ["race","Smith's Fortune",1]]],
+  },
+  berserkir: {
+    early: ["First blood", "Dual axes that start the frenzy sooner, and a longer Rage",
+      [["off","Dual Axe Mastery",4],["off","Frenzy Threshold",2],["off","Frenzy Stacks",3],["race","Rage Duration",3],
+       ["def","Adrenaline Gain Dealt",3]]],
+    mid: ["Blood frenzy", "Dual axes that speed up with every hit, and a Rage that refuses to die",
+      [["off","Dual Axe Mastery",4],["off","Frenzy Threshold",2],["off","Frenzy Stacks",3],["off","Frenzy Speed",2],
+       ["race","Rage Duration",2],["race","Rage Speed",3],["race","Rage Damage",3],["race","Undying Rage",1],
+       ["def","Adrenaline Gain Dealt",5],["def","Adrenaline Gain Taken",2]]],
+    late: ["Unstoppable", "A long, fast Rage with both keystones and the Unstoppable capstone, fed by frenzy and adrenaline",
+      [["off","Dual Axe Mastery",4],["off","Frenzy Threshold",2],["off","Frenzy Stacks",3],["off","Frenzy Speed",3],
+       ["off","Blood Price",2],["off","On-Kill Heal",2],["race","Rage Duration",3],["race","Rage Speed",3],
+       ["race","Rage Damage",3],["race","Undying Rage",1],["race","Rage Recovery",2],["race","Rage HP Cost",1],
+       ["race","Second Wind",1],["race","Unstoppable",1],["def","Adrenaline Gain Dealt",5],["def","Adrenaline Gain Taken",2],
+       ["def","Decay Slow",3]]],
+  },
 };
-const example = () => EXAMPLES[view.id] || null;
-// replaces the current build with the example; talents the rules refuse are skipped and logged
-function loadExample() {
-  const ex = example(); if (!ex) return;
+const examples = () => EXAMPLES[view.id] || null;
+let exampleOn = null;                                  // {race, stage, code} of the example last loaded, to mark its button
+function loadExample(stage) {
+  const ex = (examples() || {})[stage]; if (!ex) return;
   if (total() && !confirm("Replace your build with the example \u201c" + ex[0] + "\u201d?")) return;
   ranks = {};
   for (const [tree, name, want] of ex[2]) {
@@ -768,8 +964,43 @@ function loadExample() {
     if (!n) { console.warn("Example build: no talent", tree, name); continue; }
     for (let i = 0; i < want; i++) { const why = whyNot(n); if (why) { console.warn("Example build:", name, why); break; } ranks[n.id] = rank(n) + 1; }
   }
+  exampleOn = { race: view.id, stage, code: encode() };
   changed();
+  say("Loaded the example \u201c" + ex[0] + "\u201d");
   $("#build").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+
+// ---------------------------------------------------------------- saved builds: this browser only (localStorage), never sent anywhere
+const SAVE_KEY = "emberskald.builds";
+function savedBuilds() {
+  let a = [];
+  try { a = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); } catch {}
+  return Array.isArray(a) ? a.filter(b => b && typeof b.name === "string" && views.some(v => v.id === b.race) && /^[0-9a-z-]*$/.test(b.code || "")) : [];
+}
+function storeBuilds(list) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; } catch { return false; } }
+function saveBuild() {
+  const code = encode(); if (!code) return;
+  const name = (prompt("Name this build. It is kept in this browser only.", view.name + " build") || "").trim().slice(0, 40);
+  if (!name) return;
+  const list = savedBuilds().filter(b => !(b.race === view.id && b.name === name));   // same name, same race: replace it
+  list.unshift({ name, race: view.id, code, pts: total(), at: Date.now() });
+  if (!storeBuilds(list.slice(0, 40))) alert("This browser would not keep it (private window or storage turned off). Copy the build link instead.");
+  else say("Saved \u201c" + name + "\u201d in this browser");
+  buildPanel();
+}
+function openSaved(i) {
+  const b = savedBuilds()[i]; if (!b) return;
+  const mine = b.race === view.id ? ranks : (ranksBy[b.race] || {});
+  if (Object.keys(mine).length && !(b.race === view.id && encode() === b.code) && !confirm("Replace your " + views.find(v => v.id === b.race).name + " build with \u201c" + b.name + "\u201d?")) return;
+  exampleOn = null;
+  show(b.race, b.code);
+  say("Opened \u201c" + b.name + "\u201d");
+  $("#build").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+function deleteSaved(i) {
+  const list = savedBuilds(), b = list[i]; if (!b) return;
+  if (!confirm("Delete the saved build \u201c" + b.name + "\u201d from this browser?")) return;
+  list.splice(i, 1); storeBuilds(list); buildPanel();
 }
 
 // ---------------------------------------------------------------- share link: #ashkin-5320-01 (race, then ranks per tree)
@@ -1133,10 +1364,19 @@ const pts = new Map();
 let drag = null, pinch = null, moved = false, eatClick = false, tapStar = null;
 function startDrag(x, y) { drag = { x, y, cx: Z.cx, cy: Z.cy }; }
 const starAt = e => e.target.closest && e.target.closest(".star");
+// stars are small on phones (about 25 px), so a tap within 30 px of a star's centre picks the nearest one
+function nearStar(x, y) {
+  let best = null, bd = 30;
+  for (const g of document.querySelectorAll("#stars .star")) {
+    const r = g.querySelector(".face circle").getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+    if (d < bd) { bd = d; best = g; }
+  }
+  return best;
+}
 box.addEventListener("pointerdown", e => {
   lastPointer = e.pointerType || "mouse";
   eatClick = false;
-  tapStar = e.pointerType === "touch" && e.isPrimary ? starAt(e) : null;
+  tapStar = e.pointerType === "touch" && e.isPrimary ? starAt(e) || nearStar(e.clientX, e.clientY) : null;
   if (e.target.closest(".zoombar") || (e.pointerType === "mouse" && e.button !== 0)) return;
   if (e.isPrimary) { pts.clear(); pinch = null; }      // a new first finger: forget pointers whose "up" never arrived
   pts.set(e.pointerId, [e.clientX, e.clientY]);
@@ -1167,7 +1407,7 @@ function endPointer(e) {
   // a finger that went down and up on the same star without moving is a tap: open it here, not on "click",
   // because phones drop the click after some gestures
   if (e.type === "pointerup" && e.pointerType === "touch" && !moved && pts.size <= 1) {
-    const g = document.elementFromPoint(e.clientX, e.clientY)?.closest(".star");
+    const g = document.elementFromPoint(e.clientX, e.clientY)?.closest(".star") || nearStar(e.clientX, e.clientY);
     if (g && g === tapStar) openSheet(g._n);
     else if (!g && !e.target.closest(".zoombar") && !sheet.hidden) closeSheet();
   }
@@ -1281,7 +1521,7 @@ function bar() {
 function lists() {
   const box = $("#lists");
   box.innerHTML = viewTrees().map(t => `<section class="card" style="--c:${t.color}">
-    <h3><i class="dot" style="background:${t.color}"></i><span>${esc(t.name)}</span><small>${esc(t.slot === 2 ? "Race" : t.slot === 3 ? "Power upgrades" : t.sub)}</small><span class="pts">${pointsIn(t)} pts</span></h3>
+    <h3><i class="dot" style="background:${t.color}"></i><span>${esc(t.name)}</span><small>${esc(t.slot === 2 ? "Race" : t.slot === 3 ? "Power upgrades" : t.sub)}</small><span class="pts">${pointsIn(t)} pts</span></h3><div class="rows">
     ${t.nodes.map(n => {
       const r = rank(n), canAdd = !whyNot(n), canSub = r > 0 && !whyNotRemove(n);
       const tag = n.tier !== "Basic" ? `<em>${n.tier} · ${n.cost} pts</em>` : n.starter ? `<em class="st">Start</em>` : "";
@@ -1296,12 +1536,15 @@ function lists() {
           <output>${r}/${n.max}</output>
           <button type="button" data-a="+" aria-label="Learn ${esc(n.name)}" ${canAdd ? "" : "disabled"} title="${esc(whyNot(n) || "Learn")}">${ICON.plus}</button></div>
         <div class="tx">${esc(n.text)}</div>${req ? `<div class="rq">${esc(req)}</div>` : ""}</div>`;
-    }).join("")}</section>`).join("");
+    }).join("")}</div></section>`).join("");
   findTalents();
 }
 // search: hide talents that don't match, in every tree of this race
 function findTalents() {
   const q = $("#q").value.trim().toLowerCase(), out = $("#qn");
+  svgEl.classList.toggle("searching", !!q);
+  for (const g of document.querySelectorAll("#stars .star"))
+    g.classList.toggle("found", !!q && (g._n.name + " " + g._n.text).toLowerCase().includes(q));
   let hits = 0;
   for (const card of document.querySelectorAll("#lists .card")) {
     let any = false;
@@ -1321,6 +1564,7 @@ function findTalents() {
   }
   out.textContent = !q ? "" : hits ? hits + (hits === 1 ? " talent matches" : " talents match") : "No talent matches “" + $("#q").value.trim() + "” in these trees.";
 }
+$("#alltal").addEventListener("toggle", () => $("#alltal-l").textContent = $("#alltal").open ? "Hide the list" : "Show every talent as a list");
 $("#q").addEventListener("input", () => { if ($("#q").value.trim()) $("#alltal").open = true; findTalents(); });
 
 // ---------------------------------------------------------------- Hunting Lodge (Wildwood): trophy masteries, no talent points
@@ -1521,15 +1765,27 @@ function buildPanel() {
       <h4><i class="dot" style="background:${g.t.color}"></i>${esc(g.t.name)} · ${pointsIn(g.t)} pts</h4>
       <ul>${g.items.map(i => `<li><span class="bn">${esc(i.n.name)}</span><span class="bv${i.quiet ? " muted" : ""}">${esc(i.v)}</span>${i.d ? `<span class="bd">${esc(i.d)}</span>` : ""}</li>`).join("")}</ul>
     </div>`).join("")}</div>`
-    : `<p class="empty">Learn talents in the sky above or in the lists below, and your bonuses add up here.${example() ? " Not sure where to start? Load the example build." : ""}</p>`;
-  const ex = example();
+    : `<p class="empty">Learn talents in the sky above or in the lists below, and your bonuses add up here.${examples() ? " Not sure where to start? Load an example build below." : ""}</p>`;
+  const ex = examples(), code = encode(), saved = savedBuilds();
+  const exRow = ex ? `<div class="arow"><span class="alab">Example builds</span>${STAGES.map(([s, label]) => {
+      const e = ex[s], on = exampleOn && exampleOn.race === view.id && exampleOn.stage === s && exampleOn.code === code;
+      return `<button class="btn exb${on ? " on" : ""}" type="button" data-ex="${s}" aria-pressed="${!!on}" title="${esc(e[1])}"><small>${label}</small>${esc(e[0])}</button>`;
+    }).join("")}</div>` : "";
+  const savedRow = `<div class="arow"><span class="alab">Saved builds</span>
+      <button class="btn" type="button" id="saveBtn" ${code ? "" : "disabled"}>${ICON.plus}<span>Save this build</span></button>
+      ${saved.map((b, i) => `<span class="saved${b.race === view.id && b.code === code ? " on" : ""}"><button class="btn" type="button" data-open="${i}" title="Open this build">${esc(b.name)}${b.race === view.id ? "" : `<small>${esc(views.find(v => v.id === b.race).name)}</small>`}${b.pts ? `<small>${b.pts} pts</small>` : ""}</button><button class="btn del" type="button" data-del="${i}" aria-label="Delete ${esc(b.name)}">${ICON.close}</button></span>`).join("")}
+      <span class="note">${saved.length ? "" : "Kept in this browser only. Nothing is sent anywhere."}</span></div>`;
   $("#build").innerHTML = `<h3 id="build-h"><span>Your build</span><span class="pts">${m.n} / ${(D.maxLevel - 1) * D.pointsPerLevel} pts${m.n ? " · level " + m.lvl : ""}</span></h3>
     <div class="body">${body}</div>
-    <div class="acts">${ex ? `<button class="btn" type="button" id="exBtn" title="${esc(ex[1])}">${esc("Example build: " + ex[0])}</button>` : ""}
-      <button class="btn${m.n >= 5 ? " primary" : ""}" type="button" id="cardBtn" ${groups.length ? "" : "disabled"}>${ICON.image}<span>Make a build card</span></button>
-      <span>A picture of your constellation and bonuses, to share on Discord or anywhere.</span></div>`;
+    <div class="acts">${exRow}
+      <div class="arow"><span class="alab">Share</span><button class="btn${m.n >= 5 ? " primary" : ""}" type="button" id="cardBtn" ${groups.length ? "" : "disabled"}>${ICON.image}<span>Make a build card</span></button>
+      <span class="note">A picture of your constellation and bonuses, to share on Discord or anywhere.</span></div>
+      ${savedRow}</div>`;
   $("#cardBtn").onclick = openCard;
-  if (ex) $("#exBtn").onclick = loadExample;
+  $("#saveBtn").onclick = saveBuild;
+  for (const b of $("#build").querySelectorAll("[data-ex]")) b.onclick = () => loadExample(b.dataset.ex);
+  for (const b of $("#build").querySelectorAll("[data-open]")) b.onclick = () => openSaved(+b.dataset.open);
+  for (const b of $("#build").querySelectorAll("[data-del]")) b.onclick = () => deleteSaved(+b.dataset.del);
 }
 
 // ---------------------------------------------------------------- the build card: a PNG drawn on a canvas
@@ -1699,7 +1955,54 @@ $("#copyAddr").addEventListener("click", async e => {
   setTimeout(() => b.textContent = "Copy address", 2200);
 });
 
-function changed() { ranksBy[view.id] = ranks; paint(); bar(); lists(); buildPanel(); writeHash(); }
+function changed() { ranksBy[view.id] = ranks; paint(); bar(); lists(); buildPanel(); writeHash(); record(); }
+
+// ---------------------------------------------------------------- undo: every change on this page can be taken back (Ctrl+Z or the Undo button).
+// This is the planner's own history; in the game, Undo takes back your last 3 points.
+const histBy = {}, lastBy = {};
+let undoing = false;
+function record() {
+  const now = encode(), prev = lastBy[view.id], h = histBy[view.id] ||= [];
+  if (!undoing && prev !== undefined && prev !== now) { h.push(prev); if (h.length > 300) h.shift(); }
+  lastBy[view.id] = now;
+  $("#undo").disabled = $("#pillUndo").disabled = !h.length;
+}
+function undo() {
+  const h = histBy[view.id]; if (!h || !h.length) return;
+  undoing = true; ranks = decode(h.pop()); exampleOn = null; changed(); undoing = false;
+  if (sel && node[sel]) openSheet(node[sel]);
+  say("Undone");
+}
+let toastTimer = 0;
+function say(text) {
+  const b = $("#toast"); b.textContent = text; b.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => b.hidden = true, 2200);
+}
+// the points pill shows while the planner bar is scrolled away and the talents are still on screen
+function pill() {
+  const p = $("#pill"); if (page !== "talents") { p.hidden = true; return; }
+  const bar = document.querySelector(".planbar").getBoundingClientRect(), main = document.querySelector(".for-talents main").getBoundingClientRect();
+  p.hidden = !(bar.bottom < 0 && main.bottom > 160);
+  if (!p.hidden) $("#pillTotal").innerHTML = `<b>${total()}</b> / ${(D.maxLevel - 1) * D.pointsPerLevel} pts`;
+}
+let pillQueued = false;
+addEventListener("scroll", () => { if (!pillQueued) { pillQueued = true; requestAnimationFrame(() => { pillQueued = false; pill(); }); } }, { passive: true });
+$("#undo").addEventListener("click", undo);
+const wideMQ = matchMedia("(min-width:1800px)");
+function placeBuild() {
+  const b = $("#build");
+  if (wideMQ.matches) { if (b.parentNode !== $("#buildcol")) $("#buildcol").append(b); }
+  else if (b.previousElementSibling !== $("#hint")) $("#hint").after(b);
+}
+placeBuild();
+wideMQ.addEventListener("change", placeBuild);
+$("#pillUndo").addEventListener("click", undo);
+// keyboard: Ctrl+Z (Cmd+Z) undo, N names. Never while typing in a box.
+addEventListener("keydown", e => {
+  if (page !== "talents" || e.target.closest("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return;
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "n") { const c = $("#names"); c.checked = !c.checked; c.dispatchEvent(new Event("change")); }
+});
 
 function show(id, code) {
   if (page === "races" && !D.races[id]) id = views[0].id;                  // the Races page has no "No race"
@@ -1717,7 +2020,7 @@ function show(id, code) {
     nav.scrollLeft += br.left - nr.left - (nr.width - br.width) / 2;
   }
   box.style.setProperty("--ar", view.box[0] + "/" + view.box[1]);
-  raceColumn(); howGates(); drawSky(); bar(); lists(); lodge(); buildPanel(); saga(); racePage(); cta(); sharedBanner(); writeHash(); pageLinks();
+  raceColumn(); howGates(); drawSky(); bar(); lists(); lodge(); buildPanel(); saga(); racePage(); cta(); sharedBanner(); writeHash(); pageLinks(); record(); pill();
   if (page === "talents") zoomFit();
   countEvent("race/" + view.id, "Race: " + view.name);
 }
@@ -1733,7 +2036,16 @@ function countEvent(path, title, every) {
   try { gc.count({ path, title, event: true }); } catch {}
 }
 
-$("#names").addEventListener("change", e => svgEl.classList.toggle("names", e.target.checked));
+// Names: remembered in this browser; on by default on computers, off on phones (names crowd a small sky)
+{
+  let saved = null; try { saved = localStorage.getItem("emberskald.names"); } catch {}
+  $("#names").checked = saved !== null ? saved === "1" : matchMedia("(min-width:641px) and (pointer:fine)").matches;
+  svgEl.classList.toggle("names", $("#names").checked);
+}
+$("#names").addEventListener("change", e => {
+  svgEl.classList.toggle("names", e.target.checked);
+  try { localStorage.setItem("emberskald.names", e.target.checked ? "1" : "0"); } catch {}
+});
 // Reset can be taken back for a few seconds (the game has Undo too)
 let undoRanks = null, undoTimer = 0;
 function resetLabel() { $("#reset").textContent = undoRanks ? "Undo reset" : "Reset"; }
