@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Zd2PMT8oem/LxSZPFWtasBr3vkK2Nfo31rC9kutYUps='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-blLBCXprlIbun+s9PuTVqmmT/jtxMpeSOp5uzif2p58='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Races · every race's bonuses, power and playstyle</title>
 <meta name="description" content="All eight Emberskald races for Valheim, honestly: every bonus with its number, what each race gives up, the race power, the home biome, how to play it and who it fights well beside. Free mod on Nexus Mods and Thunderstore.">
 <meta name="theme-color" content="#0b0d12">
@@ -590,6 +590,54 @@ aside.buildcol{display:none}
   aside.buildcol .bgroups{grid-template-columns:minmax(0,1fr)}
   aside.buildcol .alab{flex:1 0 100%}
   aside.buildcol .exb{flex:1 1 0;min-width:0}
+}
+/* the Races page, v2 (Daniel 2026-12-04: "use the art images ... pros and cons larger and easier to read ... visual hierarchy").
+   Order of size: race name > What you get / What you give up > their lines > notes. The painting is shown whole, beside the text. */
+.rp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;background:#07080c!important;
+  background-image:radial-gradient(120% 140% at 0% 0%,color-mix(in oklab,var(--theme) 14%,transparent),transparent 60%)!important}
+.rp-hero::before{display:none}
+.rp-hero .in{max-width:none;padding:40px 8px 40px 40px;gap:6px 24px}
+.rp-hero .art{position:relative;align-self:stretch;grid-column:2;grid-row:1}
+.rp-hero .in{grid-column:1;grid-row:1}
+.rp-hero .art img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 40%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.rp-hero h2{font-size:46px;line-height:1.02;letter-spacing:.01em}
+.rp-hero .pic{width:104px;height:104px}
+.rp-hero .tag{font-size:17px}
+.rp-hero .role{font-size:17px;line-height:1.55;margin-top:22px;max-width:52ch}
+.rp-hero .qf{margin-top:20px}
+.rp-hero .qf span{font-size:14px;padding:6px 13px}
+.rp-grid{align-items:start}
+.rp-grid .card h3{flex-direction:column;align-items:flex-start;gap:4px;font-size:23px;padding:0 2px 14px}
+.rp-grid .card h3 small{font-size:14.5px}
+.rp-grid .card .bd{padding:24px 26px;flex:0 0 auto}
+#rpGet{border-top:2px solid color-mix(in oklab,var(--ok) 65%,var(--line))!important}
+#rpCost{border-top:2px solid color-mix(in oklab,var(--bad) 65%,var(--line))!important}
+.rp-grid .ticks{gap:14px}
+.rp-grid .ticks li{font-size:17px;line-height:1.45;color:var(--ink);padding-left:26px}
+.rp-grid .ticks li::before{width:10px;height:10px;top:.48em;left:2px}
+.rp-grid .ticks small{font-size:14.5px;margin-top:3px}
+.rp-grid h4{font-size:12.5px;margin-bottom:14px}
+.rp-grid .bd > div + div{margin-top:24px}
+.rp-grid .note,.rp-grid .empty{font-size:15px}
+.rp-grid .note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:1180px){
+  .rp-hero{grid-template-columns:1fr}
+  .rp-hero .art{grid-column:1;grid-row:1}
+  .rp-hero .in{grid-column:1;grid-row:2}
+  .rp-hero .art img{height:auto;max-height:420px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
+  .rp-hero .in{padding:0 32px 32px;margin-top:-40px}
+}
+@media (max-width:640px){
+  .rp-hero .in{padding:0 18px 22px;margin-top:-28px;gap:4px 14px}
+  .rp-hero h2{font-size:30px}
+  .rp-hero .pic{width:68px;height:68px}
+  .rp-hero .tag{font-size:15.5px}
+  .rp-hero .role{font-size:16px;margin-top:16px}
+  .rp-hero .qf span{font-size:13px}
+  .rp-grid .card h3{font-size:20px}
+  .rp-grid .card .bd{padding:18px}
+  .rp-grid .ticks li{font-size:16px}
 }
 </style>
 <!-- visit counter: GoatCounter (no cookies, no personal data). Code = the part before .goatcounter.com -->
@@ -1674,8 +1722,7 @@ function racePage() {
   const d = r.details, s = r.saga || {}, I = D.raceInfo;
   const skills = d.bonuses.filter(b => r.skills.some(k => b.endsWith(" " + k)));
   const hero = $("#rpHero");
-  hero.style.backgroundImage = `url("assets/art/${view.id}.jpg")`;
-  hero.innerHTML = `<div class="in"><img class="pic" src="assets/portraits/${view.id}.webp" alt="${esc(r.name)} portrait">
+  hero.innerHTML = `<div class="art" aria-hidden="true"><img src="assets/art/${view.id}.jpg" alt="" decoding="async"></div><div class="in"><img class="pic" src="assets/portraits/${view.id}.webp" alt="${esc(r.name)} portrait">
     <h2>${esc(r.name)}</h2><p class="tag">${esc(r.tagline)}</p>
     <p class="role"><b>${esc(r.role)}.</b> ${esc(r.roleText)}</p>
     <div class="qf"><span>Power <b>${esc(r.power)}</b></span>${skills.length ? `<span>Skills <b>${skills.map(esc).join(", ")}</b></span>` : ""}
