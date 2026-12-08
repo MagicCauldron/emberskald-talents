@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-blLBCXprlIbun+s9PuTVqmmT/jtxMpeSOp5uzif2p58='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L6fJSUPx6X/EZtTjPclLWWX71ZILAMeRk1MGNsqF3lo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Races · every race's bonuses, power and playstyle</title>
 <meta name="description" content="All eight Emberskald races for Valheim, honestly: every bonus with its number, what each race gives up, the race power, the home biome, how to play it and who it fights well beside. Free mod on Nexus Mods and Thunderstore.">
 <meta name="theme-color" content="#0b0d12">
@@ -639,6 +639,105 @@ aside.buildcol{display:none}
   .rp-grid .card .bd{padding:18px}
   .rp-grid .ticks li{font-size:16px}
 }
+/* the Races page, v3 (Daniel 2026-12-08): everything pulled to the centre (no empty middle on wide screens), the portrait
+   centred above the race name, and ONE type scale where each step is 20% bigger than the one below it:
+   t0 12.5 labels · t1 15 text · t2 18 pros/cons and leads · t3 21.6 part titles · t4 25.9 (phone race name)
+   · t5 31.1 race name · t6 37.3 page title (heaviest). Pros: the mod's own talent icon + a green tick; cons: a red cross.
+   Scoped to html[data-page="races"]: the Talent trees page is unchanged. */
+html[data-page="races"]{--t0:12.5px;--t1:15px;--t2:18px;--t3:21.6px;--t4:25.9px;--t5:31.1px;--t6:37.3px;--no:#ef5b5b}
+html[data-page="races"] body{font-size:var(--t1)}
+html[data-page="races"] .wrap{max-width:1280px;padding:0 24px}
+/* header: centred title, lede, download row and race picker */
+html[data-page="races"] .pages{justify-content:center}
+html[data-page="races"] .pages a{font-size:var(--t1)}
+html[data-page="races"] header.top{padding-top:28px}
+html[data-page="races"] .titlerow{flex-direction:column;align-items:center;text-align:center;gap:18px}
+html[data-page="races"] h1{font-size:var(--t6);font-weight:900;letter-spacing:.05em;line-height:1.1}
+html[data-page="races"] .lede{font-size:var(--t1);margin:12px auto 0;max-width:min(100%,104ch)}
+/* the download row is a bar pinned to the top of the window: it stays while the page scrolls (Daniel 2026-12-08) */
+html[data-page="races"]{scroll-padding-top:58px}
+html[data-page="races"] body{padding-top:42px}
+html[data-page="races"] .titlerow > .get{position:fixed;z-index:30;top:0;left:0;right:0;justify-content:center;gap:10px;min-height:42px;padding:5px 16px;
+  background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+html[data-page="races"] .titlerow > .get .btn{padding:4px 14px;font-size:var(--t0);line-height:1.5;border-radius:8px}
+html[data-page="races"] .titlerow{gap:0}
+html[data-page="races"] .get .lbl,html[data-page="races"] .suplink{font-size:var(--t0)}
+html[data-page="races"] .get .btn{font-size:var(--t1)}
+html[data-page="races"] nav.races{padding-top:22px}
+html[data-page="races"] nav.races span{font-size:var(--t0)}
+@media (min-width:641px){html[data-page="races"] nav.races::before,html[data-page="races"] nav.races::after{content:"";margin:auto}}
+/* hero: text column centred, portrait on top */
+html[data-page="races"] .rp-hero .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:40px 32px;gap:0}
+html[data-page="races"] .rp-hero .pic{grid-row:auto;width:116px;height:116px;margin:0 0 18px}
+html[data-page="races"] .rp-hero h2{font-size:var(--t5);font-weight:800;line-height:1.1;align-self:auto}
+html[data-page="races"] .rp-hero .tag{font-size:var(--t2);margin-top:6px;align-self:auto}
+html[data-page="races"] .rp-hero .role{font-size:var(--t1);line-height:1.6;margin:20px auto 0;max-width:46ch}
+html[data-page="races"] .rp-hero .qf{justify-content:center;margin-top:20px}
+html[data-page="races"] .rp-hero .qf span{font-size:var(--t0);padding:6px 13px}
+/* part titles t3, their notes t1, labels t0 */
+html[data-page="races"] .card h3,html[data-page="races"] .rp-grid .card h3{font-size:var(--t3)}
+html[data-page="races"] .card h3 small,html[data-page="races"] .rp-grid .card h3 small{font-size:var(--t1)}
+html[data-page="races"] .rp h4,html[data-page="races"] .rp-grid h4,html[data-page="races"] .saga h4,html[data-page="races"] .cmp th{font-size:var(--t0)}
+html[data-page="races"] .rp-grid .note,html[data-page="races"] .rp-grid .empty,html[data-page="races"] .rp .note{font-size:var(--t1)}
+html[data-page="races"] .pw-head strong{font-size:var(--t2)}
+html[data-page="races"] .pw-sum,html[data-page="races"] .home-text{font-size:var(--t2);line-height:1.45}
+html[data-page="races"] .home-name{font-family:var(--display);font-weight:700;font-size:var(--t2)}
+html[data-page="races"] .pw-full,html[data-page="races"] .trig{font-size:var(--t1)}
+html[data-page="races"] .play-lead{font-size:var(--t2)}
+html[data-page="races"] .rp-play .col p,html[data-page="races"] .journey li,html[data-page="races"] .saga .side p,
+html[data-page="races"] .saga .story p,html[data-page="races"] .rp-next p,html[data-page="races"] .rp-change p,
+html[data-page="races"] .cmp table,html[data-page="races"] .pal{font-size:var(--t1)}
+html[data-page="races"] .rp-play .col p.play-lead{font-size:var(--t2);line-height:1.55;color:var(--ink)}
+html[data-page="races"] .rp-play .bd,html[data-page="races"] .saga .body{gap:20px 40px}
+html[data-page="races"] .getmod h2,html[data-page="races"] .more h2,html[data-page="races"] .support h2{font-size:var(--t3)}
+html[data-page="races"] .getmod p,html[data-page="races"] .getmod li,html[data-page="races"] .more p,html[data-page="races"] .support p{font-size:var(--t1)}
+html[data-page="races"] .more .kicker{font-size:var(--t0)}
+/* pros and cons: a marker in front of every line */
+html[data-page="races"] .ticks li{display:flex;align-items:flex-start;gap:14px;padding-left:0}
+html[data-page="races"] .ticks li::before{display:none}
+html[data-page="races"] .ticks li > .tx{flex:1;min-width:0;padding-top:7px}
+html[data-page="races"] .ticks.down li > .tx{padding-top:0}
+html[data-page="races"] .rp-grid .ticks li{font-size:var(--t2);line-height:1.4}
+html[data-page="races"] .rp-grid .ticks small{font-size:var(--t1)}
+html[data-page="races"] .rp-grid .ticks{gap:16px}
+.mk{position:relative;flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:var(--raised);border:1px solid var(--line)}
+.mk img{width:30px;height:30px}
+.mk svg{width:20px;height:20px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mk.yes{background:color-mix(in oklab,var(--ok) 14%,var(--surface));border-color:color-mix(in oklab,var(--ok) 40%,var(--line))}
+.mk.yes svg{stroke:var(--ok)}
+/* cons: just the red cross, no box (Daniel 2026-12-08); 1.4em tall = one text line, so it sits on the first line */
+.mk.no{width:22px;height:1.4em;background:none;border:0;border-radius:0}
+.mk.no svg{width:20px;height:20px;stroke:var(--no,#ef5b5b);stroke-width:3}
+/* the race power card shows the power's own icon from the Races mod */
+html[data-page="races"] .pw-head img{width:60px;height:60px;border:0;border-radius:0;background:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+/* the icon tiles carry a small green tick in the corner */
+.mk .tick{position:absolute;right:-6px;bottom:-6px;width:19px;height:19px;border-radius:50%;background:var(--ok);display:grid;place-items:center;
+  box-shadow:0 0 0 2px var(--bg)}
+.mk .tick svg{width:11px;height:11px;stroke:#0d1a0a;stroke-width:3.2}
+/* the short lists (Good at) get smaller markers */
+.ticks.sm li{gap:11px}
+.ticks.sm .mk{width:28px;height:28px;border-radius:50%}
+.ticks.sm .mk svg{width:14px;height:14px}
+html[data-page="races"] .ticks.sm li > .tx{padding-top:3px}
+@media (max-width:1180px){html[data-page="races"] .rp-hero .in{padding:0 32px 32px}}
+@media (max-width:640px){
+  html[data-page="races"] h1{font-size:var(--t5)}
+  html[data-page="races"] .rp-hero .in{padding:0 18px 24px}
+  html[data-page="races"] .rp-hero .pic{width:84px;height:84px;margin-bottom:12px}
+  html[data-page="races"] .rp-hero h2{font-size:var(--t4)}
+  html[data-page="races"] .rp-hero .tag{font-size:var(--t1)}
+  html[data-page="races"] .rp-grid .ticks li{font-size:var(--t1)}
+  html[data-page="races"] .rp-grid .ticks small{font-size:var(--t0)}
+  html[data-page="races"] .ticks li > .tx{padding-top:9px}
+  html[data-page="races"] .ticks.down li > .tx{padding-top:0}
+  html[data-page="races"] .titlerow > .get{gap:8px;padding:5px 10px}
+  html[data-page="races"] .titlerow > .get .lbl{display:none}
+  html[data-page="races"] .titlerow > .get .btn{padding:4px 11px}
+  html[data-page="races"] .pw-head img{width:52px;height:52px}
+  .mk{width:36px;height:36px}
+  .mk img{width:27px;height:27px}
+}
 </style>
 <!-- visit counter: GoatCounter (no cookies, no personal data). Code = the part before .goatcounter.com -->
 <script data-goatcounter="https://emberskald.goatcounter.com/count" async src="assets/count.js"></script>
@@ -730,7 +829,7 @@ aside.buildcol{display:none}
   <section class="getmod" id="getmod" aria-labelledby="getmod-h">
     <div class="for-races">
       <h2>Play it in Valheim</h2>
-      <p>Emberskald Races is free. Install it with r2modman or the Thunderstore Mod Manager, and BepInExPack Valheim and Jotunn come with it.
+      <p>Emberskald Races is free. Install it with the <a href="https://github.com/Kesomannen/gale" target="_blank" rel="noopener">Gale</a> mod manager (r2modman and the Thunderstore Mod Manager work too), and BepInExPack Valheim and Jotunn come with it.
         On Nexus Mods, install those two first. The download buttons are at the top of the page.</p>
       <ul>
         <li><b>Talents go with it.</b> With <a href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Emberskald Talents</a> (also on <a href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Thunderstore</a>) every race also gets its own talent trees. See them on the <a href="./" data-go="talents">Talent trees</a> page.</li>
@@ -740,7 +839,7 @@ aside.buildcol{display:none}
     </div>
     <div class="for-talents">
       <h2 id="getmod-h">Play it in Valheim</h2>
-      <p>Emberskald Talents is free. Install it with r2modman or the Thunderstore Mod Manager, and BepInExPack Valheim and Jotunn come with it.
+      <p>Emberskald Talents is free. Install it with the <a href="https://github.com/Kesomannen/gale" target="_blank" rel="noopener">Gale</a> mod manager (r2modman and the Thunderstore Mod Manager work too), and BepInExPack Valheim and Jotunn come with it.
         On Nexus Mods, install those two first. The download buttons are at the top of the page.</p>
       <ul>
         <li><b>Races are optional.</b> Talents works on its own. With <a href="https://www.nexusmods.com/valheim/mods/5002" target="_blank" rel="noopener">Emberskald Races</a> (also on <a href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Races/" target="_blank" rel="noopener">Thunderstore</a>) each of the eight races gets its own race tree.</li>
@@ -1716,6 +1815,24 @@ const bold = s => esc(s).replace(NUMS, "<b>$1</b>");
 const palsOf = s => (s.partners || []).filter(id => D.races[id]).map(id =>
   `<button class="pal" type="button" data-race="${id}"><img src="assets/portraits/${id}.webp" alt="" loading="lazy">${esc(D.races[id].name)}</button>`).join("");
 const stage = t => { const i = t.indexOf(":"); return i > 0 ? `<b>${esc(t.slice(0, i))}:</b>${esc(t.slice(i + 1))}` : esc(t); };
+// pros get the mod's own talent icon (first match wins) and a green tick; a line with no fitting icon gets the tick alone;
+// cons get a red cross (Daniel 2026-12-08). A new race line with no match simply shows the plain tick.
+const LINE_ICONS = [[/resistance/, "ElementResist"], [/cold|freezing/, "FrostSkin"], [/\bwet\b|swim/, "SwimStamina"],
+  [/movement speed/, "MoveSpeed"], [/stamina regen/, "StaminaRegen"], [/health regen/, "HealthRegen"], [/base health/, "MaxHealth"],
+  [/base stamina/, "RunStamina"], [/eitr/, "MaxEitr"], [/jump|fall damage/, "JumpStamina"], [/torch/, "FireAdd"], [/frenzy/, "MeleeAttackSpeed"],
+  [/bows/, "WBow"], [/clubs/, "WClub"], [/pickaxes/, "WPickaxe"], [/knives/, "WKnife"], [/spears/, "WSpear"], [/axes/, "WAxe"],
+  [/fists/, "MeleeDamage"], [/sneak/, "SneakStamina"], [/blocking/, "BlockPower"], [/elemental magic/, "ElementalDamage"],
+  [/blood magic/, "Lifesteal"], [/undead/, "UndeadDamage"], [/animals/, "AnimalDamage"], [/armor/, "Armor"],
+  [/stamina for tools/, "ChopPower"], [/light slots|half weight/, "CarryWeight"]];
+const SVG_YES = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>';
+const SVG_NO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
+const yes = (html, line) => {
+  const hit = line != null && LINE_ICONS.find(([re]) => re.test(line.toLowerCase()));
+  const mk = hit ? `<span class="mk"><img src="assets/icons/${hit[1]}.webp" alt="" loading="lazy"><span class="tick">${SVG_YES}</span></span>`
+    : `<span class="mk yes">${SVG_YES}</span>`;
+  return `<li>${mk}<span class="tx">${html}</span></li>`;
+};
+const no = html => `<li><span class="mk no">${SVG_NO}</span><span class="tx">${html}</span></li>`;
 function racePage() {
   const r = D.races[view.id];
   if (!r) return;
@@ -1730,15 +1847,15 @@ function racePage() {
 
   // a "No trinkets" bonus line is a cost: it is listed there
   const gets = d.bonuses.filter(b => !(/^No /.test(b) && d.costs.some(c => c.toLowerCase().includes(b.slice(3).toLowerCase()))));
-  $("#rpGet").innerHTML = `<ul class="ticks up">${gets.map(b => `<li>${bold(b)}${/ resistance$/.test(b) && d.resistNote ? `<small>${esc(d.resistNote)}</small>` : ""}</li>`).join("")}</ul>
+  $("#rpGet").innerHTML = `<ul class="ticks up">${gets.map(b => yes(`${bold(b)}${/ resistance$/.test(b) && d.resistNote ? `<small>${esc(d.resistNote)}</small>` : ""}`, b)).join("")}</ul>
     <p class="note">A skill bonus such as <b>${esc(skills[0] || "+15 Bows")}</b> adds that many levels to your own skill. These are the mod's default numbers; a server can change them in its config.</p>`;
-  $("#rpCost").innerHTML = (d.costs.length ? `<div><h4>Costs</h4><ul class="ticks down">${d.costs.map(c => `<li>${bold(c)}</li>`).join("")}</ul></div>` : "")
+  $("#rpCost").innerHTML = (d.costs.length ? `<div><h4>Costs</h4><ul class="ticks down">${d.costs.map(c => no(bold(c))).join("")}</ul></div>` : "")
     + `<div><h4>Not built for</h4><ul class="ticks down">${r.weak.filter(w => !d.costs.some(c => c.toLowerCase() === w.toLowerCase()))
-        .map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`
+        .map(c => no(esc(c))).join("")}</ul></div>`
     + (r.resist ? "" : `<div><h4>Resistance</h4><p class="empty">None: the ${esc(r.name)} take full damage of every kind.</p></div>`);
 
   const extra = (view.extra || []).map(id => D.trees[id].name);
-  $("#rpPower").innerHTML = `<div class="pw-head"><strong>${esc(r.power)}</strong><span class="trig">${esc(d.trigger)}</span></div>
+  $("#rpPower").innerHTML = `<div class="pw-head"><img src="assets/powers/${view.id}.webp" alt="" width="60" height="60"><strong>${esc(r.power)}</strong><span class="trig">${esc(d.trigger)}</span></div>
     <p class="pw-sum">${esc(d.powerSummary)}</p><p class="pw-full">${bold(d.powerText)}</p>
     ${extra.length ? `<p class="note">With Emberskald Talents, <b>${esc(extra.join(", "))}</b> makes it stronger. <a href="./" data-go="talents">See the ${esc(r.name)} talents</a></p>` : ""}`;
   $("#rpHome").innerHTML = I.homeOn ? `<p class="home-name">${esc(d.home.name)}</p><p class="home-text">${bold(d.home.text)}</p>
@@ -1747,7 +1864,7 @@ function racePage() {
 
   const pals = palsOf(s);
   $("#rpPlay").innerHTML = `<div class="col"><p class="play-lead">${esc(r.playstyle)}</p>
-      <div><h4>Good at</h4><ul class="ticks up">${r.strengths.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+      <div><h4>Good at</h4><ul class="ticks up sm">${r.strengths.map(x => yes(esc(x))).join("")}</ul></div></div>
     <div class="col">
       ${s.journey ? `<div><h4>Through the game</h4><ul class="journey">${s.journey.map(j => `<li>${stage(j)}</li>`).join("")}</ul></div>` : ""}
       ${s.team ? `<div><h4>In a group</h4><p>${esc(s.team)}</p></div>` : ""}
