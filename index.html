@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JgBgRfLElcuHFkMWFMJITEw8+2xI3LLOi2hd/IjwqtM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vN4RpnMy6SFe4++tS4T8YF8Q10e6W2H8Rrp9clPjVDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Talents · talent trees for every race</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -648,21 +648,10 @@ html[data-page="races"]{--t0:12.5px;--t1:15px;--t2:18px;--t3:21.6px;--t4:25.9px;
 html[data-page="races"] body{font-size:var(--t1)}
 html[data-page="races"] .wrap{max-width:1280px;padding:0 24px}
 /* header: centred title, lede, download row and race picker */
-html[data-page="races"] .pages{justify-content:center}
-html[data-page="races"] .pages a{font-size:var(--t1)}
 html[data-page="races"] header.top{padding-top:28px}
 html[data-page="races"] .titlerow{flex-direction:column;align-items:center;text-align:center;gap:18px}
 html[data-page="races"] h1{font-size:var(--t6);font-weight:900;letter-spacing:.05em;line-height:1.1}
 html[data-page="races"] .lede{font-size:var(--t1);margin:12px auto 0;max-width:min(100%,104ch)}
-/* the download row is a bar pinned to the top of the window: it stays while the page scrolls (Daniel 2026-12-08) */
-html[data-page="races"]{scroll-padding-top:58px}
-html[data-page="races"] body{padding-top:42px}
-html[data-page="races"] .titlerow > .get{position:fixed;z-index:30;top:0;left:0;right:0;justify-content:center;gap:10px;min-height:42px;padding:5px 16px;
-  background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
-html[data-page="races"] .titlerow > .get .btn{padding:4px 14px;font-size:var(--t0);line-height:1.5;border-radius:8px}
-html[data-page="races"] .titlerow{gap:0}
-html[data-page="races"] .get .lbl,html[data-page="races"] .suplink{font-size:var(--t0)}
-html[data-page="races"] .get .btn{font-size:var(--t1)}
 html[data-page="races"] nav.races{padding-top:22px}
 html[data-page="races"] nav.races span{font-size:var(--t0)}
 @media (min-width:641px){html[data-page="races"] nav.races::before,html[data-page="races"] nav.races::after{content:"";margin:auto}}
@@ -731,12 +720,53 @@ html[data-page="races"] .ticks.sm li > .tx{padding-top:3px}
   html[data-page="races"] .rp-grid .ticks small{font-size:var(--t0)}
   html[data-page="races"] .ticks li > .tx{padding-top:9px}
   html[data-page="races"] .ticks.down li > .tx{padding-top:0}
-  html[data-page="races"] .titlerow > .get{gap:8px;padding:5px 10px}
-  html[data-page="races"] .titlerow > .get .lbl{display:none}
-  html[data-page="races"] .titlerow > .get .btn{padding:4px 11px}
   html[data-page="races"] .pw-head img{width:52px;height:52px}
   .mk{width:36px;height:36px}
   .mk img{width:27px;height:27px}
+}
+/* one bar pinned to the top on BOTH pages (Daniel 2026-12-08: "implement the sticky part into talents as well ... races/talents
+   menu at the same spot so it feels natural to jump back and forth"): the two tabs on the left, the download buttons on the right */
+html{scroll-padding-top:60px}
+body{padding-top:44px}
+.topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.topbar .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:44px;padding:0 24px}
+.topbar .pages{margin:0;border-bottom:0;gap:26px}
+.topbar .pages a{padding:12px 0 11px;font-size:14.5px}
+.topbar .pages a[aria-current="page"]::after{bottom:0}
+.topbar .get{display:flex;align-items:center;flex-wrap:nowrap;gap:10px}
+.topbar .get .btn{padding:4px 14px;font-size:12.5px;line-height:1.5;border-radius:8px}
+.topbar .get .lbl,.topbar .suplink{font-size:12.5px}
+.pill{top:54px}
+aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!important}   /* stick below the bar */
+/* "How the mod works" (Daniel 2026-12-08: it took prime space): under the sky and Your build, no boxes, small and quiet */
+.how{margin:28px 0 0;gap:14px 28px}
+.how li{background:none!important;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}
+.how b{font-size:13.5px;color:var(--ink2)}
+.how span{font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (max-width:640px){
+  .topbar .in{padding:0 12px;gap:6px 14px}
+  .topbar .pages{gap:18px}
+  .topbar .pages a{font-size:14px}
+  .topbar .get{gap:6px}
+  .topbar .get .lbl,.topbar .suplink{display:none}
+  .topbar .get .btn{padding:4px 10px}
+  .how{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+}
+/* Talent trees header (Daniel 2026-12-08: "place the race portraits also central ... the free spot on the left can be used to
+   write the text"): title + intro on the left, the race portraits centred in the rest of the row; one row instead of two */
+@media (min-width:1200px){
+  html[data-page="talents"] header.top{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:center;column-gap:32px;padding-bottom:16px}
+  html[data-page="talents"] header.top > .titlerow{grid-column:1;grid-row:1}
+  html[data-page="talents"] header.top > nav.races{grid-column:2;grid-row:1;padding:6px 2px}
+  html[data-page="talents"] header.top > nav.races::before,html[data-page="talents"] header.top > nav.races::after{content:"";margin:auto}
+  html[data-page="talents"] header.top > .shared{grid-column:1 / -1}
+}
+@media (min-width:1200px) and (max-width:1499px){
+  html[data-page="talents"] header.top > nav.races{gap:2px}
+  html[data-page="talents"] header.top > nav.races button{padding-left:5px;padding-right:5px}
+  html[data-page="talents"] header.top > nav.races img{width:46px;height:46px}
+  html[data-page="talents"] header.top > nav.races span{font-size:11.5px}
 }
 </style>
 <!-- visit counter: GoatCounter (no cookies, no personal data). Code = the part before .goatcounter.com -->
@@ -744,31 +774,27 @@ html[data-page="races"] .ticks.sm li > .tx{padding-top:3px}
 </head>
 <body>
 <div class="atmos" aria-hidden="true"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div><canvas id="fx" aria-hidden="true"></canvas>
+<div class="topbar"><div class="in">
+  <nav class="pages" aria-label="Pages">
+    <a href="./" data-page="talents">Talent trees</a>
+    <a href="races.html" data-page="races">Races</a>
+  </nav>
+  <div class="get" aria-label="Download the mod">
+    <span class="lbl">Free mod:</span>
+    <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus Mods</a>
+    <a class="btn ts" id="getTs" href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Thunderstore</a>
+    <a class="suplink" href="#support">Support the mod</a>
+  </div>
+</div></div>
 <div class="wrap">
   <header class="top">
-    <nav class="pages" aria-label="Pages">
-      <a href="./" data-page="talents">Talent trees</a>
-      <a href="races.html" data-page="races">Races</a>
-    </nav>
     <div class="titlerow">
       <div>
         <h1 id="title">Emberskald Talents</h1>
         <p class="lede for-talents">A free Valheim mod: level up from what you already do in the game and spend the points in talent constellations. Every tree below is read straight from the mod. Pick a race and plan a build.</p>
         <p class="lede for-races">A free Valheim mod with eight races. Each one gets its own bonuses, a race power and a home biome. This page shows exactly what each race gives you, what it gives up, and how to play it, all read straight from the mod. Pick a race.</p>
       </div>
-      <div class="get" aria-label="Download the mod">
-        <span class="lbl">Free mod:</span>
-        <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus Mods</a>
-        <a class="btn ts" id="getTs" href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Thunderstore</a>
-        <a class="suplink" href="#support">Support the mod</a>
-      </div>
     </div>
-    <ul class="how for-talents" aria-label="How the mod works">
-      <li><b>Earn XP</b><span>Raise skills, kill creatures and beat bosses. The first kill of each creature and boss pays extra.</span></li>
-      <li><b>Spend points</b><span>One talent point per level, up to level 50. Press K in game to open your constellation.</span></li>
-      <li id="howGates"><b>Reach racial progression milestones</b><span>Keystones need 5 points in their tree, capstones 10, and a boss from your journey.</span></li>
-      <li><b>Change your mind</b><span>Reset your talents for free, any time, from the talent screen. Undo takes back your last 3 points.</span></li>
-    </ul>
     <section class="shared for-talents" id="shared" hidden aria-label="Get the mod"></section>
     <nav class="races" id="races" aria-label="Choose a race"></nav>
   </header>
@@ -812,6 +838,12 @@ html[data-page="races"] .ticks.sm li > .tx{padding-top:3px}
       </div>
       <p class="hint" id="hint"><span class="mouse">Hover a star to read it. Click to add a rank, right-click to take one back. Zoom with the buttons, Ctrl + scroll or a trackpad pinch; drag to move.</span><span class="touch">Tap a star to read and learn it. Pinch to zoom, drag to move.</span> Big stars: keystones need 5 points in their tree, capstones 10.</p>
       <section class="card build" id="build" aria-labelledby="build-h"></section>
+      <ul class="how for-talents" aria-label="How the mod works">
+        <li><b>Earn XP</b><span>Raise skills, kill creatures and beat bosses. The first kill of each creature and boss pays extra.</span></li>
+        <li><b>Spend points</b><span>One talent point per level, up to level 50. Press K in game to open your constellation.</span></li>
+        <li id="howGates"><b>Reach racial progression milestones</b><span>Keystones need 5 points in their tree, capstones 10, and a boss from your journey.</span></li>
+        <li><b>Change your mind</b><span>Reset your talents for free, any time, from the talent screen. Undo takes back your last 3 points.</span></li>
+      </ul>
       <div class="find">
         <h2 id="all-h">Every talent</h2>
         <label><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
@@ -2178,7 +2210,7 @@ function say(text) {
 function pill() {
   const p = $("#pill"); if (page !== "talents") { p.hidden = true; return; }
   const bar = document.querySelector(".planbar").getBoundingClientRect(), main = document.querySelector(".for-talents main").getBoundingClientRect();
-  p.hidden = !(bar.bottom < 0 && main.bottom > 160);
+  p.hidden = !(bar.bottom < 44 && main.bottom > 160);   // 44 = the pinned top bar
   if (!p.hidden) $("#pillTotal").innerHTML = `<b>${total()}</b> / ${(D.maxLevel - 1) * D.pointsPerLevel} pts`;
 }
 let pillQueued = false;
