@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vN4RpnMy6SFe4++tS4T8YF8Q10e6W2H8Rrp9clPjVDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1Mq+6Cwf/UaBzjhUvrToxHokvSMDwbz4oWeLaptuqHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Talents · talent trees for every race</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -599,7 +599,7 @@ aside.buildcol{display:none}
 .rp-hero .in{max-width:none;padding:40px 8px 40px 40px;gap:6px 24px}
 .rp-hero .art{position:relative;align-self:stretch;grid-column:2;grid-row:1}
 .rp-hero .in{grid-column:1;grid-row:1}
-.rp-hero .art img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 40%;
+.rp-hero .art :is(img,svg){display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 40%;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
 .rp-hero h2{font-size:46px;line-height:1.02;letter-spacing:.01em}
 .rp-hero .pic{width:104px;height:104px}
@@ -625,7 +625,7 @@ aside.buildcol{display:none}
   .rp-hero{grid-template-columns:1fr}
   .rp-hero .art{grid-column:1;grid-row:1}
   .rp-hero .in{grid-column:1;grid-row:2}
-  .rp-hero .art img{height:auto;max-height:420px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
+  .rp-hero .art :is(img,svg){height:auto;max-height:420px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
   .rp-hero .in{padding:0 32px 32px;margin-top:-40px}
 }
 @media (max-width:640px){
@@ -1865,13 +1865,33 @@ const yes = (html, line) => {
   return `<li>${mk}<span class="tx">${html}</span></li>`;
 };
 const no = html => `<li><span class="mk no">${SVG_NO}</span><span class="tx">${html}</span></li>`;
+// the Races banner: the race's painting; talents that sit on the painting itself around the portrait (view.extra, e.g. the
+// green Hearthsong branches, Daniel 2026-12-08) are drawn on it too, as on the Talent trees page
+function heroArt() {
+  const extra = view.extra || [], art = `assets/art/${view.id}.jpg`;
+  if (!extra.length || !view.art) return `<img src="${art}" alt="" decoding="async">`;
+  const [W, H] = view.box, sc = view.scale, [cx, cy] = view.center, out = [];
+  const col = id => D.trees[id].color;
+  const ring = col(extra[0]);
+  out.push(`<circle cx="${cx}" cy="${cy}" r="${(view.r0 * sc).toFixed(1)}" fill="none" stroke="${mix(ring, .3, .55)}" stroke-width="${(2.5 * sc).toFixed(2)}"/>`);
+  for (const L of view.lines) if (extra.includes(L[4])) {
+    const a = P(L), b = P(L.slice(2)), c = col(L[4]), xy = `x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"`;
+    out.push(`<line ${xy} stroke="${mix(c, 0, .35)}" stroke-width="${(7 * sc).toFixed(2)}" stroke-linecap="round"/><line ${xy} stroke="${mix(c, .5, 1)}" stroke-width="${(2 * sc).toFixed(2)}" stroke-linecap="round"/>`);
+  }
+  for (const id of extra) for (const n of D.trees[id].nodes) {
+    const p = view.pos[n.id]; if (!p) continue;
+    const [x, y] = P(p), S = p[2] * sc, c = col(id);
+    out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(S * .55).toFixed(1)}" fill="${mix(c, 0, .22)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(S * .16).toFixed(1)}" fill="${mix(c, .6, 1)}"/>`);
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><image href="${art}" width="${W}" height="${H}" preserveAspectRatio="none"/>${out.join("")}</svg>`;
+}
 function racePage() {
   const r = D.races[view.id];
   if (!r) return;
   const d = r.details, s = r.saga || {}, I = D.raceInfo;
   const skills = d.bonuses.filter(b => r.skills.some(k => b.endsWith(" " + k)));
   const hero = $("#rpHero");
-  hero.innerHTML = `<div class="art" aria-hidden="true"><img src="assets/art/${view.id}.jpg" alt="" decoding="async"></div><div class="in"><img class="pic" src="assets/portraits/${view.id}.webp" alt="${esc(r.name)} portrait">
+  hero.innerHTML = `<div class="art" aria-hidden="true">${heroArt()}</div><div class="in"><img class="pic" src="assets/portraits/${view.id}.webp" alt="${esc(r.name)} portrait">
     <h2>${esc(r.name)}</h2><p class="tag">${esc(r.tagline)}</p>
     <p class="role"><b>${esc(r.role)}.</b> ${esc(r.roleText)}</p>
     <div class="qf"><span>Power <b>${esc(r.power)}</b></span>${skills.length ? `<span>Skills <b>${skills.map(esc).join(", ")}</b></span>` : ""}
