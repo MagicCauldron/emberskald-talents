@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-INlNsoxTgsFEiXlFZiWETN1iVvHtFFqCpWaicHBHFec='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w/xNUHaUbmgwO6NW9ah1lKkfn8uF8fRJTcODwXvGIxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Valheim Music Plus · Emberskald</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -268,6 +268,24 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .getmod .stores{display:grid;gap:10px}
 .getmod .stores .btn{padding:13px 18px;font-size:15.5px;width:100%}
 .getmod .stores small{color:var(--muted);font-size:12.5px;text-align:center}
+.torchlight{margin:26px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.torchlight h2{font-family:var(--display);font-size:21px;margin:0;line-height:1.2}
+.torchlight>p{margin:8px 0 14px;color:var(--ink2);font-size:14px;line-height:1.55;max-width:70ch}
+.torchlight figure{margin:12px 0 0}
+.torchlight img{width:100%;height:auto;border-radius:12px;display:block}
+.torchlight figcaption{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:640px){.torchlight{padding:16px}.torchlight figcaption{font-size:12px}}
+.deepchest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px 26px;align-items:center;margin:26px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.deepchest img{width:100%;height:auto;border-radius:12px;display:block}
+.deepchest h2{font-family:var(--display);font-size:21px;margin:0;line-height:1.2}
+.deepchest p{margin:8px 0 0;color:var(--ink2);font-size:14px;line-height:1.55;max-width:62ch}
+@media (max-width:640px){.deepchest{grid-template-columns:1fr;padding:16px}.deepchest img{order:2}}
+.ingame{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px 26px;align-items:center;margin:26px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.ingame img{width:100%;height:auto;border-radius:12px;display:block}
+.ingame h2{font-family:var(--display);font-size:21px;margin:0;line-height:1.2}
+.ingame p{margin:8px 0 0;color:var(--ink2);font-size:14px;line-height:1.55;max-width:62ch}
+.ingame .red{color:#e0524a;font-weight:600}
+@media (max-width:640px){.ingame{grid-template-columns:1fr;padding:16px}}
 .more{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin:18px 0 0;padding:18px 22px;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 .more img{width:80px;height:80px;border-radius:12px;display:block}
@@ -753,7 +771,7 @@ body{padding-top:44px}
 .topbar .pages a{padding:12px 0 11px;font-size:14.5px}
 .topbar .pages a[aria-current="page"]::after{bottom:0}
 .topbar .get{display:flex;align-items:center;flex-wrap:nowrap;gap:10px}
-.topbar .get .btn{padding:4px 14px;font-size:12.5px;line-height:1.5;border-radius:8px}
+.topbar .get .btn{padding:4px 14px;font-size:12.5px;line-height:1.5;border-radius:8px;white-space:nowrap}
 .topbar .get .lbl,.topbar .suplink{font-size:12.5px}
 .pill{top:54px}
 aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!important}   /* stick below the bar */
@@ -769,6 +787,7 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   .topbar .get{gap:6px}
   .topbar .get .lbl,.topbar .suplink{display:none}
   .topbar .get .btn{padding:4px 10px}
+  .topbar .get .btn .m{display:none}
   .how{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
 }
 /* Talent trees header (Daniel 2026-12-08: "place the race portraits also central ... the free spot on the left can be used to
@@ -797,6 +816,7 @@ html[data-page=music] .topbar .pages a[data-page=music]{color:var(--ink,#ece4d4)
 .mu h1{font-size:37px;font-weight:900;letter-spacing:.04em;margin:0 0 10px}
 .mu .lede{font-size:17px;line-height:1.6;margin:0;opacity:.9}
 .mu .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.mu .cta .btn{border-radius:8px}
 .mu h2{font-size:22px;margin:48px 0 14px}
 .mu ul.tracks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .mu ul.tracks li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:12px;border:1px solid var(--line,#2a2f3a);border-radius:14px;background:var(--surface,#131720);align-items:center}
@@ -808,7 +828,7 @@ html[data-page=music] .topbar .pages a[data-page=music]{color:var(--ink,#ece4d4)
 .mu a.yt i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1a1405;color:var(--accent,#ffd166);font-style:normal;font-size:12px;padding-left:2px;box-sizing:border-box}
 .mu a.yt:hover,.mu a.yt:focus-visible{transform:scale(1.05);box-shadow:0 6px 22px rgba(255,209,102,.38)}
 .mu .notes p{font-size:15px;line-height:1.6;opacity:.85;margin:8px 0}
-@media (max-width:640px){.mu .hero{flex-direction:column;text-align:center}.mu ul.tracks li{grid-template-columns:1fr;gap:10px}.mu .th{width:100%}}
+@media (max-width:640px){.mu .hero{flex-direction:column;text-align:center}.mu .cta .btn.nexus,.mu .cta .btn.ts{display:none}.mu ul.tracks li{grid-template-columns:1fr;gap:10px}.mu .th{width:100%}}
 @media (max-width:820px){.mu ul.tracks{grid-template-columns:1fr}}
 
 @keyframes mu3{0%{opacity:0}8.3%{opacity:1}33.3%{opacity:1}41.7%{opacity:0}100%{opacity:0}}
@@ -827,7 +847,8 @@ html[data-page=music] .topbar .pages a[data-page=music]{color:var(--ink,#ece4d4)
   </nav>
   <div class="get" aria-label="Download the mod">
     <span class="lbl">Free mod:</span>
-    <a class="btn nexus" id="getNexus" href="https://thunderstore.io/c/valheim/p/Emberskald/Valheim_Music_Plus/" target="_blank" rel="noopener">Thunderstore</a>
+    <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/3556" target="_blank" rel="noopener">Nexus<span class="m"> Mods</span></a>
+    <a class="btn ts" id="getTs" href="https://thunderstore.io/c/valheim/p/Emberskald/Valheim_Music_Plus/" target="_blank" rel="noopener">Thunderstore</a>
     <a class="suplink" href="#support">Support the mod</a>
   </div>
 </div></div>
@@ -838,6 +859,7 @@ html[data-page=music] .topbar .pages a[data-page=music]{color:var(--ink,#ece4d4)
       <h1>Valheim Music Plus</h1>
       <p class="lede">An original soundtrack that follows you through every biome, your home base and boss fights, mixed in with Valheim's own music. Free, and made by the same author as Emberskald Talents and Races.</p>
       <div class="cta">
+        <a class="btn nexus" href="https://www.nexusmods.com/valheim/mods/3556" target="_blank" rel="noopener">Get it on Nexus Mods</a>
         <a class="btn ts" href="https://thunderstore.io/c/valheim/p/Emberskald/Valheim_Music_Plus/" target="_blank" rel="noopener">Get it on Thunderstore</a>
         <a class="btn" href="https://www.youtube.com/watch?v=kxI3LRPS9gc" target="_blank" rel="noopener">Listen on YouTube</a>
       </div>
