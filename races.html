@@ -277,6 +277,9 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 @media (max-width:640px){.torchlight{padding:16px}.torchlight figcaption{font-size:12px}}
 .deepchest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px 26px;align-items:center;margin:26px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .deepchest img{width:100%;height:auto;border-radius:12px;display:block}
+/* Daniel 2026-12-11: the chest block belongs to Hearthfolk, so it shows only while Hearthfolk is the race on screen */
+.deepchest{display:none}
+html[data-race="hearthfolk"] .deepchest.hf,html[data-race="dwegir"] .deepchest.dw{display:grid}
 .deepchest h2{font-family:var(--display);font-size:21px;margin:0;line-height:1.2}
 .deepchest p{margin:8px 0 0;color:var(--ink2);font-size:14px;line-height:1.55;max-width:62ch}
 @media (max-width:640px){.deepchest{grid-template-columns:1fr;padding:16px}.deepchest img{order:2}}
@@ -906,12 +909,19 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
         <figure><img src="assets/torch-3.webp" alt="Three fuelled torches at night, glowing green, pink and green" width="1400" height="393" loading="lazy">
           <figcaption><span>Wildwood kin</span><span>Runeblood</span><span>Mirewalkers</span></figcaption></figure>
       </section>
-      <section class="deepchest for-talents" aria-labelledby="deep-h">
+      <section class="deepchest hf for-talents" aria-labelledby="deep-h">
         <div>
-          <h2 id="deep-h">Roomy and Deeper Chests</h2>
+          <h2 id="deep-h">Hearthfolk: Roomy and Deeper Chests</h2>
           <p>Hearthfolk can build bigger chests, and Deeper Chests (3 ranks) makes the stacks inside go deeper too. Rank 1: wood and stone to 100, cooked meat to 25. Rank 2: raw meat to 25, and berries, mushrooms, vegetables, seeds, hides and leather to 100, the same as the game already gives barley and flax. Rank 3: ores, scrap, bars and coal to 100, and trophies twice as deep. In the picture, the yellow box is a chest built with rank 1: stone and wood stack to 100 and cooked meat to 25, while the meat on the left stays at the normal 20. Chests you built before stay as they were.</p>
         </div>
         <img src="assets/chest-deeper.webp" alt="A chest in the game: stone and wood in stacks of 100 and cooked meat 25 inside a yellow box, raw meat at the normal 20 on the left" width="722" height="438" loading="lazy">
+      </section>
+      <section class="deepchest dw for-talents" aria-labelledby="slots-h">
+        <div>
+          <h2 id="slots-h">Dwegir: feather slots</h2>
+          <p>Two light slots sit under hotbar slot 8, in the last column of your bag. They are marked with a feather, and anything you put there weighs half. In the picture it is the same 50 wood: in a normal slot the bag weighs 114 of 310, in a feather slot only 64. Keep your ore, bars and other heavy finds in the feather slots.</p>
+        </div>
+        <img src="assets/dwegir-slots.webp" alt="Two inventory screenshots: 50 wood in a normal slot gives 114/310 weight, the same wood in a feather slot gives 64/310" width="446" height="278" loading="lazy">
       </section>
       <div class="find">
         <h2 id="all-h">Every talent</h2>
