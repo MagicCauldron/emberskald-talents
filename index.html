@@ -274,7 +274,8 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .torchlight figure{margin:12px 0 0}
 .torchlight img{width:100%;height:auto;border-radius:12px;display:block}
 .torchlight figcaption{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
-@media (max-width:640px){.torchlight{padding:16px}.torchlight figcaption{font-size:12px}}
+.torchlight figcaption.eight{grid-template-columns:repeat(8,1fr);gap:4px}
+@media (max-width:640px){.torchlight{padding:16px}.torchlight figcaption{font-size:12px}.torchlight figcaption.eight{grid-template-columns:repeat(4,1fr);gap:6px 4px}}
 .deepchest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px 26px;align-items:center;margin:26px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .deepchest img{width:100%;height:auto;border-radius:12px;display:block}
 /* Daniel 2026-12-11: the chest block belongs to Hearthfolk, so it shows only while Hearthfolk is the race on screen */
@@ -902,12 +903,8 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
       <section class="torchlight for-talents" aria-labelledby="torch-h">
         <h2 id="torch-h">Every race lights its own fire</h2>
         <p>With the free Emberskald Races mod, torches, sconces and braziers burn in the colour of the race that built them. Add the Torchbearer talent and they also hold more fuel, burn brighter and light farther. This is how it looks in the game at night.</p>
-        <figure><img src="assets/torch-1.webp" alt="Three fuelled torches at night, glowing amber, red and yellow" width="1400" height="260" loading="lazy">
-          <figcaption><span>Hearthfolk</span><span>Berserkir</span><span>Dwegir</span></figcaption></figure>
-        <figure><img src="assets/torch-2.webp" alt="Three fuelled torches at night, glowing blue, orange and green" width="1400" height="393" loading="lazy">
-          <figcaption><span>Frostborn</span><span>Ashkin</span><span>Mirewalkers</span></figcaption></figure>
-        <figure><img src="assets/torch-3.webp" alt="Three fuelled torches at night, glowing green, pink and green" width="1400" height="393" loading="lazy">
-          <figcaption><span>Wildwood kin</span><span>Runeblood</span><span>Mirewalkers</span></figcaption></figure>
+        <figure><img src="assets/torch-all.webp" alt="Eight fuelled torches at night in a row, glowing amber, red, yellow, green, blue, teal, lava red and pink" width="1600" height="360" loading="lazy">
+          <figcaption class="eight"><span>Hearthfolk</span><span>Berserkir</span><span>Dwegir</span><span>Mirewalkers</span><span>Frostborn</span><span>Wildwood kin</span><span>Ashkin</span><span>Runeblood</span></figcaption></figure>
       </section>
       <section class="deepchest hf for-talents" aria-labelledby="deep-h">
         <div>

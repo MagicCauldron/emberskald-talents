@@ -274,7 +274,8 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .torchlight figure{margin:12px 0 0}
 .torchlight img{width:100%;height:auto;border-radius:12px;display:block}
 .torchlight figcaption{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
-@media (max-width:640px){.torchlight{padding:16px}.torchlight figcaption{font-size:12px}}
+.torchlight figcaption.eight{grid-template-columns:repeat(8,1fr);gap:4px}
+@media (max-width:640px){.torchlight{padding:16px}.torchlight figcaption{font-size:12px}.torchlight figcaption.eight{grid-template-columns:repeat(4,1fr);gap:6px 4px}}
 .deepchest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px 26px;align-items:center;margin:26px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .deepchest img{width:100%;height:auto;border-radius:12px;display:block}
 /* Daniel 2026-12-11: the chest block belongs to Hearthfolk, so it shows only while Hearthfolk is the race on screen */
