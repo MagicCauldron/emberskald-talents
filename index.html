@@ -795,6 +795,9 @@ body{padding-top:44px}
 .trailer small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .videos{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:16px}
 .videos .trailer{margin:0}
+/* Talent trees header: one width for both video cards, so stacked they line up (Daniel 2026-12-20; Races stays as it was) */
+html:not([data-page="races"]) .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),380px))}
+html:not([data-page="races"]) .videos .trailer{display:flex}
 html[data-page="races"] .videos{justify-content:center}
 html[data-page="races"] .trailer{text-align:left}
 @media (max-width:640px){.trailer .thumb{width:120px}}
