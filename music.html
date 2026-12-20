@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y2Mc4AT8ovnIY73XNbGLNRNnzL3nqiCf2eLsy1mKMmA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fbWrXoXF1sFo6B2xeWPurugyNCxPbFgr3dVjZSdXu98='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Valheim Music Plus · Emberskald</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -841,9 +841,17 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
 /* Talent trees header (Daniel 2026-12-08: "place the race portraits also central ... the free spot on the left can be used to
    write the text"): title + intro on the left, the race portraits centred in the rest of the row; one row instead of two */
 @media (min-width:1200px){
-  html[data-page="talents"] header.top{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:center;column-gap:32px;padding-bottom:16px}
-  html[data-page="talents"] header.top > .titlerow{grid-column:1;grid-row:1}
-  html[data-page="talents"] header.top > nav.races{grid-column:2;grid-row:1;padding:6px 2px}
+  /* Daniel 2026-12-20: "use the empty space on top ... push the buttons up, race portraits closer to the header": title beside the
+     portraits, the two videos side by side under them, so the header is two short rows and the sky starts much higher */
+  html[data-page="talents"] header.top{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:center;column-gap:32px;padding:18px 0 14px}
+  html[data-page="talents"] header.top > .titlerow,html[data-page="talents"] header.top > .titlerow > div{display:contents}
+  html[data-page="talents"] #title{grid-column:1;grid-row:1;align-self:end}
+  html[data-page="talents"] header.top .lede.for-talents{grid-column:1;grid-row:2;align-self:start}
+  html[data-page="talents"] header.top .wip{grid-column:1;grid-row:3}
+  html[data-page="talents"] header.top .videos{grid-column:2;grid-row:2;align-self:start;justify-content:center;margin-top:4px}
+  html[data-page="talents"] header.top > nav.races{grid-column:2;grid-row:1;padding:2px 2px 4px}
+  aside.buildcol .videos{grid-template-columns:minmax(0,1fr);margin-top:14px}
+  aside.buildcol .trailer .thumb{width:140px}
   html[data-page="talents"] header.top > nav.races::before,html[data-page="talents"] header.top > nav.races::after{content:"";margin:auto}
   html[data-page="talents"] header.top > .shared{grid-column:1 / -1}
 }

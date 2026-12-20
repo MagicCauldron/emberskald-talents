@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bZiTH4zxogzo4R/PsLwYxXDIoqUo9oYU4U3xkv/cgeQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-33e4+1glVK0GPFxpexakMJijhBgSI8VLhfCiO6vx+yc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Talents · talent trees for every race</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -842,9 +842,17 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
 /* Talent trees header (Daniel 2026-12-08: "place the race portraits also central ... the free spot on the left can be used to
    write the text"): title + intro on the left, the race portraits centred in the rest of the row; one row instead of two */
 @media (min-width:1200px){
-  html[data-page="talents"] header.top{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:center;column-gap:32px;padding-bottom:16px}
-  html[data-page="talents"] header.top > .titlerow{grid-column:1;grid-row:1}
-  html[data-page="talents"] header.top > nav.races{grid-column:2;grid-row:1;padding:6px 2px}
+  /* Daniel 2026-12-20: "use the empty space on top ... push the buttons up, race portraits closer to the header": title beside the
+     portraits, the two videos side by side under them, so the header is two short rows and the sky starts much higher */
+  html[data-page="talents"] header.top{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:center;column-gap:32px;padding:18px 0 14px}
+  html[data-page="talents"] header.top > .titlerow,html[data-page="talents"] header.top > .titlerow > div{display:contents}
+  html[data-page="talents"] #title{grid-column:1;grid-row:1;align-self:end}
+  html[data-page="talents"] header.top .lede.for-talents{grid-column:1;grid-row:2;align-self:start}
+  html[data-page="talents"] header.top .wip{grid-column:1;grid-row:3}
+  html[data-page="talents"] header.top .videos{grid-column:2;grid-row:2;align-self:start;justify-content:center;margin-top:4px}
+  html[data-page="talents"] header.top > nav.races{grid-column:2;grid-row:1;padding:2px 2px 4px}
+  aside.buildcol .videos{grid-template-columns:minmax(0,1fr);margin-top:14px}
+  aside.buildcol .trailer .thumb{width:140px}
   html[data-page="talents"] header.top > nav.races::before,html[data-page="talents"] header.top > nav.races::after{content:"";margin:auto}
   html[data-page="talents"] header.top > .shared{grid-column:1 / -1}
 }
@@ -2214,8 +2222,17 @@ const TITLES = { talents: "Emberskald Talents · talent trees for every race", r
 const pathPage = () => /races\.html$/.test(location.pathname) ? "races" : "talents";
 const HOME = document.documentElement.dataset.home || "./";   // the talent page of this language ("zh/" on the Chinese copy)
 let page = pathPage();
+// Daniel 2026-12-20: on wide screens the two videos sit under "Your build" on the right (it was empty there), so the header is
+// short and the sky starts high. The space under the race card on the left is kept free for a video per race, later.
+const vidHome = document.querySelector("header.top .videos").parentNode;
+function placeVideos() {
+  const v = document.querySelector(".videos"), col = document.getElementById("buildcol");
+  if (page === "talents" && matchMedia("(min-width:1800px)").matches) { if (v.parentNode !== col) col.append(v); }
+  else if (v.parentNode !== vidHome) vidHome.append(v);
+}
 function setPage(p) {
   page = p;
+  placeVideos();
   document.documentElement.dataset.page = p;
   for (const a of document.querySelectorAll(".pages a"))
     a.dataset.page === p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
@@ -2515,6 +2532,8 @@ function placeBuild() {
 }
 placeBuild();
 wideMQ.addEventListener("change", placeBuild);
+wideMQ.addEventListener("change", placeVideos);
+placeVideos();
 $("#pillUndo").addEventListener("click", undo);
 // keyboard: Ctrl+Z (Cmd+Z) undo, N names. Never while typing in a box.
 addEventListener("keydown", e => {
