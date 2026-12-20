@@ -787,7 +787,10 @@ body{padding-top:44px}
 .trailer .thumb::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-11px 0 0 -7px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
 .trailer b{display:block;font-size:15px}
 .trailer small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-html[data-page="races"] .trailer{margin-left:auto;margin-right:auto;text-align:left}
+.videos{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:16px}
+.videos .trailer{margin:0}
+html[data-page="races"] .videos{justify-content:center}
+html[data-page="races"] .trailer{text-align:left}
 @media (max-width:640px){.trailer .thumb{width:120px}}
 .topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
@@ -864,7 +867,10 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
         <h1 id="title">Emberskald Talents</h1>
         <p class="lede for-talents">A free Valheim mod: level up from what you already do in the game and spend the points in talent constellations. Every tree below is read straight from the mod. Pick a race and plan a build.</p>
         <p class="lede for-races">A free Valheim mod with eight races. Each one gets its own bonuses, a race power and a home biome. This page shows exactly what each race gives you, what it gives up, and how to play it, all read straight from the mod. Pick a race.</p>
-        <a class="trailer" href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="thumb"><img src="assets/trailer.webp" alt="" width="160" height="90" loading="lazy"></span><span><b>Watch the trailer</b><small>45 seconds on YouTube</small></span></a>
+        <div class="videos">
+          <a class="trailer" href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="thumb"><img src="assets/trailer.webp" alt="" width="160" height="90" loading="lazy"></span><span><b>Watch the trailer</b><small>45 seconds on YouTube</small></span></a>
+          <a class="trailer" href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="thumb"><img src="assets/video-hall.webp" alt="" width="160" height="90" loading="lazy"></span><span><b>New: Hall of Heroes, Deeds &amp; Leaderboard</b><small>37 seconds on YouTube</small></span></a>
+        </div>
       </div>
     </div>
     <section class="shared for-talents" id="shared" hidden aria-label="Get the mod"></section>

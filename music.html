@@ -787,7 +787,10 @@ body{padding-top:44px}
 .trailer .thumb::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-11px 0 0 -7px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
 .trailer b{display:block;font-size:15px}
 .trailer small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-html[data-page="races"] .trailer{margin-left:auto;margin-right:auto;text-align:left}
+.videos{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:16px}
+.videos .trailer{margin:0}
+html[data-page="races"] .videos{justify-content:center}
+html[data-page="races"] .trailer{text-align:left}
 @media (max-width:640px){.trailer .thumb{width:120px}}
 .topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
