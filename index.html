@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bmgksOD4lxEU3Tsa5+obs3c2vbDH9MbENmEAvI0PK2E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ziFuVdStMo+iqN6EKnCjzkPcOLQM+QGcg8Uvz738s5g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Talents · talent trees for every race</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -153,6 +153,8 @@ aside.race{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;
 .btn.nexus:hover{background:#fdba74;border-color:#fdba74}
 .btn.ts{background:#24ffab;border-color:#24ffab;color:#031710;font-weight:700;border-radius:8px}
 .btn.ts:hover{background:#7dffcf;border-color:#7dffcf}
+.btn.hx{background:#a78bfa;border-color:#a78bfa;color:#140a2e;font-weight:700;border-radius:8px}
+.btn.hx:hover{background:#c4b5fd;border-color:#c4b5fd}
 .top .get .btn{padding:9px 16px}
 label.toggle{font-size:13.5px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;cursor:pointer}
 label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
@@ -811,6 +813,13 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   .topbar .get .lbl,.topbar .suplink{display:none}
   .topbar .get .btn{padding:4px 10px}
   .topbar .get .btn .m{display:none}
+  /* three store buttons no longer fit beside the tabs on a phone: the buttons get their own row under the tabs */
+  .topbar .in{flex-wrap:wrap;padding:0 12px 8px}
+  .topbar .get{width:100%}
+  .topbar .get .btn{flex:1 1 0;padding:5px 8px}
+  body{padding-top:90px}
+  html{scroll-padding-top:104px}
+  .pill{top:98px}
   .how{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
 }
 /* Talent trees header (Daniel 2026-12-08: "place the race portraits also central ... the free spot on the left can be used to
@@ -844,6 +853,7 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
     <span class="lbl">Free mod:</span>
     <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus<span class="m"> Mods</span></a>
     <a class="btn ts" id="getTs" href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Thunderstore</a>
+    <a class="btn hx" id="getHx" href="https://valheim.hexium.gg/mods/Emberskald/Emberskald_Talents" target="_blank" rel="noopener">Hexium</a>
     <a class="suplink" href="#support">Support the mod</a>
   </div>
 </div></div>
@@ -1066,8 +1076,8 @@ const ICON = {
 };
 const SITE = "https://magiccauldron.github.io/emberskald-talents/";
 const GET = {
-  talents: { nexus: "https://www.nexusmods.com/valheim/mods/5016", ts: "https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" },
-  races: { nexus: "https://www.nexusmods.com/valheim/mods/5002", ts: "https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Races/" },
+  talents: { nexus: "https://www.nexusmods.com/valheim/mods/5016", ts: "https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/", hx: "https://valheim.hexium.gg/mods/Emberskald/Emberskald_Talents" },
+  races: { nexus: "https://www.nexusmods.com/valheim/mods/5002", ts: "https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Races/", hx: "https://valheim.hexium.gg/mods/Emberskald/Emberskald_Races" },
 };
 const node = {}, treeOf = {};
 for (const t of Object.values(D.trees)) for (const n of t.nodes) { node[n.id] = n; treeOf[n.id] = t; }
@@ -2183,7 +2193,7 @@ function setPage(p) {
   $("#title").textContent = p === "races" ? "Emberskald Races" : "Emberskald Talents";
   document.title = TITLES[p];
   const g = p === "races" ? GET.races : GET.talents;
-  $("#getNexus").href = g.nexus; $("#getTs").href = g.ts;
+  $("#getNexus").href = g.nexus; $("#getTs").href = g.ts; $("#getHx").href = g.hx;
 }
 function pageLinks() {                       // the tabs also work as plain links (new tab, no script)
   const id = view && view.id !== "none" ? view.id : "";
