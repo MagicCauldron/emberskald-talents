@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v5DR8k22LSAiPIgn5E51Mz/IfSitHL7NxpFndXta+80='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-COKLVVAX5a2dH+x+P8+Os4ab0CZrXqyW0OhPeZa/9lQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Races · every race's bonuses, power and playstyle</title>
 <meta name="description" content="All eight Emberskald races for Valheim, honestly: every bonus with its number, what each race gives up, the race power, the home biome, how to play it and who it fights well beside. Free mod on Nexus Mods and Thunderstore.">
 <meta name="theme-color" content="#0b0d12">
@@ -412,7 +412,9 @@ html[data-race="hearthfolk"] .deepchest.hf,html[data-race="dwegir"] .deepchest.d
   letter-spacing:.03em;transition:color .15s,background-color .15s}
 .pages a:hover{color:var(--ink);background:var(--raised)}
 .langs{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
-.langs a{padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--muted);font-size:13px}
+.langs a{padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--muted);font-size:13px;white-space:nowrap}
+/* never break a tab or button name letter by letter (Chinese "天/賦/樹" made the header tall and hid the title) */
+.pages a{white-space:nowrap}
 .langs a:hover{color:var(--ink);background:var(--raised)}
 .langs a[aria-current]{color:var(--ink);background:var(--raised)}
 .langs .flag{display:inline-block;width:18px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:2px}
@@ -857,6 +859,7 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
 <script data-goatcounter="https://emberskald.goatcounter.com/count" async src="assets/count.js"></script>
 <link rel="alternate" hreflang="en" href="https://magiccauldron.github.io/emberskald-talents/">
 <link rel="alternate" hreflang="zh-Hans" href="https://magiccauldron.github.io/emberskald-talents/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://magiccauldron.github.io/emberskald-talents/zh-tw/">
 <link rel="alternate" hreflang="ru" href="https://magiccauldron.github.io/emberskald-talents/ru/">
 <link rel="alternate" hreflang="pt-BR" href="https://magiccauldron.github.io/emberskald-talents/pt/">
 <link rel="alternate" hreflang="es" href="https://magiccauldron.github.io/emberskald-talents/es/">
@@ -870,7 +873,7 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
     <a href="races.html" data-page="races">Races</a>
     <a href="music.html" data-page="music">Music</a>
   </nav>
-  <nav class="langs" aria-label="Language" translate="no"><a href="./" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/" data-home="zh/" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">中文</a><a href="ru/" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/" data-home="es/" aria-current="true" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a></nav>
+  <nav class="langs" aria-label="Language" translate="no"><a href="./" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/" data-home="zh/" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</a><a href="zh-tw/" data-home="zh-tw/" lang="zh-Hant">繁體中文</a><a href="ru/" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/" data-home="es/" aria-current="true" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a></nav>
   <div class="get" aria-label="Download the mod">
     <span class="lbl">Free mod:</span>
     <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus<span class="m"> Mods</span></a>
@@ -2637,6 +2640,15 @@ if (UI) {
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   trTree(document.body);
   document.title = trText(document.title);
+}
+
+{                                          // the page starts below the fixed bar, however many rows the bar wraps to
+  const bar = document.querySelector(".topbar");     // (long menus in other languages made it taller than the 44 px kept for it)
+  if (bar && window.ResizeObserver) new ResizeObserver(() => {
+    const h = Math.ceil(bar.getBoundingClientRect().height);
+    document.body.style.paddingTop = h + "px";
+    document.documentElement.style.scrollPaddingTop = (h + 16) + "px";
+  }).observe(bar);
 }
 
 if (D.wip) {                               // a language still being translated says so under the title
