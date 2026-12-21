@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-B5Vs/yuIEChiDxSZ9sf/lm/6N42M64FYN9sq+nKKbDY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zxGweTBQS/CZU+JboVoHN/IS/UvN8qxCyletXYp+kjc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Talents · talent trees for every race</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -213,6 +213,13 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .ln{transition:opacity .15s}
 .ln.hot{stroke-width:var(--hw)!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.star.can .halo{animation:none}*{transition:none!important}}
+/* a button that did its job says so itself: the label rolls up, a tick draws in (doneBtn) */
+.btn .done{display:inline-flex;align-items:center;gap:7px;animation:done-in .28s cubic-bezier(.2,.8,.2,1)}
+.btn .done path{stroke-dasharray:1;animation:done-tick .3s .1s ease-out backwards}
+.btn .back{display:inline-flex;align-items:center;gap:7px;animation:done-in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes done-in{from{opacity:0;transform:translateY(9px)}}
+@keyframes done-tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.btn .done,.btn .done path,.btn .back{animation:none}}
 
 /* tooltip and phone sheet */
 #tip{position:fixed;z-index:20;max-width:380px;background:rgba(19,23,32,.97);border:1px solid var(--line2);border-radius:12px;
@@ -1185,7 +1192,14 @@ function whyNotRemove(n) {
   ranks[n.id] = before;
   return why;
 }
-function learn(n) { if (whyNot(n)) return false; ranks[n.id] = rank(n) + 1; changed(); return true; }
+function learn(n) {
+  if (whyNot(n)) return false;
+  const before = new Set(lineEls.filter(o => lineLit(o.L[5])));
+  ranks[n.id] = rank(n) + 1;
+  const go = traceLines(n, before);          // marks the new lines first, so paint() leaves them dark until the light arrives
+  changed(); if (go) go();
+  return true;
+}
 function unlearn(n) { if (whyNotRemove(n)) return false; ranks[n.id] = rank(n) - 1; if (!ranks[n.id]) delete ranks[n.id]; changed(); return true; }
 
 // ---------------------------------------------------------------- example builds: three per race (about 15, 30 and 49 points)
@@ -1350,9 +1364,11 @@ function saveBuild() {
   if (!name) return;
   const list = savedBuilds().filter(b => !(b.race === view.id && b.name === name));   // same name, same race: replace it
   list.unshift({ name, race: view.id, code, pts: total(), at: Date.now() });
-  if (!storeBuilds(list.slice(0, 40))) alert("This browser would not keep it (private window or storage turned off). Copy the build link instead.");
+  const kept = storeBuilds(list.slice(0, 40));
+  if (!kept) alert("This browser would not keep it (private window or storage turned off). Copy the build link instead.");
   else say("Saved \u201c" + name + "\u201d in this browser");
   buildPanel();
+  if (kept) doneBtn($("#saveBtn"), "Saved");
 }
 function openSaved(i) {
   const b = savedBuilds()[i]; if (!b) return;
@@ -1659,7 +1675,7 @@ function paint() {
     }
   }
   for (const o of lineEls) {
-    const lit = lineLit(o.L[5]), sc = o.sc;
+    const lit = lineLit(o.L[5]) && !o.tracing, sc = o.sc;
     o.glow.setAttribute("stroke-width", lit ? 7 * sc : 0);
     o.glow.setAttribute("opacity", lit ? .26 : 0);
     o.core.setAttribute("stroke-width", lit ? 2.2 * sc : 1.6 * sc);
@@ -1667,6 +1683,54 @@ function paint() {
     o.core.setAttribute("opacity", lit ? .95 : o.L[6] ? 0 : .5);   // L[6]: the painting draws this link (bowstring)
     o.core.style.setProperty("--hw", 3.4 * sc);
   }
+}
+// Learning a talent: light runs along the lines it just lit, from the star behind it to the new one, and the star rings once.
+// Forks have more than one line: they are walked back from the new star, so the farthest one starts first.
+// A line that lights because the next talent just opened runs the other way, from the new star out to that talent, right after.
+const calmMQ = matchMedia("(prefers-reduced-motion: reduce)");
+function traceLines(n, before) {
+  const p = view.pos[n.id]; if (!p || calmMQ.matches || document.hidden) return null;
+  const left = new Set(lineEls.filter(o => !before.has(o) && lineLit(o.L[5]) && o.L[5][0] !== "bridge")), steps = [];
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.5;
+  for (let ends = [p], d = 0; ends.length && left.size; d++) {
+    const next = [];
+    for (const o of left) {
+      const a = o.L.slice(0, 2), b = o.L.slice(2, 4), atA = ends.some(e => near(e, a));
+      if (!atA && !ends.some(e => near(e, b))) continue;
+      const far = atA ? b : a, stars = o.touch.filter(id => id !== n.id && near(view.pos[id], far));
+      const out = stars.length > 0 && !stars.some(id => ranks[id] > 0);       // leads on to a talent not learned yet
+      steps.push(out ? { o, from: atA ? a : b, to: far, d, out } : { o, from: far, to: atA ? a : b, d }); if (!out) next.push(far);
+    }
+    for (const s of steps) left.delete(s.o);
+    ends = next;
+  }
+  if (!steps.length) return null;
+  for (const s of steps) s.o.tracing = (s.o.tracing || 0) + 1;
+  const inn = steps.filter(s => !s.out), deep = inn.length ? Math.max(...inn.map(s => s.d)) + 1 : 0;
+  const each = Math.max(180, 460 / (deep || 1)), arrive = each * deep, all = arrive + (steps.length > inn.length ? each : 0), ease = deep > 1 ? "linear" : "cubic-bezier(.45,0,.25,1)";
+  return () => {
+    const S = p[2] * view.scale, g = el("g", { "pointer-events": "none", class: "trace" });
+    svgEl.insertBefore(g, $("#stars"));
+    for (const { o, from, to, d, out } of steps) {
+      const a = P(from), b = P(to), len = Math.hypot(a[0] - b[0], a[1] - b[1]), col = D.trees[o.L[4]].color;
+      const time = { duration: each, delay: out ? arrive : (deep - 1 - d) * each, easing: ease, fill: "both" };
+      for (const [w, c, op] of [[7, col, .26], [2.6, mix(col, .7, 1), 1]])
+        el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, "stroke-width": w * o.sc, opacity: op, "stroke-dasharray": `${len} ${len}` }, g)
+          .animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], time);
+      const head = el("circle", { r: 13 * o.sc, fill: `url(#w-${o.L[4].replace(/\W/g, "_")})` }, g);
+      head.animate([{ transform: `translate(${a[0]}px,${a[1]}px)` }, { transform: `translate(${b[0]}px,${b[1]}px)` }], time);
+      head.animate([{ opacity: 0 }, { opacity: 1, offset: .01 }, { opacity: 1, offset: .99 }, { opacity: 0 }], { ...time, easing: "linear" });
+    }
+    const ring = (at, size, col, delay) => {
+      const [x, y] = P(at);
+      el("circle", { cx: x, cy: y, r: size * .5, fill: "none", stroke: mix(col, .5, 1), "stroke-width": size * .06 }, g)
+        .animate([{ r: size * .5 + "px", opacity: .9 }, { r: size * .95 + "px", opacity: 0 }], { duration: 380, delay, easing: "ease-out", fill: "both" });
+    };
+    if (inn.length) ring(p, S, D.trees[inn[0].o.L[4]].color, arrive - 40);
+    for (const s of steps) if (s.out) ring(s.to, S * .8, D.trees[s.o.L[4]].color, all - 40);
+    setTimeout(() => { for (const s of steps) s.o.tracing--; paint(); }, all);
+    setTimeout(() => g.remove(), all + 380);
+  };
 }
 function hot(id) { for (const o of lineEls) o.core.classList.toggle("hot", !!id && o.touch.includes(id)); }
 
@@ -2290,10 +2354,20 @@ function cta() {
   $("#ctaCard").onclick = () => total() ? openCard() : ($("#build").scrollIntoView({ behavior: "smooth", block: "center" }));
   $("#ctaLink").onclick = async e => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(buildURL()); b.textContent = "Link copied"; }
-    catch { b.textContent = "Copy failed"; $("#hint").textContent = "Your build link: " + buildURL(); }
-    setTimeout(() => b.textContent = "Copy build link", 2200);
+    try { await navigator.clipboard.writeText(buildURL()); doneBtn(b, "Link copied"); }
+    catch { $("#hint").textContent = "Your build link: " + buildURL(); $("#hint").scrollIntoView({ block: "center" }); }
   };
+}
+// the button itself says it worked ("Link copied" with a tick) and then takes its own label back; its width never jumps
+function doneBtn(b, text) {
+  if (!b) return;
+  if (!b._label) { b._label = b.innerHTML; b.style.minWidth = Math.ceil(b.getBoundingClientRect().width) + "px"; b.setAttribute("aria-live", "polite"); }
+  b.innerHTML = `<span class="done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.4 3.4L13 4.8"/></svg><span>${esc(text)}</span></span>`;
+  clearTimeout(b._timer);
+  b._timer = setTimeout(() => {
+    b.innerHTML = `<span class="back">${b._label}</span>`; b._label = null;
+    b._timer = setTimeout(() => { const w = b.querySelector(".back"); if (w) w.replaceWith(...w.childNodes); b.style.minWidth = ""; }, 300);
+  }, 2000);
 }
 function buildPanel() {
   const groups = learnedGroups(), m = buildMeta();
@@ -2481,14 +2555,13 @@ $("#cardShare").addEventListener("click", async () => {
   catch (e) { if (e.name !== "AbortError") cardMsg("Sharing did not work here. Download the image instead."); }
 });
 $("#cardLink").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(buildURL()); cardMsg("Build link copied."); }
+  try { await navigator.clipboard.writeText(buildURL()); cardMsg(""); doneBtn($("#cardLink"), "Link copied"); }
   catch { cardMsg("Your build link: " + buildURL()); }
 });
 $("#copyAddr").addEventListener("click", async e => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText($("#addr").textContent); b.textContent = "Copied"; }
-  catch { getSelection().selectAllChildren($("#addr")); b.textContent = "Press Ctrl+C"; }
-  setTimeout(() => b.textContent = "Copy address", 2200);
+  try { await navigator.clipboard.writeText($("#addr").textContent); doneBtn(b, "Copied"); }
+  catch { getSelection().selectAllChildren($("#addr")); b.textContent = "Press Ctrl+C"; setTimeout(() => b.textContent = "Copy address", 2200); }
 });
 
 function changed() { ranksBy[view.id] = ranks; paint(); bar(); lists(); buildPanel(); writeHash(); record(); queueLabels(); }
@@ -2595,12 +2668,11 @@ $("#reset").addEventListener("click", () => {
 });
 $("#share").addEventListener("click", async e => {
   writeHash();
-  const btn = e.currentTarget, label = btn.querySelector("span");
+  const btn = e.currentTarget;
   // always the public link (through r/<race>.html, so Discord shows the race's picture), wherever the page runs
   countEvent("share/" + view.id, "Build link copied: " + view.name, true);
-  try { await navigator.clipboard.writeText(buildURL()); label.textContent = "Link copied"; }
+  try { await navigator.clipboard.writeText(buildURL()); doneBtn(btn, "Link copied"); }
   catch { $("#hint").textContent = "Copy this link: " + buildURL(); }
-  setTimeout(() => label.textContent = "Copy build link", 2200);
 });
 addEventListener("hashchange", () => { if (location.hash.slice(1) === hashNow()) return; const h = readHash(); if (h.race && views.some(v => v.id === h.race)) show(h.race, page === "races" ? undefined : h.b || ""); });
 addEventListener("keydown", e => { if (e.key === "Escape") { hideTip(); if (!sheet.hidden) closeSheet(); } });

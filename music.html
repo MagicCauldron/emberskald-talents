@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oN+eaWTm7/+o+22xFvnuXA0kUtKhDy9+tk+HfNMgdvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QaAKZJ0aCWvJeGGje5mmUc2BdDDORtsjBHPPOiNm/fM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Valheim Music Plus · Emberskald</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -212,6 +212,13 @@ label.toggle input{accent-color:var(--ink2);width:15px;height:15px}
 .ln{transition:opacity .15s}
 .ln.hot{stroke-width:var(--hw)!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.star.can .halo{animation:none}*{transition:none!important}}
+/* a button that did its job says so itself: the label rolls up, a tick draws in (doneBtn) */
+.btn .done{display:inline-flex;align-items:center;gap:7px;animation:done-in .28s cubic-bezier(.2,.8,.2,1)}
+.btn .done path{stroke-dasharray:1;animation:done-tick .3s .1s ease-out backwards}
+.btn .back{display:inline-flex;align-items:center;gap:7px;animation:done-in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes done-in{from{opacity:0;transform:translateY(9px)}}
+@keyframes done-tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.btn .done,.btn .done path,.btn .back{animation:none}}
 
 /* tooltip and phone sheet */
 #tip{position:fixed;z-index:20;max-width:380px;background:rgba(19,23,32,.97);border:1px solid var(--line2);border-radius:12px;
