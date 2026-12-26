@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xyO12ZSc2PgTzb2VZRiLt8VaXJ7A65pimv//ztrwsJM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3/UFee5pF7AIwpE/b+SRvWrA8JmGdmfxHrh0ECys0oA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Valheim Music Plus · Emberskald</title>
 <meta name="description" content="Explore the Emberskald Talents trees for every Emberskald race in Valheim: every talent, its ranks and what it needs. Plan a build and share it with a link.">
 <meta name="theme-color" content="#0b0d12">
@@ -812,10 +812,21 @@ html:not([data-page="races"]) .videos .trailer{display:flex}
 html[data-page="races"] .videos{justify-content:center}
 html[data-page="races"] .trailer{text-align:left}
 @media (max-width:640px){.trailer .thumb{width:120px}}
-.topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);
+.topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:#0a0c11;border-bottom:1px solid var(--line);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:44px;padding:0 24px}
-.topbar .pages{margin:0;border-bottom:0;gap:26px}
+.topbar .pages{margin:0;border-bottom:0;gap:22px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}   /* seven tabs: the row scrolls sideways on a phone */
+.topbar .pages::-webkit-scrollbar{display:none}
+.topbar .pages a{flex:0 0 auto}
+/* eight languages in one small menu (2026-12-26: they no longer fitted beside seven tabs) */
+.langmenu{position:relative;flex:none;margin-right:auto}
+.langmenu summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:6px 24px 6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--ink2);white-space:nowrap;position:relative}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu summary::after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;margin-top:-5px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.langmenu summary:hover,.langmenu[open] summary{color:var(--ink);background:var(--raised)}
+.langmenu .flag{display:inline-block;margin-right:7px;border-radius:2px}.langmenu .flag + .flag{margin-left:-4px}
+.langmenu .langs{position:absolute;top:calc(100% + 6px);left:0;flex-direction:column;align-items:stretch;gap:1px;min-width:168px;padding:6px;background:#141923;border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 40px -12px #000}
+.langmenu .langs a{padding:9px 10px!important;font-size:14px!important}
 .topbar .pages a{padding:12px 0 11px;font-size:14.5px}
 .topbar .pages a[aria-current="page"]::after{bottom:0}
 .topbar .get{display:flex;align-items:center;flex-wrap:nowrap;gap:10px}
@@ -838,10 +849,9 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   .topbar .get .btn .m{display:none}
   /* three store buttons no longer fit beside the tabs on a phone: the buttons get their own row under the tabs */
   .topbar .in{flex-wrap:wrap;padding:0 12px 8px}
-  .topbar .langs{gap:0}                          /* eight languages in two rows, not three (2026-12-22) */
-  .topbar .langs a{padding:5px;font-size:12px}
-  .topbar .langs .flag{width:15px;height:10px;margin-right:4px}
-  .topbar .get{width:100%}
+  .topbar .pages{flex:1 0 100%}
+  .topbar .get{flex:1 1 0;min-width:0}
+  .langmenu{margin-right:0}
   .topbar .get .btn{flex:1 1 0;padding:5px 8px}
   body{padding-top:90px}
   html{scroll-padding-top:104px}
@@ -911,15 +921,20 @@ html[data-page=music] .topbar .pages a[data-page=music]{color:var(--ink,#ece4d4)
 .mu li:hover .th.n4 img:nth-child(1){animation:mu4 7.2s -0.45s infinite}.mu li:hover .th.n4 img:nth-child(2){animation:mu4 7.2s 1.35s infinite}.mu li:hover .th.n4 img:nth-child(3){animation:mu4 7.2s 3.15s infinite}.mu li:hover .th.n4 img:nth-child(4){animation:mu4 7.2s 4.95s infinite}
 @media (prefers-reduced-motion:reduce){.mu li:hover .th img{animation:none!important}}
 </style>
+<script src="assets/pages.js" defer></script>
 </head>
 <body>
 <div class="topbar"><div class="in">
   <nav class="pages" aria-label="Pages">
     <a href="./" data-page="talents">Talent trees</a>
     <a href="races.html" data-page="races">Races</a>
+    <a href="hunts.html" data-page="hunts">Hunts</a>
+    <a href="chests.html" data-page="chests">Chests</a>
+    <a href="torches.html" data-page="torches">Torches</a>
     <a href="music.html" data-page="music" aria-current="page">Music</a>
+    <a href="about.html" data-page="about">The mods</a>
   </nav>
-  <nav class="langs" aria-label="Language" translate="no"><a href="./" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/" data-home="zh/" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</a><a href="zh-tw/" data-home="zh-tw/" lang="zh-Hant">繁體中文</a><a href="ru/" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/" data-home="es/" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a><a href="de/" data-home="de/" lang="de"><img class="flag" src="assets/flags/de.png" alt="" width="18" height="12">Deutsch</a></nav>
+  <details class="langmenu" translate="no"><summary aria-label="Language"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</summary><nav class="langs" aria-label="Language" translate="no"><a href="./" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/" data-home="zh/" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</a><a href="zh-tw/" data-home="zh-tw/" lang="zh-Hant">繁體中文</a><a href="ru/" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/" data-home="es/" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a><a href="de/" data-home="de/" lang="de"><img class="flag" src="assets/flags/de.png" alt="" width="18" height="12">Deutsch</a></nav></details>
   <div class="get" aria-label="Download the mod">
     <span class="lbl">Free mod:</span>
     <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/3556" target="_blank" rel="noopener">Nexus<span class="m"> Mods</span></a>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xyO12ZSc2PgTzb2VZRiLt8VaXJ7A65pimv//ztrwsJM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3/UFee5pF7AIwpE/b+SRvWrA8JmGdmfxHrh0ECys0oA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Emberskald Races · every race's bonuses, power and playstyle</title>
 <meta name="description" content="All eight Emberskald races for Valheim, honestly: every bonus with its number, what each race gives up, the race power, the home biome, how to play it and who it fights well beside. Free mod on Nexus Mods and Thunderstore.">
 <meta name="theme-color" content="#0b0d12">
@@ -812,10 +812,21 @@ html:not([data-page="races"]) .videos .trailer{display:flex}
 html[data-page="races"] .videos{justify-content:center}
 html[data-page="races"] .trailer{text-align:left}
 @media (max-width:640px){.trailer .thumb{width:120px}}
-.topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:rgba(10,12,17,.94);border-bottom:1px solid var(--line);
+.topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:#0a0c11;border-bottom:1px solid var(--line);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:44px;padding:0 24px}
-.topbar .pages{margin:0;border-bottom:0;gap:26px}
+.topbar .pages{margin:0;border-bottom:0;gap:22px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}   /* seven tabs: the row scrolls sideways on a phone */
+.topbar .pages::-webkit-scrollbar{display:none}
+.topbar .pages a{flex:0 0 auto}
+/* eight languages in one small menu (2026-12-26: they no longer fitted beside seven tabs) */
+.langmenu{position:relative;flex:none;margin-right:auto}
+.langmenu summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:6px 24px 6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--ink2);white-space:nowrap;position:relative}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu summary::after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;margin-top:-5px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.langmenu summary:hover,.langmenu[open] summary{color:var(--ink);background:var(--raised)}
+.langmenu .flag{display:inline-block;margin-right:7px;border-radius:2px}.langmenu .flag + .flag{margin-left:-4px}
+.langmenu .langs{position:absolute;top:calc(100% + 6px);left:0;flex-direction:column;align-items:stretch;gap:1px;min-width:168px;padding:6px;background:#141923;border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 40px -12px #000}
+.langmenu .langs a{padding:9px 10px!important;font-size:14px!important}
 .topbar .pages a{padding:12px 0 11px;font-size:14.5px}
 .topbar .pages a[aria-current="page"]::after{bottom:0}
 .topbar .get{display:flex;align-items:center;flex-wrap:nowrap;gap:10px}
@@ -838,10 +849,9 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   .topbar .get .btn .m{display:none}
   /* three store buttons no longer fit beside the tabs on a phone: the buttons get their own row under the tabs */
   .topbar .in{flex-wrap:wrap;padding:0 12px 8px}
-  .topbar .langs{gap:0}                          /* eight languages in two rows, not three (2026-12-22) */
-  .topbar .langs a{padding:5px;font-size:12px}
-  .topbar .langs .flag{width:15px;height:10px;margin-right:4px}
-  .topbar .get{width:100%}
+  .topbar .pages{flex:1 0 100%}
+  .topbar .get{flex:1 1 0;min-width:0}
+  .langmenu{margin-right:0}
   .topbar .get .btn{flex:1 1 0;padding:5px 8px}
   body{padding-top:90px}
   html{scroll-padding-top:104px}
@@ -889,9 +899,13 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   <nav class="pages" aria-label="Pages">
     <a href="./" data-page="talents">Talent trees</a>
     <a href="races.html" data-page="races">Races</a>
+    <a href="hunts.html" data-page="hunts">Hunts</a>
+    <a href="chests.html" data-page="chests">Chests</a>
+    <a href="torches.html" data-page="torches">Torches</a>
     <a href="music.html" data-page="music">Music</a>
+    <a href="about.html" data-page="about">The mods</a>
   </nav>
-  <nav class="langs" aria-label="Language" translate="no"><a href="./" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/" data-home="zh/" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</a><a href="zh-tw/" data-home="zh-tw/" lang="zh-Hant">繁體中文</a><a href="ru/" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/" data-home="es/" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a><a href="de/" data-home="de/" lang="de"><img class="flag" src="assets/flags/de.png" alt="" width="18" height="12">Deutsch</a></nav>
+  <details class="langmenu" translate="no"><summary aria-label="Language"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</summary><nav class="langs" aria-label="Language" translate="no"><a href="./" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/" data-home="zh/" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</a><a href="zh-tw/" data-home="zh-tw/" lang="zh-Hant">繁體中文</a><a href="ru/" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/" data-home="es/" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a><a href="de/" data-home="de/" lang="de"><img class="flag" src="assets/flags/de.png" alt="" width="18" height="12">Deutsch</a></nav></details>
   <div class="get" aria-label="Download the mod">
     <span class="lbl">Free mod:</span>
     <a class="btn nexus" id="getNexus" href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus<span class="m"> Mods</span></a>
@@ -1037,14 +1051,7 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   <section class="vision" id="why" aria-labelledby="why-h">
     <h2 id="why-h">Why the mods work this way</h2>
     <p>Valheim is already a great game. Races and Talents give you a reason to play it again: a people to belong to, a job in your group and a build you plan yourself. These are the rules behind every choice.</p>
-    <ul>
-      <li><b>Two mods instead of twenty</b>Every extra mod is one more thing to keep updated and one more thing that can break on a server. So the small fixes that usually come as mini mods (better roads, planting in rows, torches that last, bigger chests) are built in, as talents you earn by playing.</li>
-      <li><b>Smart play is rewarded</b>Big bonuses come in short windows you set up yourself: a first shot at night, Rage, a marked target. Nothing gives a race +40% damage or health all the time. Valheim already punishes careless play; these mods reward the careful kind, with fights that feel heavy and deliberate.</li>
-      <li><b>Numbers you can feel</b>A talent point should change something you notice. When the hammer costs 4 stamina a swing, the talent makes it 3, not 3.96.</li>
-      <li><b>Builds, not checklists</b>Every tree branches, with several keystones and capstones to choose from, and you can never take everything. The further a star is from the centre, the stronger and more specialised it gets.</li>
-      <li><b>Try anything, free</b>Reset all your talents for free, anywhere, and undo your last 3 points at any time. Paying to respec would punish you for experimenting.</li>
-      <li><b>Each mod stands on its own</b>Races plays fully without Talents; Talents makes a race power last longer, hit harder or come back sooner, and never replaces it. Gear from other big mods is recognised, but no talent ever needs another mod: a point that does nothing without it would be a trap.</li>
-    </ul>
+    <p><a href="about.html">Read how the mods work</a></p>
   </section>
   <section class="getmod" id="getmod" aria-labelledby="getmod-h">
     <div class="for-races">
@@ -2310,7 +2317,7 @@ function setPage(p) {
 }
 function pageLinks() {                       // the tabs also work as plain links (new tab, no script)
   const id = view && view.id !== "none" ? view.id : "";
-  for (const a of document.querySelectorAll('.pages a:not([data-page="music"])'))   // Music is its own page (music.html)
+  for (const a of document.querySelectorAll('.pages a[data-page="talents"],.pages a[data-page="races"]'))   // the other tabs are pages of their own (feature_pages.py, music_page.py)
     a.href = (a.dataset.page === "races" ? HOME + "races.html" : HOME) + (id ? "#" + (a.dataset.page === "talents" ? hashNow() : id) : "");
   for (const a of document.querySelectorAll(".langs a"))   // another language keeps the page, the race and the build
     a.href = a.dataset.home + (page === "races" ? "races.html" : "") + (id ? "#" + hashNow() : "");
@@ -2329,10 +2336,11 @@ function goPage(p) {
   if (top < 0) $(".pages").scrollIntoView({ block: "start" });
   try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: location.pathname }); } catch {}
 }
+addEventListener("click", e => { const m = $(".langmenu[open]"); if (m && !m.contains(e.target)) m.open = false; });
 document.addEventListener("click", e => {
   const a = e.target.closest(".pages a, a[data-go]");
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
-  if ((a.dataset.go || a.dataset.page) === "music") return;   // a real link to music.html, not a tab of this page
+  if (!TITLES[a.dataset.go || a.dataset.page]) return;   // a real link to another page (Music, Hunts, Chests ...), not a tab of this one
   e.preventDefault();
   goPage(a.dataset.go || a.dataset.page);
 });
