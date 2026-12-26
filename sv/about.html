@@ -1116,6 +1116,12 @@ html[data-page="talents"]{
 .ft .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .ft .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 48px}
 .ft .vids a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+@media (min-width:641px){
+.ft .vids a:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr auto auto 1fr}
+.ft .vids a:first-child .th{grid-row:1/-1}
+.ft .vids a:first-child b{grid-column:2;grid-row:2;padding:0 28px;font-size:var(--t4)}
+.ft .vids a:first-child small{grid-column:2;grid-row:3;padding:8px 28px 0}
+}
 .ft .vids a:hover{border-color:var(--line2);background:var(--raised)}
 .ft .vids .th{position:relative;display:block}
 .ft .vids img{aspect-ratio:16/9;object-fit:cover;border-radius:0}
@@ -1192,7 +1198,7 @@ html[data-page="talents"]{
 <main class="ft">
   <h1>Moderna, och varför de fungerar på det här sättet</h1>
   <p class="lede">Valheim är redan ett fantastiskt spel. Raser och talanger ger dig en anledning att spela det igen: ett folk att tillhöra, en uppgift i din grupp och en karaktärsbyggnad som du själv planerar. Det här är reglerna bakom varje val.</p>
-  <div class="vids"><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>Se trailern</b><small>45 sekunder på YouTube</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>Nytt: Hjältarnas sal, hjältedåd &amp; topplista</b><small>37 sekunder på YouTube</small></a></div>
+  <div class="vids"><a href="https://youtu.be/rTU9qvA0NFM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-showcase.webp" alt="" width="640" height="360"></span><b>Titta på videon: allt i båda moddarna</b><small>2 minuter och 20 sekunder på YouTube</small></a><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>Se trailern</b><small>45 sekunder på YouTube</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>Nytt: Hjältarnas sal, hjältedåd &amp; topplista</b><small>37 sekunder på YouTube</small></a></div>
   <ul class="rows">
   <li><h3>Två mods istället för tjugo</h3><p>Varje extra mod är ytterligare en sak att hålla uppdaterad och ytterligare en sak som kan gå sönder på en server. Därför är de små förbättringarna som vanligtvis kommer som minimods (bättre vägar, plantering i rader, facklor som håller länge, större kistor) inbyggda som talanger du tjänar genom att spela.</p></li>
   <li><h3>Smart spel belönas</h3><p>Stora bonusar kommer under korta tidsfönster som du själv ställer in: ett första skott på natten, Vrede, ett markerat mål. Inget ger en ras +40 % skada eller hälsa hela tiden. Valheim straffar redan slarvigt spel; dessa mods belönar det försiktiga spelet, med strider som känns tunga och genomtänkta.</p></li>

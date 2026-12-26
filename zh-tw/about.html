@@ -1116,6 +1116,12 @@ html[data-page="talents"]{
 .ft .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .ft .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 48px}
 .ft .vids a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+@media (min-width:641px){
+.ft .vids a:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr auto auto 1fr}
+.ft .vids a:first-child .th{grid-row:1/-1}
+.ft .vids a:first-child b{grid-column:2;grid-row:2;padding:0 28px;font-size:var(--t4)}
+.ft .vids a:first-child small{grid-column:2;grid-row:3;padding:8px 28px 0}
+}
 .ft .vids a:hover{border-color:var(--line2);background:var(--raised)}
 .ft .vids .th{position:relative;display:block}
 .ft .vids img{aspect-ratio:16/9;object-fit:cover;border-radius:0}
@@ -1192,7 +1198,7 @@ html[data-page="talents"]{
 <main class="ft">
   <h1>這些模組，以及它們為何這樣設計</h1>
   <p class="lede">《Valheim》本身已經是一款出色的遊戲。種族和天賦為你提供了再次遊玩它的理由：一個歸屬的族群、團隊中的職責，以及由你親自規劃的build。這些正是每個選擇背後的規則。</p>
-  <div class="vids"><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>觀看預告片</b><small>YouTube 上 45 秒</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>新增內容：英雄殿堂、功績與排行榜</b><small>YouTube 上 37 秒</small></a></div>
+  <div class="vids"><a href="https://youtu.be/rTU9qvA0NFM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-showcase.webp" alt="" width="640" height="360"></span><b>觀看影片：這兩款模組中的所有內容</b><small>YouTube 上 2 分 20 秒</small></a><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>觀看預告片</b><small>YouTube 上 45 秒</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>新增內容：英雄殿堂、功績與排行榜</b><small>YouTube 上 37 秒</small></a></div>
   <ul class="rows">
   <li><h3>兩個模組，而非二十個</h3><p>每個額外的模組都意味著需要維護的更新項又多了一項，也意味著伺服器上可能出現故障的因素又增加了一項。因此，那些通常以微型模組形式釋出的細微改進（如更平整的道路、成行種植、持久火把、更大的儲物箱等），現已整合為遊戲內天賦，玩家可透過遊戲過程逐步解鎖。</p></li>
   <li><h3>明智的玩法將獲得獎勵</h3><p>巨大的加成效果僅在玩家自行設定的短暫時間內生效：夜間首擊、狂怒狀態、標記目標等。沒有任何種族會始終享有+40%的傷害或生命值加成。《Valheim》本身就會懲罰粗心大意的玩法；而這些模組則獎勵謹慎的玩家，讓戰鬥顯得沉重而深思熟慮。</p></li>

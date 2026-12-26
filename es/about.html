@@ -1116,6 +1116,12 @@ html[data-page="talents"]{
 .ft .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .ft .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 48px}
 .ft .vids a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+@media (min-width:641px){
+.ft .vids a:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr auto auto 1fr}
+.ft .vids a:first-child .th{grid-row:1/-1}
+.ft .vids a:first-child b{grid-column:2;grid-row:2;padding:0 28px;font-size:var(--t4)}
+.ft .vids a:first-child small{grid-column:2;grid-row:3;padding:8px 28px 0}
+}
 .ft .vids a:hover{border-color:var(--line2);background:var(--raised)}
 .ft .vids .th{position:relative;display:block}
 .ft .vids img{aspect-ratio:16/9;object-fit:cover;border-radius:0}
@@ -1192,7 +1198,7 @@ html[data-page="talents"]{
 <main class="ft">
   <h1>Los mods y por qué funcionan así</h1>
   <p class="lede">Valheim ya es un gran juego. Races y Talents te dan una razón para volver a jugarlo: un pueblo al que pertenecer, un papel en tu grupo y una configuración que planificas tú. Estas son las reglas detrás de cada decisión.</p>
-  <div class="vids"><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>Mira el tráiler</b><small>45 segundos en YouTube</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>Nuevo: Salón de los Héroes, Hazañas y Clasificación</b><small>37 segundos en YouTube</small></a></div>
+  <div class="vids"><a href="https://youtu.be/rTU9qvA0NFM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-showcase.webp" alt="" width="640" height="360"></span><b>Mira el vídeo: todo lo que incluyen ambos mods</b><small>2 minutos y 20 segundos en YouTube</small></a><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>Mira el tráiler</b><small>45 segundos en YouTube</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>Nuevo: Salón de los Héroes, Hazañas y Clasificación</b><small>37 segundos en YouTube</small></a></div>
   <ul class="rows">
   <li><h3>Dos mods en lugar de veinte</h3><p>Cada mod adicional es una cosa más que mantener actualizada y una cosa más que puede fallar en un servidor. Por eso, las pequeñas mejoras que suelen venir en forma de mini-mods (caminos mejores, plantar en hileras, antorchas que duran más, cofres más grandes) están integradas como talentos que ganas al jugar.</p></li>
   <li><h3>El juego inteligente se ve recompensado</h3><p>Las grandes bonificaciones se producen en momentos breves que tú mismo preparas: un primer disparo por la noche, Furia, un objetivo marcado. Nada otorga a una raza un +40 % de daño o salud en todo momento. Valheim ya castiga el juego descuidado; estos mods premian a los jugadores prudentes, con combates contundentes y meditados.</p></li>
