@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IYKzRnDWeCPyL2m2TGCgJBKgiHFm7HsSsAoxjgAp+Qw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jw09LCxf4bjxV/Qk0ckgNbCvaMAKu0VefD9aIBwFj0w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Los mods y por qué funcionan así · Emberskald</title>
 <meta name="description" content="Qué hacen los mods de Valheim Emberskald Races y Emberskald Talents, y las reglas que hay detrás de cada decisión.">
 <meta name="theme-color" content="#0b0d12">
@@ -798,21 +798,6 @@ html[data-page="races"] .ticks.sm li > .tx{padding-top:3px}
    menu at the same spot so it feels natural to jump back and forth"): the two tabs on the left, the download buttons on the right */
 html{scroll-padding-top:60px}
 body{padding-top:44px}
-.trailer{display:inline-flex;align-items:center;gap:14px;margin:16px 0 0;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none}
-.trailer:hover{border-color:var(--ink2)}
-.trailer .thumb{position:relative;width:160px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;flex:none}
-.trailer .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.trailer .thumb::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-11px 0 0 -7px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
-.trailer b{display:block;font-size:15px}
-.trailer small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.videos{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:16px}
-.videos .trailer{margin:0}
-/* Talent trees header: one width for both video cards, so stacked they line up (Daniel 2026-12-20; Races stays as it was) */
-html:not([data-page="races"]) .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),380px))}
-html:not([data-page="races"]) .videos .trailer{display:flex}
-html[data-page="races"] .videos{justify-content:center}
-html[data-page="races"] .trailer{text-align:left}
-@media (max-width:640px){.trailer .thumb{width:120px}}
 .topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:#0a0c11;border-bottom:1px solid var(--line);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:44px;padding:0 24px}
@@ -859,28 +844,213 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   .pill{top:98px}
   .how{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
 }
-/* Talent trees header (Daniel 2026-12-08: "place the race portraits also central ... the free spot on the left can be used to
-   write the text"): title + intro on the left, the race portraits centred in the rest of the row; one row instead of two */
-@media (min-width:1200px){
-  /* Daniel 2026-12-20: "use the empty space on top ... push the buttons up, race portraits closer to the header": title beside the
-     portraits, the two videos side by side under them, so the header is two short rows and the sky starts much higher */
-  html[data-page="talents"] header.top{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:center;column-gap:32px;padding:18px 0 14px}
-  html[data-page="talents"] header.top > .titlerow,html[data-page="talents"] header.top > .titlerow > div{display:contents}
-  html[data-page="talents"] #title{grid-column:1;grid-row:1;align-self:end}
-  html[data-page="talents"] header.top .lede.for-talents{grid-column:1;grid-row:2;align-self:start}
-  html[data-page="talents"] header.top .wip{grid-column:1;grid-row:3}
-  html[data-page="talents"] header.top .videos{grid-column:2;grid-row:2;align-self:start;justify-content:center;margin-top:4px}
-  html[data-page="talents"] header.top > nav.races{grid-column:2;grid-row:1;padding:2px 2px 4px}
-  aside.buildcol .videos{grid-template-columns:minmax(0,1fr);margin-top:14px}
-  aside.buildcol .trailer .thumb{width:140px}
-  html[data-page="talents"] header.top > nav.races::before,html[data-page="talents"] header.top > nav.races::after{content:"";margin:auto}
-  html[data-page="talents"] header.top > .shared{grid-column:1 / -1}
+/* ===== 2026-12-26: 60/30/10 and one size scale on every page.
+   60 = the page background, 30 = panels, 10 = accent on buttons only. Sizes: 12.5 / 15 / 18 / 21.6 / 25.9 / 31.1 / 37.3, each step 20%. */
+html:is([data-page="talents"],[data-page="hunts"],[data-page="chests"],[data-page="torches"],[data-page="about"]){--t0:12.5px;--t1:15px;--t2:18px;--t3:21.6px;--t4:25.9px;--t5:31.1px;--t6:37.3px}
+html:is([data-page="talents"],[data-page="races"],[data-page="hunts"],[data-page="chests"],[data-page="torches"],[data-page="about"]){
+  & .topbar .pages a,& .support p,& #foot,& .btn,& .addr code{font-size:var(--t1)}
+  & .topbar .get .btn,& .topbar .get .lbl,& .topbar .suplink,& .langmenu summary,& .support .small,& .support .thanks,& .stores small{font-size:var(--t0)}
+  & .langmenu .langs a{font-size:var(--t1)!important}
+  & .support h2,& .getmod h2,& .more h2,& .vision h2,& .ingame h2{font-size:var(--t3)}
+  & .vision p,& .ingame p,& .poll .who,& .rp-change kbd{font-size:var(--t1)}
 }
-@media (min-width:1200px) and (max-width:1499px){
-  html[data-page="talents"] header.top > nav.races{gap:2px}
-  html[data-page="talents"] header.top > nav.races button{padding-left:5px;padding-right:5px}
-  html[data-page="talents"] header.top > nav.races img{width:46px;height:46px}
-  html[data-page="talents"] header.top > nav.races span{font-size:11.5px}
+/* the race buttons as character cards; on the Talent trees page lower ones with the name only, so the sky starts high */
+nav.races :is(.rl,.hm){display:none}
+html:is([data-page="races"],[data-page="talents"]){
+  & nav.races{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:24px 0 24px;overflow:visible}
+  & nav.races::before,& nav.races::after{display:none}
+  & nav.races button{min-width:0;padding:0 0 12px;gap:0;overflow:hidden;align-items:stretch;justify-content:flex-start;text-align:center;border-radius:14px;
+    background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+  & nav.races img{width:100%;height:112px;border:0;border-radius:0;object-fit:cover;object-position:50% 22%;filter:brightness(.72) saturate(.85);transition:filter .25s}
+  & nav.races button:is(:hover,[aria-current="true"]) img{transform:none;box-shadow:none;filter:none}
+  & nav.races button span{display:block;margin:10px 6px 0;font-size:var(--t1);font-weight:600;line-height:1.2;color:var(--ink2)}
+  &[data-page="races"] nav.races .rl{display:block;margin:4px 8px 0;font-size:var(--t0);line-height:1.3;color:var(--muted)}
+  &[data-page="races"] nav.races .hm{display:block;margin:auto 8px 0;padding-top:6px;font-size:var(--t0);line-height:1.3;color:var(--ink2)}
+  & nav.races button[aria-current="true"]{background:var(--raised);box-shadow:inset 0 0 0 2px var(--ink)}
+  & nav.races button[aria-current="true"] span{color:var(--ink)}
+}
+/* hero: the race's own painting fills the right side and runs out into the page */
+html[data-page="races"]{   /* the text ends where the painting starts */
+  & .rp{gap:40px;grid-template-columns:minmax(0,1fr)}
+  & .rp-hero{display:block;min-height:520px;border:0;border-radius:16px;box-shadow:none;background:none!important}
+  & .rp-hero .big{position:absolute;inset:0 0 0 38%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%)}
+  & .rp-hero .big img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+  & .rp-hero .in{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;min-height:520px;width:42%;max-width:560px;padding:44px 0 32px 4px;text-align:left}
+  & .rp-hero h2{font-size:var(--t6);font-weight:900;letter-spacing:.03em}
+  & .rp-hero .tag{margin-top:4px;font-size:var(--t2)}
+  & .rp-hero .role{margin:20px 0 0;font-size:var(--t2);line-height:1.55;max-width:44ch}
+  & .st{display:flex;flex-wrap:wrap;gap:18px 26px;margin:28px 0 0}
+  & .st div{display:flex;flex-direction:column}
+  & .st dt{order:2;font-size:var(--t0);color:var(--ink2)}
+  & .st dd{margin:0;font-size:var(--t4);font-weight:700;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+  & .rp-hero .btn{margin-top:28px;padding:11px 20px}
+}
+/* what you get on the left; what you give up and the home biome share the right side, so no hole is left */
+html[data-page="races"]{
+  & .rp-grid{grid-template-rows:auto 1fr;gap:28px 24px;align-items:stretch}
+  & .rp-grid .c-get{grid-row:span 2}
+  & .rp-grid .card .bd{flex:1 1 auto}
+  & .rp .card h3 span{white-space:normal}
+  & #rpGet{display:flex;flex-direction:column}
+  & #rpGet .ticks{flex:1;align-content:space-between}
+  & #rpHome{display:flex;flex-direction:column}
+  & #rpHome .note{margin-top:auto}
+  & #rpHome .home-text{margin-bottom:20px}
+  & #rpCost.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+  & #rpCost.two > div + div{margin:0}
+  & #rpCost.two .ticks li{font-size:var(--t1)}
+  /* the race power fills the bottom left of the main window */
+  & .pw{align-self:stretch;margin-top:28px;padding-top:20px;border-top:1px solid var(--line2)}
+  & .pw h4{margin:0 0 8px;font-size:var(--t0)}
+  & .pw-head{gap:8px 14px}
+  & .pw-head img{width:44px;height:44px}
+  & .pw-head h3{margin:0;font-family:var(--display);font-size:var(--t3);font-weight:700;line-height:1.15;color:var(--ink)}
+  & .pw-sum{margin:10px 0 0;font-size:var(--t1)}
+  & .pf{display:flex;flex-wrap:wrap;gap:14px 26px;margin:16px 0 0}
+  & .pf div{display:flex;flex-direction:column}
+  & .pf dt{order:2;font-size:var(--t0);color:var(--ink2)}
+  & .pf dd{margin:0;font-size:var(--t4);font-weight:700;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+  & .pw-full{margin:12px 0 0;font-size:var(--t1)}
+  & .pw-full + .pw-full{margin-top:6px}
+}
+/* reading parts lie on the page itself: panels stay near 30% */
+html[data-page="races"]{
+  & :is(.rp-play,.saga,.rp-change,.poll){background:none!important;border:0;border-radius:0;overflow:visible}
+  & :is(.rp-play,.saga,.rp-change,.poll) > :is(h3,.bd,.body){padding-left:0;padding-right:0}
+  & :is(.getmod,.ingame){background:none!important;border:0;padding-left:0;padding-right:0}
+  & .rp-next{position:relative;overflow:hidden;min-height:300px;padding:28px;border:1px solid var(--line)}
+  & .rp-next .art{position:absolute;inset:0 0 0 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+  & .rp-next .art :is(img,svg){width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+  & .rp-next .tx{position:relative;max-width:46%}
+  & .rp-next p{font-size:var(--t1)}
+  & .rp-next p b{display:block;font-family:var(--display);font-size:var(--t3);line-height:1.25;margin:0 0 8px}
+  & .rp-next .btn{display:inline-block;margin-top:18px}
+}
+@media (max-width:1000px){
+  html[data-page="races"]{
+    & nav.races{grid-template-columns:repeat(4,minmax(0,1fr))}
+    & .rp-hero .in{width:48%}
+    & .rp-hero .big{left:44%}
+  }
+}
+@media (max-width:760px){
+  html[data-page="races"]{
+    & nav.races{gap:8px;padding:18px 0}
+    & nav.races button{padding-bottom:8px}
+    & nav.races img{height:76px}
+    & nav.races button span{margin:7px 3px 0;font-size:var(--t0)}
+    &[data-page] nav.races :is(.rl,.hm){display:none}
+    & .rp{gap:32px}
+    & .rp-hero .big{inset:0 0 auto;height:380px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 55%);mask-image:linear-gradient(0deg,transparent 0,#000 55%)}
+    & .rp-hero,& .rp-hero .in{min-height:0}
+    & .rp-hero .in{width:auto;max-width:none;padding:290px 0 0}
+    & .rp-hero h2{font-size:var(--t5)}
+    & .rp-hero .role{font-size:var(--t1)}
+    & .st{gap:16px 26px}
+    & .st dd{font-size:var(--t3)}
+    & .rp-hero .btn{align-self:stretch;text-align:center}
+    & .rp-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+    & .rp-grid .c-get{grid-row:auto}
+    & #rpCost.two{grid-template-columns:minmax(0,1fr)}
+    & .pf dd{font-size:var(--t3)}
+    & .rp-next{padding:0 0 22px}
+    & .rp-next .art{position:static;flex:1 0 100%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 40%);mask-image:linear-gradient(0deg,transparent 0,#000 40%)}
+    & .rp-next .tx{max-width:none;padding:0 18px}
+    & .rp-next .btn{display:block;text-align:center}
+  }
+}
+/* ===== Talent trees in the same look (Daniel 2026-12-26: "overhaul of the talents tab ... portraits are kinda off center"):
+   title, intro and race cards on the page's own centre line; the race panel wears the painting; three feature cards in one row. */
+html[data-page="talents"]{
+  & body{font-size:var(--t1)}
+  & header.top{padding:20px 0 0}
+  & .titlerow{flex-direction:column;align-items:center;text-align:center}
+  & h1{font-size:var(--t6);font-weight:900;letter-spacing:.05em;line-height:1.1}
+  & .lede{margin:8px auto 0;max-width:min(100%,104ch);font-size:var(--t1);text-wrap:balance}
+  & nav.races{grid-template-columns:repeat(9,minmax(0,136px));justify-content:center;gap:10px;padding:18px 0 20px}
+  & nav.races button{padding-bottom:9px}
+  & nav.races img{height:76px}
+  & nav.races button[data-id="none"] img{object-fit:contain;background:#000;padding:8px 0}
+  & nav.races button span{margin:8px 3px 0;white-space:normal}
+  /* the race panel */
+  & .race .pic{width:calc(100% + 40px);height:210px;margin:-22px -20px 0;border:0;border-radius:0;box-shadow:none;background:none;object-fit:cover;object-position:50% 20%;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 45%);mask-image:linear-gradient(0deg,transparent 0,#000 45%)}
+  & .race .pic.plain{width:150px;height:150px;margin:0 0 14px;-webkit-mask-image:none;mask-image:none}
+  & .race h2{position:relative;margin-top:-14px;font-size:var(--t4);font-weight:800}
+  & .race .pic.plain + h2{margin-top:0}
+  & .race .tag{font-size:var(--t1)}
+  & .race .needs{margin-top:16px;padding:0;border:0;font-size:var(--t1)}
+  & :is(.golink,.note,.race .role,.facts dd){font-size:var(--t1)}
+  & .facts dt{font-size:var(--t0)}
+  /* bar over the sky: search in the middle, Names at the right */
+  & .planbar :is(.chip,.lodge-go){font-size:var(--t0)}
+  & .planbar{gap:10px}
+  & :is(.total,label.toggle,.hint,.skystart,.zhint,.pill,.pill .btn){font-size:var(--t1)}
+  & .skyrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);align-items:center;gap:12px;margin:0 0 12px}
+  & .skyrow .skyfind{grid-column:2;width:100%;margin:0}
+  & .skyrow .toggle{grid-column:3;justify-self:end}
+  & .skyfind input{font-size:var(--t1)}
+  & :is(.skyfind output,.zoombar output){font-size:var(--t0)}
+  /* your build */
+  & .card h3{font-size:var(--t3)}
+  & .card h3 :is(small,.pts){font-size:var(--t1)}
+  & :is(.build .alab,.build .btn small,.bgroups h4,.bgroups .bv.muted){font-size:var(--t0)}
+  & :is(.build .note,.build .empty,.bgroups .bn,.bgroups .bv,.bgroups .bd){font-size:var(--t1)}
+  /* how it works */
+  & .how{gap:22px 28px}
+  & .how b{font-size:var(--t1);color:var(--ink)}
+  & .how span{font-size:var(--t1);color:var(--ink2)}
+  /* three things you see in the game, side by side */
+  & .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0 0}
+  & .feats .ingame{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;overflow:hidden}
+  & .feats .ingame img{aspect-ratio:1/1;object-fit:cover;border-radius:0}
+  & .feats #board-pic{object-position:50% 30%}
+  & .feats .ingame > div{padding:18px 20px 22px}
+  & .feats .ingame p{font-size:var(--t1)}
+  & :is(.torchlight,.deepchest){margin-top:40px;padding:0;border:0;border-radius:0;background:none!important}
+  & :is(.torchlight,.deepchest) h2{font-size:var(--t3)}
+  & :is(.torchlight>p,.deepchest p){font-size:var(--t1)}
+  & .torchlight figcaption{font-size:var(--t0)}
+  /* every talent: a tree's box ends where its talents end */
+  & .find{margin-top:44px}
+  & .find h2,& .cta h2{font-size:var(--t4)}
+  & :is(.find input,details.alltal>summary,.cta p){font-size:var(--t1)}
+  & .find output{font-size:var(--t0)}
+  & .lists{align-items:start}
+  & .lists .card h3{flex-wrap:wrap;row-gap:0}
+  & .lists .card h3 small{order:3;flex:1 0 100%;padding-left:18px}
+  & .lists .pts{white-space:nowrap}
+  & .tal :is(.nm,.tx),& .stp output,& .cr :is(.nm,.tx){font-size:var(--t1)}
+  & :is(.tal .rq,.tal .nm em,.cr .nm em,.lodge .biome h4){font-size:var(--t0)}
+  & :is(.lodge .top,.lodge .seg button){font-size:var(--t1)}
+  /* reading parts lie on the page itself, as on Races */
+  & :is(.vision,.getmod){background:none;border:0;padding-left:0;padding-right:0}
+  & .getmod :is(p,li),& .more p{font-size:var(--t1)}
+  & .more .kicker{font-size:var(--t0)}
+}
+@media (max-width:1099px){
+  html[data-page="talents"]{
+    & .race .pic,& .race .pic.plain{width:88px;height:88px;margin:0;border-radius:14px;-webkit-mask-image:none;mask-image:none}
+    & .race h2,& .race .pic.plain + h2{margin-top:0}
+    & main > aside.race{margin-top:20px}
+  }
+}
+@media (max-width:1000px){html[data-page="talents"] nav.races{gap:8px}html[data-page="talents"] nav.races button span{margin:8px 1px 0;font-size:var(--t0);font-weight:500}}
+@media (max-width:760px){
+  html[data-page="talents"]{
+    & header.top{padding-top:16px}
+    & h1{font-size:var(--t5)}
+    & nav.races{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:14px 0 16px}
+    & nav.races img{height:54px}
+    & nav.races button{padding-bottom:6px;border-radius:10px}
+    & nav.races button span{margin:5px 0 0;font-weight:400;letter-spacing:-.01em;overflow-wrap:anywhere}
+    & .skyrow{grid-template-columns:minmax(0,1fr) auto}
+    & .skyrow .skyfind{grid-column:1}
+    & .skyrow .toggle{grid-column:2}
+    & .feats{grid-template-columns:minmax(0,1fr)}
+    & .feats .ingame img{aspect-ratio:4/3}
+    & .find h2,& .cta h2{font-size:var(--t3)}
+  }
 }
 </style>
 <!-- visit counter: GoatCounter (no cookies, no personal data). Code = the part before .goatcounter.com -->
@@ -895,57 +1065,70 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
 <link rel="alternate" hreflang="fr" href="https://magiccauldron.github.io/emberskald-talents/fr/about.html">
 <link rel="alternate" hreflang="de" href="https://magiccauldron.github.io/emberskald-talents/de/about.html">
 <style>
-.ft{max-width:1120px;margin:0 auto;padding:44px 24px 24px;--fs:15.5px;font-size:var(--fs);line-height:1.6}
-.ft h1{font-family:var(--display);font-size:37px;font-weight:900;letter-spacing:.03em;line-height:1.12;margin:0 0 12px;text-wrap:balance}
-.ft .lede{font-size:18px;line-height:1.6;color:var(--ink2);max-width:66ch;margin:0}
-.ft h2{font-family:var(--display);font-size:25px;line-height:1.2;margin:60px 0 8px;text-wrap:balance}
-.ft h3{font-size:17px;line-height:1.35;margin:0 0 4px}
+.ft{max-width:1120px;margin:0 auto;padding:44px 24px 24px;--fs:var(--t1);font-size:var(--fs);line-height:1.6}
+.ft h1{font-family:var(--display);font-size:var(--t6);font-weight:900;letter-spacing:.03em;line-height:1.12;margin:0 0 12px;text-wrap:balance}
+.ft .lede{font-size:var(--t2);line-height:1.6;color:var(--ink2);max-width:66ch;margin:0}
+.ft h2{font-family:var(--display);font-size:var(--t4);line-height:1.2;margin:64px 0 8px;text-wrap:balance}
+.ft h3{font-size:var(--t2);line-height:1.35;margin:0 0 4px}
 .ft p{margin:0;max-width:68ch}
 .ft .sub{color:var(--ink2)}
 .ft img{display:block;width:100%;height:auto;border-radius:12px}
 .ft .big{margin:28px 0 0}
 .ft .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.ft .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
-.ft .steps img{aspect-ratio:5/4;object-fit:cover;margin:0 0 14px}
+.ft .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ft .steps li{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0 18px 20px}
+.ft .steps img{aspect-ratio:5/4;object-fit:cover;width:calc(100% + 36px);max-width:none;margin:0 -18px 16px;border-radius:0}
 .ft h3 a{text-decoration-color:var(--muted)}
-.ft .steps p,.ft .rows p{color:var(--ink2);font-size:15px}
-.ft .rows{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
-.ft .rows li{padding:16px 0;border-top:1px solid var(--line)}
+.ft .steps p,.ft .rows p{color:var(--ink2)}
+.ft .rows{list-style:none;margin:20px 0 0;padding:0 26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.ft .rows li{padding:18px 0;margin-top:-1px;border-top:1px solid var(--line)}
 .ft .rows.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
-.ft .gear small{display:block;color:var(--muted);font-size:13.5px;margin:0 0 6px}
+.ft .rows.plain{background:none;border:0;border-radius:0;padding:0}
+.ft .gear small{display:block;color:var(--muted);font-size:var(--t0);margin:0 0 6px}
 .ft .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin-top:44px}
 .ft .split h2{margin-top:0}
 .ft .split p{color:var(--ink2)}
 .ft .split p + p{margin-top:12px}
 .ft .split.pic-l > :first-child{order:0}
 .ft .all{margin-top:22px}
-.ft .biome{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 28px;padding:20px 0;border-top:1px solid var(--line)}
-.ft .biome h3{font-family:var(--display);font-size:18px;margin:8px 0 0}
-.ft .hunts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
-.ft details{border-bottom:1px solid color-mix(in oklab,var(--line) 60%,transparent)}
-.ft summary{cursor:pointer;list-style:none;padding:9px 26px 9px 0;position:relative;font-weight:600;line-height:1.35}
+.ft .biome{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 28px;padding:0;margin:0 0 16px}
+.ft .biome h3{font-family:var(--display);font-size:var(--t3);margin:16px 0 0}
+.ft .hunts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start;padding:0 26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ft details{margin-top:-1px;border-top:1px solid var(--line)}
+.ft summary{cursor:pointer;list-style:none;padding:12px 26px 12px 0;position:relative;font-weight:600;line-height:1.35}
 .ft summary::-webkit-details-marker{display:none}
-.ft summary::after{content:"";position:absolute;right:6px;top:17px;width:7px;height:7px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
-.ft details[open] summary::after{transform:rotate(-135deg);top:20px}
+.ft summary::after{content:"";position:absolute;right:6px;top:20px;width:7px;height:7px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
+.ft details[open] summary::after{transform:rotate(-135deg);top:23px}
 .ft summary:hover{color:#fff}
-.ft summary small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
-.ft blockquote{margin:0 0 14px;padding:0;color:var(--ink2);font-style:italic;font-size:15px;line-height:1.6;max-width:60ch}
+.ft summary small{display:block;font-weight:400;font-size:var(--t0);color:var(--muted)}
+.ft blockquote{margin:0 0 14px;padding:0;color:var(--ink2);font-style:italic;font-size:var(--t1);line-height:1.6;max-width:60ch}
 .ft .flames{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .ft .flames li{display:flex;align-items:center;gap:14px}
 .ft .flames i{flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0,color-mix(in srgb,var(--f) 70%,#fff) 22%,var(--f) 52%,var(--o,var(--f)) 100%);box-shadow:0 0 26px 3px color-mix(in srgb,var(--o,var(--f)) 55%,transparent)}
 .ft .flames b{display:block;line-height:1.25}
-.ft .flames span span{color:var(--muted);font-size:14px}
+.ft .flames span span{color:var(--muted);font-size:var(--t0)}
 .ft .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.ft .note{color:var(--muted);font-size:14px;margin-top:16px}
+.ft .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 48px}
+.ft .vids a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.ft .vids a:hover{border-color:var(--line2);background:var(--raised)}
+.ft .vids .th{position:relative;display:block}
+.ft .vids img{aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.ft .vids .th::after{content:"";position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;border-radius:50%;
+  background:rgba(8,9,13,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/34px no-repeat}
+.ft .vids b{display:block;padding:14px 18px 0;font-size:var(--t2);line-height:1.3}
+.ft .vids small{display:block;padding:2px 18px 16px;font-size:var(--t0);color:var(--muted)}
+.ft .note{color:var(--muted);font-size:var(--t1);margin-top:16px}
 .ft ul.kinds i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--k);margin-right:9px;vertical-align:0}
 @media (max-width:900px){.ft .steps{grid-template-columns:1fr 1fr}.ft .rows.three{grid-template-columns:1fr 1fr}.ft .flames{grid-template-columns:1fr 1fr}.ft .hunts{grid-template-columns:1fr}}
 @media (max-width:640px){
-  .ft{padding:26px 16px 12px;--fs:15.5px}
-  .ft h1{font-size:29px}.ft .lede{font-size:16.5px}.ft h2{font-size:22px;margin-top:46px}
-  .ft .rows,.ft .rows.three,.ft .split,.ft .two{grid-template-columns:minmax(0,1fr)}
+  .ft{padding:26px 16px 12px}
+  .ft h1{font-size:var(--t5)}.ft .lede{font-size:var(--t2)}.ft h2{font-size:var(--t3);margin-top:48px}
+  .ft .rows:not(.plain),.ft .hunts{padding:0 18px}
+  .ft .steps li{padding:0 14px 16px}.ft .steps img{width:calc(100% + 28px);margin:0 -14px 12px}.ft .steps h3{font-size:var(--t1)}
+  .ft .rows,.ft .rows.three,.ft .split,.ft .two,.ft .vids{grid-template-columns:minmax(0,1fr)}
   .ft .split{margin-top:36px}.ft .split img{order:2}
-  .ft .steps{gap:22px 14px}
-  .ft .biome{grid-template-columns:minmax(0,1fr);gap:2px}.ft .biome h3{margin:0 0 4px}
+  .ft .steps{gap:12px}
+  .ft .biome{grid-template-columns:minmax(0,1fr);gap:2px}.ft .biome{margin-bottom:24px}.ft .biome h3{margin:0 0 6px}
   .ft .go .btn{flex:1 1 auto;text-align:center}
 }
 @media (max-width:420px){.ft .flames{gap:18px 10px}.ft .flames i{width:24px;height:24px}}
@@ -976,6 +1159,7 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
 <main class="ft">
   <h1>Los mods y por qué funcionan así</h1>
   <p class="lede">Valheim ya es un gran juego. Races y Talents te dan una razón para volver a jugarlo: un pueblo al que pertenecer, un papel en tu grupo y una configuración que planificas tú. Estas son las reglas detrás de cada decisión.</p>
+  <div class="vids"><a href="https://youtu.be/mBkPDe3Lg70" target="_blank" rel="noopener"><span class="th"><img src="assets/trailer.webp" alt="" width="640" height="360"></span><b>Mira el tráiler</b><small>45 segundos en YouTube</small></a><a href="https://youtu.be/GCF9a3OcJxM" target="_blank" rel="noopener"><span class="th"><img src="assets/pages/video-hall.webp" alt="" width="640" height="360"></span><b>Nuevo: Salón de los Héroes, Hazañas y Clasificación</b><small>37 segundos en YouTube</small></a></div>
   <ul class="rows">
   <li><h3>Dos mods en lugar de veinte</h3><p>Cada mod adicional es una cosa más que mantener actualizada y una cosa más que puede fallar en un servidor. Por eso, las pequeñas mejoras que suelen venir en forma de mini-mods (caminos mejores, plantar en hileras, antorchas que duran más, cofres más grandes) están integradas como talentos que ganas al jugar.</p></li>
   <li><h3>El juego inteligente se ve recompensado</h3><p>Las grandes bonificaciones se producen en momentos breves que tú mismo preparas: un primer disparo por la noche, Furia, un objetivo marcado. Nada otorga a una raza un +40 % de daño o salud en todo momento. Valheim ya castiga el juego descuidado; estos mods premian a los jugadores prudentes, con combates contundentes y meditados.</p></li>
