@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2AtuBM3lja2s1Z4bxSqPx3+4gF+RBkq2pIrjJBp8MpE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u5mQFZS3UYqSQ826yY9BZTwzOCXeDZ9/nI9LrYBv1gc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>维京大厅的火把 · Emberskald</title>
 <meta name="description" content="在 Valheim 模组 Emberskald Races 中，每支火把都燃烧着建造它的种族的颜色。来看看全部八种火焰。">
 <meta name="theme-color" content="#0b0d12">
@@ -801,7 +801,7 @@ body{padding-top:44px}
 .topbar{position:fixed;z-index:30;top:0;left:0;right:0;background:#0a0c11;border-bottom:1px solid var(--line);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:44px;padding:0 24px}
-.topbar .pages{margin:0;border-bottom:0;gap:22px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}   /* seven tabs: the row scrolls sideways on a phone */
+.topbar .pages{margin:0;border-bottom:0;gap:22px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}   /* eight tabs: the row scrolls sideways on a phone */
 .topbar .pages::-webkit-scrollbar{display:none}
 .topbar .pages a{flex:0 0 auto}
 /* eight languages in one small menu (2026-12-26: they no longer fitted beside seven tabs) */
@@ -844,10 +844,13 @@ aside.race,aside.buildcol{top:60px!important;max-height:calc(100vh - 76px)!impor
   .pill{top:98px}
   .how{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
 }
+/* eight tabs beside the download buttons: between a tablet and a wide screen the row needs every pixel */
+@media (min-width:761px) and (max-width:1500px){.topbar .in{gap:8px 14px;padding:0 14px}.topbar .pages{gap:16px}.topbar .get{gap:7px}.topbar .get .btn{padding:4px 10px}.topbar .get .lbl{display:none}}
+@media (min-width:761px) and (max-width:1300px){.topbar .pages{gap:13px}.topbar .get .btn .m,.topbar .suplink{display:none}}
 /* ===== 2026-12-26: 60/30/10 and one size scale on every page.
    60 = the page background, 30 = panels, 10 = accent on buttons only. Sizes: 12.5 / 15 / 18 / 21.6 / 25.9 / 31.1 / 37.3, each step 20%. */
-html:is([data-page="talents"],[data-page="hunts"],[data-page="chests"],[data-page="torches"],[data-page="about"]){--t0:12.5px;--t1:15px;--t2:18px;--t3:21.6px;--t4:25.9px;--t5:31.1px;--t6:37.3px}
-html:is([data-page="talents"],[data-page="races"],[data-page="hunts"],[data-page="chests"],[data-page="torches"],[data-page="about"]){
+html:is([data-page="talents"],[data-page="hunts"],[data-page="chests"],[data-page="torches"],[data-page="wallpapers"],[data-page="about"]){--t0:12.5px;--t1:15px;--t2:18px;--t3:21.6px;--t4:25.9px;--t5:31.1px;--t6:37.3px}
+html:is([data-page="talents"],[data-page="races"],[data-page="hunts"],[data-page="chests"],[data-page="torches"],[data-page="wallpapers"],[data-page="about"]){
   & .topbar .pages a,& .support p,& #foot,& .btn,& .addr code{font-size:var(--t1)}
   & .topbar .get .btn,& .topbar .get .lbl,& .topbar .suplink,& .langmenu summary,& .support .small,& .support .thanks,& .stores small{font-size:var(--t0)}
   & .langmenu .langs a{font-size:var(--t1)!important}
@@ -1117,9 +1120,33 @@ html[data-page="talents"]{
   background:rgba(8,9,13,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/34px no-repeat}
 .ft .vids b{display:block;padding:14px 18px 0;font-size:var(--t2);line-height:1.3}
 .ft .vids small{display:block;padding:2px 18px 16px;font-size:var(--t0);color:var(--muted)}
+/* wallpapers: small pictures to choose from, the larger one with tip and download in a window */
+.ft .walls{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ft .walls a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.ft .walls a:hover{border-color:var(--line2);background:var(--raised)}
+.ft .walls img{aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.ft .walls b{display:block;padding:10px 14px 0;line-height:1.3}
+.ft .walls small{display:block;padding:0 14px 12px;font-size:var(--t0);color:var(--muted)}
+.wd{--fs:var(--t1);font-size:var(--fs);line-height:1.6;box-sizing:border-box;width:min(960px,calc(100vw - 24px),calc((100dvh - 250px)*16/9));min-width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:16px}
+.wd::backdrop{background:rgba(5,6,10,.8)}
+.ft .wd > img{border-radius:0;display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg)}
+.wd .in{padding:18px 24px 22px}
+.ft .wd h2{font-family:var(--display);font-size:var(--t4);line-height:1.2;margin:0 0 6px}
+.wd p{margin:0;color:var(--ink2);max-width:68ch}
+.wd .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.wd .row .btn{min-width:180px;text-align:center;justify-content:center;padding:11px 20px}
+.wd .pay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.wd .pay[hidden],.wd .started[hidden]{display:none}
+.ft .wd .pay img{width:112px;height:112px;background:#fff;padding:5px;border-radius:10px}
+.wd .pay p{font-size:var(--t0)}
+.wd .pay div div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.wd code{font:13.5px/1.3 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.wd .started{margin-top:14px;color:var(--ink)}
+.wd .x{position:absolute;right:10px;top:10px;z-index:1;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(8,9,13,.78);color:#fff;font:22px/1 system-ui;cursor:pointer}
+.wd .x:hover{background:#000}
 .ft .note{color:var(--muted);font-size:var(--t1);margin-top:16px}
 .ft ul.kinds i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--k);margin-right:9px;vertical-align:0}
-@media (max-width:900px){.ft .steps{grid-template-columns:1fr 1fr}.ft .rows.three{grid-template-columns:1fr 1fr}.ft .flames{grid-template-columns:1fr 1fr}.ft .hunts{grid-template-columns:1fr}}
+@media (max-width:900px){.ft .steps{grid-template-columns:1fr 1fr}.ft .rows.three{grid-template-columns:1fr 1fr}.ft .flames{grid-template-columns:1fr 1fr}.ft .walls{grid-template-columns:1fr 1fr}.ft .hunts{grid-template-columns:1fr}}
 @media (max-width:640px){
   .ft{padding:26px 16px 12px}
   .ft h1{font-size:var(--t5)}.ft .lede{font-size:var(--t2)}.ft h2{font-size:var(--t3);margin-top:48px}
@@ -1128,6 +1155,8 @@ html[data-page="talents"]{
   .ft .rows,.ft .rows.three,.ft .split,.ft .two,.ft .vids{grid-template-columns:minmax(0,1fr)}
   .ft .split{margin-top:36px}.ft .split img{order:2}
   .ft .steps{gap:12px}
+  .ft .walls{gap:12px}.ft .walls b{padding:8px 10px 0}.ft .walls small{padding:0 10px 10px}
+  .wd .in{padding:16px}.ft .wd h2{font-size:var(--t3);margin:0 0 6px}.wd .row .btn{flex:1 1 130px;min-width:0}.wd .pay{grid-template-columns:minmax(0,1fr)}
   .ft .biome{grid-template-columns:minmax(0,1fr);gap:2px}.ft .biome{margin-bottom:24px}.ft .biome h3{margin:0 0 6px}
   .ft .go .btn{flex:1 1 auto;text-align:center}
 }
@@ -1145,6 +1174,7 @@ html[data-page="talents"]{
     <a href="zh/chests.html" data-page="chests">宝箱</a>
     <a href="zh/torches.html" data-page="torches" aria-current="page">火把</a>
     <a href="music.html" data-page="music">音乐</a>
+    <a href="zh/wallpapers.html" data-page="wallpapers">壁纸</a>
     <a href="zh/about.html" data-page="about">模组</a>
   </nav>
   <details class="langmenu" translate="no"><summary aria-label="Language"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</summary><nav class="langs" aria-label="Language" translate="no"><a href="torches.html" data-home="./" lang="en"><img class="flag" src="assets/flags/gb.png" alt="" width="18" height="12">English</a><a href="zh/torches.html" data-home="zh/" aria-current="true" lang="zh-Hans"><img class="flag" src="assets/flags/cn.png" alt="" width="18" height="12">简体中文</a><a href="zh-tw/torches.html" data-home="zh-tw/" lang="zh-Hant">繁體中文</a><a href="ru/torches.html" data-home="ru/" lang="ru"><img class="flag" src="assets/flags/ru.png" alt="" width="18" height="12">Русский</a><a href="pt/torches.html" data-home="pt/" lang="pt-BR"><img class="flag" src="assets/flags/br.png" alt="" width="18" height="12"><img class="flag" src="assets/flags/pt.png" alt="" width="18" height="12">Português</a><a href="es/torches.html" data-home="es/" lang="es"><img class="flag" src="assets/flags/es.png" alt="" width="18" height="12">Español</a><a href="fr/torches.html" data-home="fr/" lang="fr"><img class="flag" src="assets/flags/fr.png" alt="" width="18" height="12">Français</a><a href="de/torches.html" data-home="de/" lang="de"><img class="flag" src="assets/flags/de.png" alt="" width="18" height="12">Deutsch</a></nav></details>
