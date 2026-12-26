@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Vp/lfzGJxdoPwm8sozWD5cbiI09DfSTeWREXwnyjla4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4dQMFnX/e3pIicF8FFMbeIQrX8qfW7f+VXLTeZqL1ws='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://emberskald.goatcounter.com; connect-src 'self' https://emberskald.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Tapety · Emberskald</title>
 <meta name="description" content="Darmowe tapety 4K z modów Valheim, Emberskald Races i Emberskald Talents: osiem ras razem i jedno nocne niebo dla każdej rasy.">
 <meta name="theme-color" content="#0b0d12">
@@ -1116,6 +1116,12 @@ html[data-page="talents"]{
 .ft .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .ft .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 48px}
 .ft .vids a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+@media (min-width:641px){
+.ft .vids a:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr auto auto 1fr}
+.ft .vids a:first-child .th{grid-row:1/-1}
+.ft .vids a:first-child b{grid-column:2;grid-row:2;padding:0 28px;font-size:var(--t4)}
+.ft .vids a:first-child small{grid-column:2;grid-row:3;padding:8px 28px 0}
+}
 .ft .vids a:hover{border-color:var(--line2);background:var(--raised)}
 .ft .vids .th{position:relative;display:block}
 .ft .vids img{aspect-ratio:16/9;object-fit:cover;border-radius:0}
